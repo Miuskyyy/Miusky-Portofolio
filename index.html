@@ -213,16 +213,7 @@
       <a href="#beranda" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
         <div class="w-10 h-10 rounded-lg bg-cardWarm border-2 border-ochre flex items-center justify-center group-hover:-translate-y-0.5 transition-transform">
           <!-- Mini Orange Tabby Pixel Cat Emblem -->
-          <svg viewBox="0 0 16 16" class="w-7 h-7 pixelated">
-            <rect x="3" y="2" width="2" height="2" fill="#E67E22"/>
-            <rect x="11" y="2" width="2" height="2" fill="#E67E22"/>
-            <rect x="3" y="4" width="10" height="7" fill="#F39C12"/>
-            <rect x="7" y="4" width="2" height="2" fill="#C05621"/>
-            <rect x="5" y="7" width="2" height="2" fill="#161412"/>
-            <rect x="9" y="7" width="2" height="2" fill="#161412"/>
-            <rect x="7" y="9" width="2" height="1" fill="#F6F1E7"/>
-            <rect x="4" y="11" width="8" height="3" fill="#5B8C5A"/>
-          </svg>
+          <img src="./assets/profile-headphones.webp" alt="Kucing memakai headphone" class="w-9 h-7 object-contain pixelated" decoding="async" />
         </div>
         <span class="font-pixel font-bold text-xs sm:text-sm text-cream tracking-tight">
           Fahmi (miusky)
@@ -364,69 +355,31 @@
                 aria-label="Kucing oren pixel bernama Piko"
                 class="relative self-center mt-auto cursor-pointer select-none z-10 group"
               >
-                <svg viewBox="0 0 26 22" class="w-40 h-32 pixelated">
-                  <!-- Books & Mug Prop on Desk -->
+                <svg viewBox="0 0 26 22" class="w-40 h-32 pixelated" shape-rendering="crispEdges">
+                  <!-- Original desk props and studio footprint stay in place. -->
                   <rect x="1" y="14" width="5" height="2" fill="#5B8C5A"/>
                   <rect x="1" y="16" width="6" height="2" fill="#D95D39"/>
+                  <rect x="2" y="14" width="4" height="1" fill="#8BA477"/>
                   <rect x="21" y="14" width="3" height="4" fill="#F6F1E7"/>
                   <rect x="22" y="12" width="1" height="2" fill="#E09F3E"/>
+                  <rect x="21" y="15" width="3" height="1" fill="#D8C6A7"/>
 
-                  <!-- Orange Cat Striped Tail -->
-                  <g class="anim-tail">
-                    <rect x="17" y="13" width="3" height="2" fill="#F39C12"/>
-                    <rect x="19" y="10" width="2" height="3" fill="#C05621"/>
+                  <!-- Detailed full-body Piko, scaled to the original mascot footprint. -->
+                  <image href="./assets/piko-detailed.webp"
+                         x="4.85" y="2.1" width="16.5" height="17.2"
+                         preserveAspectRatio="xMidYMid meet"
+                         class="anim-cat-idle"
+                         style="image-rendering: pixelated;" />
+
+                  <!-- Keep the existing blink hooks available for the current interaction script. -->
+                  <g id="hero-cat-eyes-open" opacity="0" aria-hidden="true">
+                    <rect x="0" y="0" width="1" height="1" fill="#161412"/>
+                  </g>
+                  <g id="hero-cat-eyes-blink" class="hidden" opacity="0" aria-hidden="true">
+                    <rect x="0" y="0" width="1" height="1" fill="#161412"/>
                   </g>
 
-                  <!-- Orange Tabby Cat Body & Head (Breathing) -->
-                  <g class="anim-cat-idle">
-                    <!-- Ears -->
-                    <rect x="8" y="3" width="2" height="2" fill="#E67E22"/>
-                    <rect x="14" y="3" width="2" height="2" fill="#E67E22"/>
-                    <rect x="9" y="4" width="1" height="1" fill="#F6F1E7"/>
-                    <rect x="14" y="4" width="1" height="1" fill="#F6F1E7"/>
-
-                    <!-- Head (Warm Orange) -->
-                    <rect x="7" y="5" width="10" height="6" fill="#F39C12"/>
-                    <!-- Tabby Forehead Stripes -->
-                    <rect x="11" y="5" width="2" height="2" fill="#C05621"/>
-                    <rect x="9" y="5" width="1" height="1" fill="#C05621"/>
-                    <rect x="14" y="5" width="1" height="1" fill="#C05621"/>
-                    <!-- Cream Muzzle Patch -->
-                    <rect x="9" y="9" width="6" height="2" fill="#F6F1E7"/>
-
-                    <!-- Eyes (Open by default, blinks via JS) -->
-                    <g id="hero-cat-eyes-open">
-                      <rect x="9" y="7" width="2" height="2" fill="#161412"/>
-                      <rect x="13" y="7" width="2" height="2" fill="#161412"/>
-                      <rect x="9" y="7" width="1" height="1" fill="#F6F1E7"/>
-                      <rect x="13" y="7" width="1" height="1" fill="#F6F1E7"/>
-                    </g>
-                    <g id="hero-cat-eyes-blink" class="hidden">
-                      <rect x="9" y="8" width="2" height="1" fill="#161412"/>
-                      <rect x="13" y="8" width="2" height="1" fill="#161412"/>
-                    </g>
-
-                    <!-- Pink Nose & Whiskers -->
-                    <rect x="11" y="9" width="2" height="1" fill="#D95D39"/>
-                    <rect x="5" y="8" width="2" height="1" fill="#E09F3E"/>
-                    <rect x="17" y="8" width="2" height="1" fill="#E09F3E"/>
-
-                    <!-- Collar & Bell -->
-                    <rect x="8" y="11" width="8" height="1" fill="#5B8C5A"/>
-                    <rect x="11" y="11" width="2" height="1" fill="#F6F1E7"/>
-
-                    <!-- Sitting Orange Body with Cream Belly & Tabby Stripes -->
-                    <rect x="7" y="12" width="10" height="6" fill="#F39C12"/>
-                    <rect x="10" y="12" width="4" height="5" fill="#F6F1E7"/>
-                    <rect x="7" y="14" width="2" height="1" fill="#C05621"/>
-                    <rect x="15" y="14" width="2" height="1" fill="#C05621"/>
-
-                    <!-- Cream Paws -->
-                    <rect x="8" y="17" width="3" height="1" fill="#F6F1E7"/>
-                    <rect x="13" y="17" width="3" height="1" fill="#F6F1E7"/>
-                  </g>
-
-                  <!-- Wooden Studio Floor / Desk -->
+                  <!-- Original desk/floor stays at the same position and size. -->
                   <rect x="0" y="18" width="26" height="4" fill="#4A3525"/>
                   <rect x="0" y="18" width="26" height="1" fill="#70523B"/>
                 </svg>
