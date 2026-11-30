@@ -182,37 +182,6 @@
       background: #D95D39;
     }
   
-    /* Pixel sprite sheet: six high-quality assets with transparent backgrounds. */
-    .pixel-asset {
-      display: inline-block;
-      flex: 0 0 auto;
-      background-image: url('./assets/miusky-sprites.webp');
-      background-repeat: no-repeat;
-      background-size: 300% 200%;
-      background-position: 0 0;
-      image-rendering: pixelated;
-    }
-    .sprite-piko-header { width: 38px; height: 38px; background-position: 50% 0%; }
-    .sprite-piko-hero { width: 170px; height: 170px; background-position: 0% 0%; }
-    .sprite-sleeping { width: 154px; height: 154px; background-position: 100% 0%; }
-    .sprite-meow { width: 150px; height: 150px; background-position: 0% 100%; }
-    .sprite-cassette { width: 150px; height: 150px; background-position: 50% 100%; }
-    .sprite-decor { width: 150px; height: 150px; background-position: 100% 100%; }
-
-    @keyframes pikoWalkCycle {
-      0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
-      25% { transform: translate3d(3px, -4px, 0) rotate(1deg); }
-      50% { transform: translate3d(6px, 0, 0) rotate(-1deg); }
-      75% { transform: translate3d(3px, -3px, 0) rotate(1deg); }
-    }
-    .piko-walk {
-      transform-origin: center bottom;
-      animation: pikoWalkCycle 0.95s steps(4, end) infinite;
-      filter: drop-shadow(0 5px 0 rgba(13, 11, 10, 0.4));
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .piko-walk { animation: none; }
-    }
     .gallery-slot-preview {
       min-height: 132px;
       display: flex;
@@ -224,9 +193,6 @@
       border: 1px solid rgba(224, 159, 62, 0.18);
       overflow: hidden;
       margin-bottom: 0.9rem;
-    }
-    @media (max-width: 640px) {
-      .sprite-decor { width: 108px; height: 108px; }
     }
 
   </style>
@@ -247,7 +213,16 @@
       <a href="#beranda" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
         <div class="w-10 h-10 rounded-lg bg-cardWarm border-2 border-ochre flex items-center justify-center group-hover:-translate-y-0.5 transition-transform">
           <!-- Mini Orange Tabby Pixel Cat Emblem -->
-          <span class="pixel-asset sprite-piko-header" role="img" aria-label="Piko memakai headphone"></span>
+          <svg viewBox="0 0 16 16" class="w-7 h-7 pixelated">
+            <rect x="3" y="2" width="2" height="2" fill="#E67E22"/>
+            <rect x="11" y="2" width="2" height="2" fill="#E67E22"/>
+            <rect x="3" y="4" width="10" height="7" fill="#F39C12"/>
+            <rect x="7" y="4" width="2" height="2" fill="#C05621"/>
+            <rect x="5" y="7" width="2" height="2" fill="#161412"/>
+            <rect x="9" y="7" width="2" height="2" fill="#161412"/>
+            <rect x="7" y="9" width="2" height="1" fill="#F6F1E7"/>
+            <rect x="4" y="11" width="8" height="3" fill="#5B8C5A"/>
+          </svg>
         </div>
         <span class="font-pixel font-bold text-xs sm:text-sm text-cream tracking-tight">
           Fahmi (miusky)
@@ -389,7 +364,72 @@
                 aria-label="Kucing oren pixel bernama Piko"
                 class="relative self-center mt-auto cursor-pointer select-none z-10 group"
               >
-                <span class="pixel-asset sprite-piko-hero piko-walk" role="img" aria-label="Piko, kucing oren full body memakai headphone hijau dan berjalan"></span>
+                <svg viewBox="0 0 26 22" class="w-40 h-32 pixelated">
+                  <!-- Books & Mug Prop on Desk -->
+                  <rect x="1" y="14" width="5" height="2" fill="#5B8C5A"/>
+                  <rect x="1" y="16" width="6" height="2" fill="#D95D39"/>
+                  <rect x="21" y="14" width="3" height="4" fill="#F6F1E7"/>
+                  <rect x="22" y="12" width="1" height="2" fill="#E09F3E"/>
+
+                  <!-- Orange Cat Striped Tail -->
+                  <g class="anim-tail">
+                    <rect x="17" y="13" width="3" height="2" fill="#F39C12"/>
+                    <rect x="19" y="10" width="2" height="3" fill="#C05621"/>
+                  </g>
+
+                  <!-- Orange Tabby Cat Body & Head (Breathing) -->
+                  <g class="anim-cat-idle">
+                    <!-- Ears -->
+                    <rect x="8" y="3" width="2" height="2" fill="#E67E22"/>
+                    <rect x="14" y="3" width="2" height="2" fill="#E67E22"/>
+                    <rect x="9" y="4" width="1" height="1" fill="#F6F1E7"/>
+                    <rect x="14" y="4" width="1" height="1" fill="#F6F1E7"/>
+
+                    <!-- Head (Warm Orange) -->
+                    <rect x="7" y="5" width="10" height="6" fill="#F39C12"/>
+                    <!-- Tabby Forehead Stripes -->
+                    <rect x="11" y="5" width="2" height="2" fill="#C05621"/>
+                    <rect x="9" y="5" width="1" height="1" fill="#C05621"/>
+                    <rect x="14" y="5" width="1" height="1" fill="#C05621"/>
+                    <!-- Cream Muzzle Patch -->
+                    <rect x="9" y="9" width="6" height="2" fill="#F6F1E7"/>
+
+                    <!-- Eyes (Open by default, blinks via JS) -->
+                    <g id="hero-cat-eyes-open">
+                      <rect x="9" y="7" width="2" height="2" fill="#161412"/>
+                      <rect x="13" y="7" width="2" height="2" fill="#161412"/>
+                      <rect x="9" y="7" width="1" height="1" fill="#F6F1E7"/>
+                      <rect x="13" y="7" width="1" height="1" fill="#F6F1E7"/>
+                    </g>
+                    <g id="hero-cat-eyes-blink" class="hidden">
+                      <rect x="9" y="8" width="2" height="1" fill="#161412"/>
+                      <rect x="13" y="8" width="2" height="1" fill="#161412"/>
+                    </g>
+
+                    <!-- Pink Nose & Whiskers -->
+                    <rect x="11" y="9" width="2" height="1" fill="#D95D39"/>
+                    <rect x="5" y="8" width="2" height="1" fill="#E09F3E"/>
+                    <rect x="17" y="8" width="2" height="1" fill="#E09F3E"/>
+
+                    <!-- Collar & Bell -->
+                    <rect x="8" y="11" width="8" height="1" fill="#5B8C5A"/>
+                    <rect x="11" y="11" width="2" height="1" fill="#F6F1E7"/>
+
+                    <!-- Sitting Orange Body with Cream Belly & Tabby Stripes -->
+                    <rect x="7" y="12" width="10" height="6" fill="#F39C12"/>
+                    <rect x="10" y="12" width="4" height="5" fill="#F6F1E7"/>
+                    <rect x="7" y="14" width="2" height="1" fill="#C05621"/>
+                    <rect x="15" y="14" width="2" height="1" fill="#C05621"/>
+
+                    <!-- Cream Paws -->
+                    <rect x="8" y="17" width="3" height="1" fill="#F6F1E7"/>
+                    <rect x="13" y="17" width="3" height="1" fill="#F6F1E7"/>
+                  </g>
+
+                  <!-- Wooden Studio Floor / Desk -->
+                  <rect x="0" y="18" width="26" height="4" fill="#4A3525"/>
+                  <rect x="0" y="18" width="26" height="1" fill="#70523B"/>
+                </svg>
               </div>
             </div>
 
@@ -709,14 +749,18 @@
               Art &amp; Animation Corner
             </h2>
           </div>
-          <span class="pixel-asset sprite-decor" role="img" aria-label="Dekorasi bintang, paw, dan gelembung percakapan"></span>
         </div>
 
         <!-- Placeholder previews: replace the sprite with your own IMG, GIF, MP4 or embed later. -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
           <article style="transition-delay: 100ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[222px] group hover:border-ochre transition-colors">
             <div class="gallery-slot-preview">
-              <span class="pixel-asset sprite-sleeping" role="img" aria-label="Ilustrasi kucing oren tidur"></span>
+              <svg viewBox="0 0 16 16" class="w-10 h-10 pixelated mb-3 opacity-80 group-hover:scale-110 transition-transform">
+              <rect x="2" y="2" width="12" height="12" fill="#24201C" stroke="#E09F3E" stroke-width="1"/>
+              <rect x="4" y="9" width="3" height="3" fill="#5B8C5A"/>
+              <rect x="7" y="7" width="4" height="5" fill="#D95D39"/>
+              <rect x="10" y="4" width="2" height="2" fill="#E09F3E"/>
+            </svg>
             </div>
             <span class="font-pixel text-[11px] text-ochre">SLOT 01 • IMAGE</span>
             <span class="text-xs text-cream/60 mt-1">PNG / JPG / WEBP</span>
@@ -724,7 +768,10 @@
 
           <article style="transition-delay: 200ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[222px] group hover:border-terracotta transition-colors">
             <div class="gallery-slot-preview">
-              <span class="pixel-asset sprite-meow" role="img" aria-label="Ilustrasi kucing oren mengeong"></span>
+              <svg viewBox="0 0 16 16" class="w-10 h-10 pixelated mb-3 opacity-80 group-hover:scale-110 transition-transform">
+              <rect x="2" y="3" width="12" height="10" fill="#24201C" stroke="#D95D39" stroke-width="1"/>
+              <polygon points="7,6 11,8 7,10" fill="#F6F1E7"/>
+            </svg>
             </div>
             <span class="font-pixel text-[11px] text-terracotta">SLOT 02 • ANIMATION</span>
             <span class="text-xs text-cream/60 mt-1">GIF / WEBM / MP4</span>
@@ -732,7 +779,12 @@
 
           <article style="transition-delay: 300ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[222px] group hover:border-sage transition-colors">
             <div class="gallery-slot-preview">
-              <span class="pixel-asset sprite-cassette" role="img" aria-label="Ilustrasi kaset retro"></span>
+              <svg viewBox="0 0 16 16" class="w-10 h-10 pixelated mb-3 opacity-80 group-hover:scale-110 transition-transform">
+              <rect x="3" y="2" width="10" height="12" fill="#24201C" stroke="#5B8C5A" stroke-width="1"/>
+              <rect x="5" y="5" width="6" height="1" fill="#F6F1E7"/>
+              <rect x="5" y="8" width="4" height="1" fill="#E09F3E"/>
+              <rect x="5" y="11" width="5" height="1" fill="#5B8C5A"/>
+            </svg>
             </div>
             <span class="font-pixel text-[11px] text-sage">SLOT 03 • VIDEO</span>
             <span class="text-xs text-cream/60 mt-1">MP4 / VIDEO EMBED</span>
