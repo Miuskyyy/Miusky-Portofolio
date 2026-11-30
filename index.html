@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIUSKY PROJECT | Fahmi (miusky)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, JetBrains Mono, Silkscreen & Press Start 2P -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            pixel: ['"Silkscreen"', 'monospace'],
+            pixelTitle: ['"Press Start 2P"', 'monospace'],
+          },
+          colors: {
+            espresso: '#161412',
+            charcoal: '#1E1B18',
+            cardWarm: '#24201C',
+            borderWarm: '#38322C',
+            parchment: '#F6F1E7',
+            cream: '#F4EFE6',
+            terracotta: '#D95D39',
+            sage: '#5B8C5A',
+            ochre: '#E09F3E',
+          },
+          boxShadow: {
+            pixel: '4px 4px 0px 0px #0D0B0A',
+            'pixel-sm': '2px 2px 0px 0px #0D0B0A',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Crisp Pixel Rendering */
+    .pixelated {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Warm Earthy Base Canvas (No Purple/Blue Gradients) */
+    body {
+      background-color: #161412;
+      color: #F4EFE6;
+    }
+
+    /* Pixel Cat & Props Animations */
+    @keyframes catIdleBreathe {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-2px) scaleY(0.97); }
+    }
+
+    @keyframes catWalkCycle {
+      0% { transform: translateY(0px) rotate(-3deg); }
+      25% { transform: translateY(-5px) rotate(0deg); }
+      50% { transform: translateY(0px) rotate(3deg); }
+      75% { transform: translateY(-5px) rotate(0deg); }
+      100% { transform: translateY(0px) rotate(-3deg); }
+    }
+
+    @keyframes catJump {
+      0% { transform: translateY(0) scale(1.08, 0.9); }
+      40% { transform: translateY(-20px) scale(0.95, 1.08); }
+      75% { transform: translateY(-4px) scale(1.02, 0.98); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    @keyframes leafFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+
+    .anim-cat-idle {
+      animation: catIdleBreathe 1.9s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .anim-cat-walk {
+      animation: catWalkCycle 0.38s steps(2, end) infinite;
+      transform-origin: bottom center;
+    }
+
+    .anim-cat-jump {
+      animation: catJump 0.45s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+      transform-origin: bottom center;
+    }
+
+    .anim-tail {
+      animation: tailWag 1.7s ease-in-out infinite;
+      transform-origin: left bottom;
+    }
+
+    .anim-leaf {
+      animation: leafFloat 4.8s ease-in-out infinite;
+    }
+
+    /* Pronounced Dynamic Scroll Reveal Choreography */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(52px) scale(0.94) rotateX(4deg);
+      transform-origin: center top;
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.78s cubic-bezier(0.34, 1.45, 0.64, 1);
+      will-change: transform, opacity;
+    }
+
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotateX(0deg);
+    }
+
+    .reveal-stagger {
+      opacity: 0;
+      transform: translateY(28px) scale(0.92);
+      transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .is-visible .reveal-stagger {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Crisp Speech Bubble */
+    .pixel-bubble {
+      position: relative;
+      background-color: #F6F1E7;
+      color: #161412;
+      border: 2px solid #0D0B0A;
+      box-shadow: 3px 3px 0px #0D0B0A;
+    }
+
+    .pixel-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 24px;
+      width: 12px;
+      height: 12px;
+      background-color: #F6F1E7;
+      border-right: 2px solid #0D0B0A;
+      border-bottom: 2px solid #0D0B0A;
+      transform: rotate(45deg);
+    }
+
+    /* Custom Warm Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #161412;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #38322C;
+      border: 2px solid #161412;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D95D39;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-cream overflow-x-hidden pb-24">
+
+  <!-- =================================================================
+       16-BIT PIXEL ART SCENIC BACKGROUND CANVAS (MULTI-LAYER PARALLAX)
+       ================================================================= -->
+  <canvas id="pixel-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 pixelated"></canvas>
+
+  <!-- Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-espresso/80 pointer-events-none">
+    <div id="scroll-progress-bar" class="h-full bg-ochre transition-all duration-75" style="width: 0%;"></div>
+  </div>
+
+  <!-- =================================================================
+       HEADER / NAVBAR: FAHMI (MIUSKY) + ID/EN + LO-FI BEAT TOGGLE
+       ================================================================= -->
+  <header class="sticky top-0 z-40 px-4 sm:px-6 pt-4">
+    <nav class="max-w-5xl mx-auto bg-charcoal/95 backdrop-blur-md border-2 border-borderWarm rounded-xl px-4 sm:px-6 py-3 shadow-pixel flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand Identity (Orange Cat Emblem + Single Text: Fahmi (miusky)) -->
+      <a href="#beranda" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-lg bg-cardWarm border-2 border-ochre flex items-center justify-center group-hover:-translate-y-0.5 transition-transform">
+          <!-- Mini Orange Tabby Pixel Cat Emblem -->
+          <svg viewBox="0 0 16 16" class="w-7 h-7 pixelated">
+            <rect x="3" y="2" width="2" height="2" fill="#E67E22"/>
+            <rect x="11" y="2" width="2" height="2" fill="#E67E22"/>
+            <rect x="3" y="4" width="10" height="7" fill="#F39C12"/>
+            <rect x="7" y="4" width="2" height="2" fill="#C05621"/>
+            <rect x="5" y="7" width="2" height="2" fill="#161412"/>
+            <rect x="9" y="7" width="2" height="2" fill="#161412"/>
+            <rect x="7" y="9" width="2" height="1" fill="#F6F1E7"/>
+            <rect x="4" y="11" width="8" height="3" fill="#5B8C5A"/>
+          </svg>
+        </div>
+        <span class="font-pixel font-bold text-xs sm:text-sm text-cream tracking-tight">
+          Fahmi (miusky)
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="hidden lg:flex items-center gap-5 text-sm font-medium text-cream/80">
+        <a href="#beranda" data-i18n="navHome" class="hover:text-ochre transition-colors">Beranda</a>
+        <a href="#proyek" data-i18n="navProjects" class="hover:text-terracotta transition-colors">Web Project</a>
+        <a href="#galeri" data-i18n="navGallery" class="hover:text-sage transition-colors">Art &amp; Animasi</a>
+        <a href="#kontak" data-i18n="navContact" class="hover:text-ochre transition-colors">Kontak</a>
+      </div>
+
+      <!-- Right Controls: Language Switcher (ID/EN) + Lo-Fi BGM + Social Icons -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Bilingual Switcher ID / EN -->
+        <button
+          id="lang-toggle"
+          type="button"
+          aria-label="Ganti Bahasa Indonesia atau Inggris"
+          title="Switch Language (ID / EN)"
+          class="px-2.5 py-2 rounded-lg bg-cardWarm hover:bg-borderWarm border-2 border-borderWarm text-[11px] font-pixel text-cream flex items-center gap-1 shadow-pixel-sm active:translate-y-0.5 transition-all"
+        >
+          <span id="lang-id" class="text-ochre font-bold">ID</span>
+          <span class="text-cream/40">|</span>
+          <span id="lang-en" class="text-cream/60">EN</span>
+        </button>
+
+        <!-- Lo-Fi Chillhop Beat BGM Toggle -->
+        <button
+          id="bgm-toggle"
+          type="button"
+          class="px-2.5 sm:px-3 py-2 rounded-lg bg-cardWarm hover:bg-borderWarm border-2 border-borderWarm text-[10px] sm:text-xs font-pixel text-cream flex items-center gap-1.5 shadow-pixel-sm active:translate-y-0.5 transition-all"
+          title="Putar / Matikan Lo-Fi Beat"
+        >
+          <span id="bgm-icon">🔇</span>
+          <span id="bgm-label">LO-FI: OFF</span>
+        </button>
+
+        <!-- Instagram Icon Link -->
+        <a
+          href="https://www.instagram.com/itsmiusky/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram @itsmiusky"
+          title="Instagram @itsmiusky"
+          class="p-2 rounded-lg bg-cardWarm hover:bg-terracotta text-cream border-2 border-borderWarm shadow-pixel-sm transition-colors"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+        </a>
+
+        <!-- Gmail Icon Link -->
+        <a
+          href="mailto:themiusky@gmail.com"
+          aria-label="Email themiusky@gmail.com"
+          title="Gmail: themiusky@gmail.com"
+          class="p-2 rounded-lg bg-cardWarm hover:bg-sage text-cream border-2 border-borderWarm shadow-pixel-sm transition-colors"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =================================================================
+       MAIN CONTENT
+       ================================================================= -->
+  <main class="relative z-10">
+
+    <!-- ===============================================================
+         1. HERO SECTION: LARGE MIUSKY PROJECT + ORANGE CAT
+         =============================================================== -->
+    <section id="beranda" class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-16 md:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+        <!-- Left Copy (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Main Hero Title: Extra Large MIUSKY PROJECT in Crisp Pixel Font -->
+          <h1 class="font-pixelTitle text-4xl sm:text-6xl lg:text-[64px] text-cream leading-[1.18] tracking-tight drop-shadow-[5px_5px_0px_#0D0B0A]">
+            <span class="block">MIUSKY</span>
+            <span class="block text-terracotta mt-1">PROJECT</span>
+          </h1>
+
+          <p data-i18n="heroDesc" class="text-cream/90 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Halo, aku <strong class="text-cream font-semibold">Fahmi (miusky)</strong>. Ini adalah ruang dokumentasi dan etalase proyek digitalku, mulai dari web pembelajaran tekstil, utilitas dokumen, pembuat subtitle komik, hingga tempat menempelkan karya art dan animasi ke depannya.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a
+              href="#proyek"
+              data-i18n="heroCtaProjects"
+              class="px-5 py-3 rounded-lg bg-terracotta hover:bg-[#e56b47] text-cream font-bold text-sm border-2 border-[#0D0B0A] shadow-pixel active:translate-y-0.5 transition-all"
+            >
+              Lihat Web Project ↓
+            </a>
+
+            <a
+              href="#galeri"
+              data-i18n="heroCtaGallery"
+              class="px-5 py-3 rounded-lg bg-cardWarm hover:bg-borderWarm text-cream font-semibold text-sm border-2 border-borderWarm shadow-pixel-sm transition-all"
+            >
+              Slot Art &amp; Animasi
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Orange Pixel Cat Mascot Card (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="bg-cardWarm/95 backdrop-blur-sm border-2 border-borderWarm rounded-2xl p-5 shadow-pixel">
+            <!-- Window Top Bar -->
+            <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-borderWarm">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 bg-terracotta inline-block"></span>
+                <span class="w-3 h-3 bg-ochre inline-block"></span>
+                <span class="w-3 h-3 bg-sage inline-block"></span>
+              </div>
+              <span class="font-pixel text-[10px] text-ochre">MIUSKY_OREN.SPRITE</span>
+            </div>
+
+            <!-- Cozy Studio Corner Stage -->
+            <div class="relative h-64 rounded-xl bg-espresso border-2 border-borderWarm p-5 flex flex-col justify-between overflow-hidden">
+              <!-- Speech Bubble -->
+              <div id="hero-cat-bubble" class="pixel-bubble rounded-lg px-3.5 py-2.5 font-pixel text-[11px] leading-snug max-w-[270px] z-20">
+                Meow~! Aku kucing oren penjaga MIUSKY PROJECT. Klik aku buat dengar suara kucing! 🐾
+              </div>
+
+              <!-- Warm Desk & Orange Tabby Pixel Cat Mascot -->
+              <div
+                id="hero-cat-btn"
+                role="button"
+                tabindex="0"
+                aria-label="Kucing oren pixel Miusky"
+                class="relative self-center mt-auto cursor-pointer select-none z-10 group"
+              >
+                <svg viewBox="0 0 26 22" class="w-40 h-32 pixelated">
+                  <!-- Books & Mug Prop on Desk -->
+                  <rect x="1" y="14" width="5" height="2" fill="#5B8C5A"/>
+                  <rect x="1" y="16" width="6" height="2" fill="#D95D39"/>
+                  <rect x="21" y="14" width="3" height="4" fill="#F6F1E7"/>
+                  <rect x="22" y="12" width="1" height="2" fill="#E09F3E"/>
+
+                  <!-- Orange Cat Striped Tail -->
+                  <g class="anim-tail">
+                    <rect x="17" y="13" width="3" height="2" fill="#F39C12"/>
+                    <rect x="19" y="10" width="2" height="3" fill="#C05621"/>
+                  </g>
+
+                  <!-- Orange Tabby Cat Body & Head (Breathing) -->
+                  <g class="anim-cat-idle">
+                    <!-- Ears -->
+                    <rect x="8" y="3" width="2" height="2" fill="#E67E22"/>
+                    <rect x="14" y="3" width="2" height="2" fill="#E67E22"/>
+                    <rect x="9" y="4" width="1" height="1" fill="#F6F1E7"/>
+                    <rect x="14" y="4" width="1" height="1" fill="#F6F1E7"/>
+
+                    <!-- Head (Warm Orange) -->
+                    <rect x="7" y="5" width="10" height="6" fill="#F39C12"/>
+                    <!-- Tabby Forehead Stripes -->
+                    <rect x="11" y="5" width="2" height="2" fill="#C05621"/>
+                    <rect x="9" y="5" width="1" height="1" fill="#C05621"/>
+                    <rect x="14" y="5" width="1" height="1" fill="#C05621"/>
+                    <!-- Cream Muzzle Patch -->
+                    <rect x="9" y="9" width="6" height="2" fill="#F6F1E7"/>
+
+                    <!-- Eyes (Open by default, blinks via JS) -->
+                    <g id="hero-cat-eyes-open">
+                      <rect x="9" y="7" width="2" height="2" fill="#161412"/>
+                      <rect x="13" y="7" width="2" height="2" fill="#161412"/>
+                      <rect x="9" y="7" width="1" height="1" fill="#F6F1E7"/>
+                      <rect x="13" y="7" width="1" height="1" fill="#F6F1E7"/>
+                    </g>
+                    <g id="hero-cat-eyes-blink" class="hidden">
+                      <rect x="9" y="8" width="2" height="1" fill="#161412"/>
+                      <rect x="13" y="8" width="2" height="1" fill="#161412"/>
+                    </g>
+
+                    <!-- Pink Nose & Whiskers -->
+                    <rect x="11" y="9" width="2" height="1" fill="#D95D39"/>
+                    <rect x="5" y="8" width="2" height="1" fill="#E09F3E"/>
+                    <rect x="17" y="8" width="2" height="1" fill="#E09F3E"/>
+
+                    <!-- Collar & Bell -->
+                    <rect x="8" y="11" width="8" height="1" fill="#5B8C5A"/>
+                    <rect x="11" y="11" width="2" height="1" fill="#F6F1E7"/>
+
+                    <!-- Sitting Orange Body with Cream Belly & Tabby Stripes -->
+                    <rect x="7" y="12" width="10" height="6" fill="#F39C12"/>
+                    <rect x="10" y="12" width="4" height="5" fill="#F6F1E7"/>
+                    <rect x="7" y="14" width="2" height="1" fill="#C05621"/>
+                    <rect x="15" y="14" width="2" height="1" fill="#C05621"/>
+
+                    <!-- Cream Paws -->
+                    <rect x="8" y="17" width="3" height="1" fill="#F6F1E7"/>
+                    <rect x="13" y="17" width="3" height="1" fill="#F6F1E7"/>
+                  </g>
+
+                  <!-- Wooden Studio Floor / Desk -->
+                  <rect x="0" y="18" width="26" height="4" fill="#4A3525"/>
+                  <rect x="0" y="18" width="26" height="1" fill="#70523B"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="mt-3.5 flex items-center justify-between text-xs text-cream/70">
+              <span class="font-pixel text-[10px] text-ochre">MAIN CAT • ORANGE TABBY</span>
+              <span data-i18n="clickMeowHint" class="font-mono text-[11px]">klik kucing = meow!</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         2. WEB PROJECTS SHOWCASE: 01. TBPEDIA, 02. MIDOCS, 03. MIKOMIK-LENS
+         =============================================================== -->
+    <section id="proyek" class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+      <div class="reveal-card flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="font-pixel text-xs text-ochre block mb-2">ARCHIVE 01 • WEB APPLICATIONS</span>
+          <h2 data-i18n="projectsHeading" class="font-sans text-2xl sm:text-4xl font-extrabold text-cream tracking-tight">
+            Web Project Pilihan
+          </h2>
+        </div>
+        <p data-i18n="projectsSub" class="text-cream/75 text-sm max-w-md">
+          Kumpulan aplikasi web buatan Fahmi (miusky) yang bisa langsung dipakai lewat browser.
+        </p>
+      </div>
+
+      <div class="space-y-12">
+
+        <!-- ===========================================================
+             PROJECT 01: TBPEDIA (4 KELOMPOK JURUSAN KAMPUS)
+             =========================================================== -->
+        <article class="reveal-card bg-cardWarm/95 backdrop-blur-sm border-2 border-borderWarm hover:border-ochre rounded-2xl p-6 sm:p-8 shadow-pixel transition-colors">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <!-- Interactive 4 Campus Majors Preview Card (5 cols) -->
+            <div class="lg:col-span-5">
+              <div class="rounded-xl bg-espresso border-2 border-borderWarm overflow-hidden">
+                <div class="bg-charcoal px-3.5 py-2.5 border-b-2 border-borderWarm flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 bg-terracotta"></span>
+                    <span class="w-2.5 h-2.5 bg-ochre"></span>
+                    <span class="w-2.5 h-2.5 bg-sage"></span>
+                  </div>
+                  <span class="font-mono text-[11px] text-cream/70">tbpedia.vercel.app</span>
+                </div>
+
+                <!-- 4 Campus Majors Interactive Grid -->
+                <div class="p-5 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span data-i18n="tbBadge" class="font-pixel text-[10px] text-ochre">4 KELOMPOK KEILMUAN</span>
+                    <span class="px-2 py-0.5 bg-ochre/20 text-ochre font-pixel text-[9px] rounded">TEKSTIL</span>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2.5 pt-1" id="tb-major-grid">
+                    <button
+                      type="button"
+                      data-major="teknik"
+                      style="transition-delay: 80ms;"
+                      class="reveal-stagger tb-major-btn text-left bg-cardWarm border-2 border-ochre rounded-lg p-2.5 transition-all"
+                    >
+                      <span data-i18n="major1Title" class="font-pixel text-[10px] text-ochre block">TEKNIK TEKSTIL</span>
+                      <span data-i18n="major1Sub" class="text-[11px] text-cream/75 block mt-0.5">Pintal, tenun &amp; rajut</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      data-major="kimia"
+                      style="transition-delay: 160ms;"
+                      class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-terracotta rounded-lg p-2.5 transition-all"
+                    >
+                      <span data-i18n="major2Title" class="font-pixel text-[10px] text-terracotta block">KIMIA TEKSTIL</span>
+                      <span data-i18n="major2Sub" class="text-[11px] text-cream/75 block mt-0.5">Pencelupan &amp; proses kimia</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      data-major="garmen"
+                      style="transition-delay: 240ms;"
+                      class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-sage rounded-lg p-2.5 transition-all"
+                    >
+                      <span data-i18n="major3Title" class="font-pixel text-[10px] text-sage block">PRODUKSI GARMEN</span>
+                      <span data-i18n="major3Sub" class="text-[11px] text-cream/75 block mt-0.5">Manufaktur &amp; pola busana</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      data-major="fashion"
+                      style="transition-delay: 320ms;"
+                      class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-ochre rounded-lg p-2.5 transition-all"
+                    >
+                      <span data-i18n="major4Title" class="font-pixel text-[10px] text-cream block">FASHION DESIGN</span>
+                      <span data-i18n="major4Sub" class="text-[11px] text-cream/75 block mt-0.5">Estetika &amp; rancangan busana</span>
+                    </button>
+                  </div>
+
+                  <!-- Dynamic Detail Box when clicking any of the 4 campus majors -->
+                  <div id="tb-major-detail" class="p-2.5 rounded-lg bg-cardWarm border border-borderWarm font-mono text-[11px] text-cream/85">
+                    Teknik Tekstil: Mempelajari rekayasa serat, pemintalan benang, pertenunan, dan perajutan kain.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Description + Cream/Orange Yarn Cat Companion (7 cols) -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span data-i18n="p1Tag" class="font-pixel text-[11px] text-ochre">01 • TEKSTIL &amp; FASHION</span>
+                  <h3 class="font-sans text-2xl sm:text-3xl font-extrabold text-cream mt-1">
+                    TBpedia
+                  </h3>
+                </div>
+
+                <!-- Pixel Cat Companion #1: Cream & Orange Yarn Cat -->
+                <div
+                  data-cat="tbpedia"
+                  role="button"
+                  tabindex="0"
+                  title="Klik kucing TBpedia (Meow!)"
+                  class="cat-companion flex items-center gap-3 bg-espresso border-2 border-borderWarm hover:border-ochre rounded-xl px-3.5 py-2 cursor-pointer select-none transition-colors"
+                >
+                  <svg viewBox="0 0 20 16" class="w-12 h-10 pixelated anim-cat-idle shrink-0">
+                    <!-- Cream Cat with Orange Ears & Yarn Ball -->
+                    <rect x="2" y="2" width="2" height="2" fill="#F39C12"/>
+                    <rect x="8" y="2" width="2" height="2" fill="#F39C12"/>
+                    <rect x="2" y="4" width="8" height="6" fill="#F6F1E7"/>
+                    <rect x="4" y="6" width="1" height="1" fill="#161412"/>
+                    <rect x="7" y="6" width="1" height="1" fill="#161412"/>
+                    <rect x="5" y="8" width="2" height="1" fill="#D95D39"/>
+                    <rect x="2" y="10" width="8" height="4" fill="#F6F1E7"/>
+                    <!-- Yarn Ball -->
+                    <rect x="12" y="8" width="6" height="6" fill="#D95D39"/>
+                    <rect x="13" y="9" width="4" height="1" fill="#F6F1E7"/>
+                    <rect x="13" y="11" width="4" height="1" fill="#E09F3E"/>
+                    <rect x="10" y="13" width="3" height="1" fill="#D95D39"/>
+                  </svg>
+                  <div>
+                    <span data-i18n="cat1Label" class="font-pixel text-[9px] text-ochre block">KUCING TEKSTIL</span>
+                    <span id="cat-msg-tbpedia" class="text-xs text-cream/85 block">
+                      "Teknik, Kimia, Garmen &amp; Fashion!"
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <p data-i18n="p1Desc" class="text-cream/85 text-sm sm:text-base leading-relaxed">
+                Web untuk membantu memahami dunia tekstil secara menyeluruh. Tidak hanya seputar tenun, tetapi terbagi ke dalam 4 kelompok utama: Teknik Tekstil, Kimia Tekstil, Produksi Garmen, dan Fashion Design.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span data-i18n="major1Badge" class="px-2.5 py-1 rounded bg-espresso border border-borderWarm font-mono text-xs text-ochre">Teknik Tekstil</span>
+                <span data-i18n="major2Badge" class="px-2.5 py-1 rounded bg-espresso border border-borderWarm font-mono text-xs text-terracotta">Kimia Tekstil</span>
+                <span data-i18n="major3Badge" class="px-2.5 py-1 rounded bg-espresso border border-borderWarm font-mono text-xs text-sage">Produksi Garmen</span>
+                <span data-i18n="major4Badge" class="px-2.5 py-1 rounded bg-espresso border border-borderWarm font-mono text-xs text-cream">Fashion Design</span>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center gap-4">
+                <a
+                  href="https://tbpedia.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-ochre hover:bg-[#ebae4e] text-espresso font-bold text-sm border-2 border-[#0D0B0A] shadow-pixel-sm active:translate-y-0.5 transition-all"
+                >
+                  <span data-i18n="openWebBtn">Buka Web</span>
+                  <span>↗</span>
+                </a>
+                <span class="font-mono text-xs text-cream/50">https://tbpedia.vercel.app/</span>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- ===========================================================
+             PROJECT 02: MIDOCS (BLACK & WHITE TUXEDO CAT)
+             =========================================================== -->
+        <article class="reveal-card bg-cardWarm/95 backdrop-blur-sm border-2 border-borderWarm hover:border-sage rounded-2xl p-6 sm:p-8 shadow-pixel transition-colors">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <!-- Description + Black & White Tuxedo Cat Companion (7 cols) -->
+            <div class="lg:col-span-7 space-y-4 order-2 lg:order-1">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span data-i18n="p2Tag" class="font-pixel text-[11px] text-sage">02 • FILE &amp; PDF ORGANIZER</span>
+                  <h3 class="font-sans text-2xl sm:text-3xl font-extrabold text-cream mt-1">
+                    MiDocs
+                  </h3>
+                </div>
+
+                <!-- Pixel Cat Companion #2: Black & White Tuxedo Cat -->
+                <div
+                  data-cat="midocs"
+                  role="button"
+                  tabindex="0"
+                  title="Klik kucing hitam-putih MiDocs (Meow!)"
+                  class="cat-companion flex items-center gap-3 bg-espresso border-2 border-borderWarm hover:border-sage rounded-xl px-3.5 py-2 cursor-pointer select-none transition-colors"
+                >
+                  <svg viewBox="0 0 20 16" class="w-12 h-10 pixelated anim-cat-idle shrink-0">
+                    <!-- Black & White Tuxedo Cat -->
+                    <rect x="2" y="2" width="2" height="2" fill="#11100F"/>
+                    <rect x="8" y="2" width="2" height="2" fill="#11100F"/>
+                    <rect x="2" y="4" width="8" height="6" fill="#11100F"/>
+                    <!-- White Muzzle & Chest -->
+                    <rect x="4" y="7" width="4" height="3" fill="#F6F1E7"/>
+                    <rect x="4" y="6" width="1" height="1" fill="#E09F3E"/>
+                    <rect x="7" y="6" width="1" height="1" fill="#E09F3E"/>
+                    <rect x="5" y="8" width="2" height="1" fill="#D95D39"/>
+                    <rect x="2" y="10" width="8" height="4" fill="#11100F"/>
+                    <rect x="4" y="10" width="4" height="4" fill="#F6F1E7"/>
+                    <!-- Neat Document Stack -->
+                    <rect x="12" y="6" width="6" height="2" fill="#F6F1E7"/>
+                    <rect x="12" y="9" width="6" height="2" fill="#5B8C5A"/>
+                    <rect x="12" y="12" width="6" height="2" fill="#F6F1E7"/>
+                  </svg>
+                  <div>
+                    <span data-i18n="cat2Label" class="font-pixel text-[9px] text-sage block">KUCING HITAM-PUTIH</span>
+                    <span id="cat-msg-midocs" class="text-xs text-cream/85 block">
+                      "PDF &amp; foto tertata rapi!"
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <p data-i18n="p2Desc" class="text-cream/85 text-sm sm:text-base leading-relaxed">
+                Web utilitas praktis untuk membantu merapikan file PDF, mengelola foto atau gambar, serta mempermudah kebutuhan pengolahan berkas harian langsung dari browser.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span data-i18n="p2Tag1" class="px-2.5 py-1 rounded bg-espresso border border-borderWarm font-mono text-xs text-cream/80">Rapikan PDF</span>
+                <span data-i18n="p2Tag2" class="px-2.5 py-1 rounded bg-espresso border border-borderWarm font-mono text-xs text-cream/80">Olah Foto &amp; Gambar</span>
+                <span data-i18n="p2Tag3" class="px-2.5 py-1 rounded bg-espresso border border-borderWarm font-mono text-xs text-cream/80">Bantu Kelola File</span>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center gap-4">
+                <a
+                  href="https://miuskyyy.github.io/MiDocs/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-sage hover:bg-[#6a9e69] text-espresso font-bold text-sm border-2 border-[#0D0B0A] shadow-pixel-sm active:translate-y-0.5 transition-all"
+                >
+                  <span data-i18n="openWebBtn">Buka Web</span>
+                  <span>↗</span>
+                </a>
+                <span class="font-mono text-xs text-cream/50">miuskyyy.github.io/MiDocs/</span>
+              </div>
+            </div>
+
+            <!-- Clean Visual Preview Card (5 cols) -->
+            <div class="lg:col-span-5 order-1 lg:order-2">
+              <div class="rounded-xl bg-espresso border-2 border-borderWarm overflow-hidden">
+                <div class="bg-charcoal px-3.5 py-2.5 border-b-2 border-borderWarm flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 bg-terracotta"></span>
+                    <span class="w-2.5 h-2.5 bg-ochre"></span>
+                    <span class="w-2.5 h-2.5 bg-sage"></span>
+                  </div>
+                  <span class="font-mono text-[11px] text-cream/70 truncate max-w-[190px]">miuskyyy.github.io/MiDocs</span>
+                </div>
+
+                <!-- File & Document Utility Visual -->
+                <div class="p-5 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-pixel text-[10px] text-sage">DOCUMENT &amp; FILE HELPER</span>
+                    <span class="px-2 py-0.5 bg-sage/20 text-sage font-pixel text-[9px] rounded">UTILITY</span>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2 pt-1">
+                    <div style="transition-delay: 100ms;" class="reveal-stagger bg-cardWarm border border-borderWarm rounded-lg p-3 text-center">
+                      <span class="font-pixel text-xs text-terracotta block">PDF</span>
+                      <span data-i18n="midocsCard1" class="text-[10px] text-cream/65 mt-1 block">Rapikan</span>
+                    </div>
+                    <div style="transition-delay: 180ms;" class="reveal-stagger bg-cardWarm border border-borderWarm rounded-lg p-3 text-center">
+                      <span class="font-pixel text-xs text-ochre block">FOTO</span>
+                      <span data-i18n="midocsCard2" class="text-[10px] text-cream/65 mt-1 block">Olah File</span>
+                    </div>
+                    <div style="transition-delay: 260ms;" class="reveal-stagger bg-cardWarm border border-borderWarm rounded-lg p-3 text-center">
+                      <span class="font-pixel text-xs text-sage block">DOCS</span>
+                      <span data-i18n="midocsCard3" class="text-[10px] text-cream/65 mt-1 block">Praktis</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- ===========================================================
+             PROJECT 03: MIKOMIK-LENS (CALICO SPOTTED CAT)
+             =========================================================== -->
+        <article class="reveal-card bg-cardWarm/95 backdrop-blur-sm border-2 border-borderWarm hover:border-terracotta rounded-2xl p-6 sm:p-8 shadow-pixel transition-colors">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <!-- Clean Visual Preview Card (5 cols) -->
+            <div class="lg:col-span-5">
+              <div class="rounded-xl bg-espresso border-2 border-borderWarm overflow-hidden">
+                <div class="bg-charcoal px-3.5 py-2.5 border-b-2 border-borderWarm flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 bg-terracotta"></span>
+                    <span class="w-2.5 h-2.5 bg-ochre"></span>
+                    <span class="w-2.5 h-2.5 bg-sage"></span>
+                  </div>
+                  <span class="font-mono text-[11px] text-cream/70 truncate max-w-[190px]">miuskyyy.github.io/MiKomik-Lens</span>
+                </div>
+
+                <!-- Comic Subtitle Generator Mockup -->
+                <div class="p-5 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-pixel text-[10px] text-terracotta">COMIC LENS ENGINE</span>
+                    <span class="px-2 py-0.5 bg-terracotta/20 text-terracotta font-pixel text-[9px] rounded">SUBTITLE</span>
+                  </div>
+
+                  <div class="bg-cardWarm border border-borderWarm rounded-lg p-3.5 space-y-2.5">
+                    <div style="transition-delay: 100ms;" class="reveal-stagger flex items-center gap-2">
+                      <span class="px-2 py-0.5 bg-parchment text-espresso font-pixel text-[9px]">PANEL 01</span>
+                      <span data-i18n="lensMockLabel" class="font-mono text-[11px] text-cream/70">Deteksi balon kata</span>
+                    </div>
+                    <div style="transition-delay: 200ms;" data-i18n="lensMockResult" class="reveal-stagger p-2.5 rounded bg-espresso border border-borderWarm font-mono text-xs text-ochre">
+                      → "Subtitle komik siap disalin &amp; diedit!"
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Description + Calico Cat Companion (7 cols) -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span data-i18n="p3Tag" class="font-pixel text-[11px] text-terracotta">03 • COMIC SUBTITLE TOOL</span>
+                  <h3 class="font-sans text-2xl sm:text-3xl font-extrabold text-cream mt-1">
+                    MiKomik-Lens
+                  </h3>
+                </div>
+
+                <!-- Pixel Cat Companion #3: Calico (White, Orange & Black Spots) Cat -->
+                <div
+                  data-cat="mikomik"
+                  role="button"
+                  tabindex="0"
+                  title="Klik kucing belang MiKomik-Lens (Meow!)"
+                  class="cat-companion flex items-center gap-3 bg-espresso border-2 border-borderWarm hover:border-terracotta rounded-xl px-3.5 py-2 cursor-pointer select-none transition-colors"
+                >
+                  <svg viewBox="0 0 20 16" class="w-12 h-10 pixelated anim-cat-idle shrink-0">
+                    <!-- Calico Cat -->
+                    <rect x="2" y="2" width="2" height="2" fill="#F39C12"/>
+                    <rect x="8" y="2" width="2" height="2" fill="#161412"/>
+                    <rect x="2" y="4" width="8" height="6" fill="#F6F1E7"/>
+                    <rect x="2" y="4" width="3" height="3" fill="#F39C12"/>
+                    <rect x="7" y="4" width="3" height="2" fill="#161412"/>
+                    <rect x="4" y="6" width="1" height="1" fill="#161412"/>
+                    <rect x="7" y="6" width="1" height="1" fill="#161412"/>
+                    <rect x="2" y="10" width="8" height="4" fill="#F6F1E7"/>
+                    <rect x="6" y="11" width="3" height="2" fill="#F39C12"/>
+                    <!-- Comic Speech Bubble Icon -->
+                    <rect x="12" y="4" width="6" height="5" fill="#F6F1E7"/>
+                    <rect x="13" y="6" width="4" height="1" fill="#D95D39"/>
+                    <rect x="13" y="9" width="2" height="2" fill="#F6F1E7"/>
+                  </svg>
+                  <div>
+                    <span data-i18n="cat3Label" class="font-pixel text-[9px] text-terracotta block">KUCING SUBTITLE</span>
+                    <span id="cat-msg-mikomik" class="text-xs text-cream/85 block">
+                      "Generate subtitle komik lebih praktis!"
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <p data-i18n="p3Desc" class="text-cream/85 text-sm sm:text-base leading-relaxed">
+                Web utilitas yang dirancang untuk membantu men-generate subtitle dan teks dialog pada halaman komik, sehingga proses pembuatan subtitle komik menjadi jauh lebih cepat dan praktis.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span data-i18n="p3Tag1" class="px-2.5 py-1 rounded bg-espresso border border-borderWarm font-mono text-xs text-cream/80">Generate Subtitle</span>
+                <span data-i18n="p3Tag2" class="px-2.5 py-1 rounded bg-espresso border border-borderWarm font-mono text-xs text-cream/80">Comic Workflow</span>
+                <span data-i18n="p3Tag3" class="px-2.5 py-1 rounded bg-espresso border border-borderWarm font-mono text-xs text-cream/80">Browser Tool</span>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center gap-4">
+                <a
+                  href="https://miuskyyy.github.io/MiKomik-Lens/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-terracotta hover:bg-[#e56b47] text-cream font-bold text-sm border-2 border-[#0D0B0A] shadow-pixel-sm active:translate-y-0.5 transition-all"
+                >
+                  <span data-i18n="openWebBtn">Buka Web</span>
+                  <span>↗</span>
+                </a>
+                <span class="font-mono text-xs text-cream/50">miuskyyy.github.io/MiKomik-Lens/</span>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         3. ART & ANIMATION CORNER: PINBOARD SLOT FOR FUTURE WORKS
+         =============================================================== -->
+    <section id="galeri" class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+      <div class="reveal-card bg-cardWarm/95 backdrop-blur-sm border-2 border-borderWarm rounded-2xl p-6 sm:p-10 shadow-pixel">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b-2 border-borderWarm">
+          <div>
+            <span class="font-pixel text-xs text-sage block mb-1.5">ARCHIVE 02 • SKETCHBOOK &amp; MOTION</span>
+            <h2 class="font-sans text-2xl sm:text-3xl font-extrabold text-cream">
+              Art &amp; Animation Corner
+            </h2>
+            <p data-i18n="galleryDesc" class="text-cream/75 text-sm mt-1">
+              Papan pajang khusus yang disiapkan untuk menempelkan karya ilustrasi, pixel art, dan animasi buatan miusky ke depannya.
+            </p>
+          </div>
+
+          <!-- Black & White Artist Pixel Cat holding Paintbrush -->
+          <div
+            data-cat="artist"
+            role="button"
+            tabindex="0"
+            title="Klik kucing pelukis (Meow!)"
+            class="cat-companion flex items-center gap-3 bg-espresso border-2 border-borderWarm hover:border-ochre rounded-xl px-4 py-2.5 self-start sm:self-auto cursor-pointer select-none transition-colors"
+          >
+            <svg viewBox="0 0 20 18" class="w-12 h-11 pixelated anim-cat-idle">
+              <!-- Beret & Black-White Artist Cat -->
+              <rect x="4" y="1" width="7" height="2" fill="#D95D39"/>
+              <rect x="3" y="3" width="8" height="6" fill="#161412"/>
+              <rect x="5" y="7" width="4" height="2" fill="#F6F1E7"/>
+              <rect x="5" y="5" width="1" height="1" fill="#E09F3E"/>
+              <rect x="8" y="5" width="1" height="1" fill="#E09F3E"/>
+              <rect x="3" y="9" width="8" height="6" fill="#5B8C5A"/>
+              <!-- Paintbrush -->
+              <rect x="14" y="3" width="2" height="3" fill="#F39C12"/>
+              <rect x="14" y="6" width="2" height="7" fill="#70523B"/>
+            </svg>
+            <div>
+              <span class="font-pixel text-[10px] text-ochre block">STUDIO BOARD</span>
+              <span id="cat-msg-artist" data-i18n="galleryStatus" class="font-mono text-[11px] text-cream/75">Siap diisi karya baru!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Framed Pinboard Slots ready for future Art / Animation embeds -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <!-- Slot 1 -->
+          <div style="transition-delay: 100ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-5 flex flex-col items-center justify-center text-center min-h-[190px] group hover:border-ochre transition-colors">
+            <svg viewBox="0 0 16 16" class="w-10 h-10 pixelated mb-3 opacity-80 group-hover:scale-110 transition-transform">
+              <rect x="2" y="2" width="12" height="12" fill="#24201C" stroke="#E09F3E" stroke-width="1"/>
+              <rect x="4" y="9" width="3" height="3" fill="#5B8C5A"/>
+              <rect x="7" y="7" width="4" height="5" fill="#D95D39"/>
+              <rect x="10" y="4" width="2" height="2" fill="#E09F3E"/>
+            </svg>
+            <span class="font-pixel text-[11px] text-ochre">SLOT ART #01</span>
+            <span data-i18n="slot1Desc" class="text-xs text-cream/60 mt-1">Ruang Ilustrasi / Pixel Art</span>
+          </div>
+
+          <!-- Slot 2 -->
+          <div style="transition-delay: 200ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-5 flex flex-col items-center justify-center text-center min-h-[190px] group hover:border-terracotta transition-colors">
+            <svg viewBox="0 0 16 16" class="w-10 h-10 pixelated mb-3 opacity-80 group-hover:scale-110 transition-transform">
+              <rect x="2" y="3" width="12" height="10" fill="#24201C" stroke="#D95D39" stroke-width="1"/>
+              <polygon points="7,6 11,8 7,10" fill="#F6F1E7"/>
+            </svg>
+            <span class="font-pixel text-[11px] text-terracotta">SLOT ANIMASI #02</span>
+            <span data-i18n="slot2Desc" class="text-xs text-cream/60 mt-1">Ruang Animasi / Motion Loop</span>
+          </div>
+
+          <!-- Slot 3 -->
+          <div style="transition-delay: 300ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-5 flex flex-col items-center justify-center text-center min-h-[190px] group hover:border-sage transition-colors">
+            <svg viewBox="0 0 16 16" class="w-10 h-10 pixelated mb-3 opacity-80 group-hover:scale-110 transition-transform">
+              <rect x="3" y="2" width="10" height="12" fill="#24201C" stroke="#5B8C5A" stroke-width="1"/>
+              <rect x="5" y="5" width="6" height="1" fill="#F6F1E7"/>
+              <rect x="5" y="8" width="4" height="1" fill="#E09F3E"/>
+              <rect x="5" y="11" width="5" height="1" fill="#5B8C5A"/>
+            </svg>
+            <span class="font-pixel text-[11px] text-sage">SLOT SKETCH #03</span>
+            <span data-i18n="slot3Desc" class="text-xs text-cream/60 mt-1">Catatan &amp; Eksperimen Visual</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         4. CONTACT & SOCIAL MEDIA SECTION
+         =============================================================== -->
+    <section id="kontak" class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+      <div class="reveal-card bg-cardWarm/95 backdrop-blur-sm border-2 border-borderWarm rounded-2xl p-6 sm:p-10 shadow-pixel">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-3">
+            <span class="font-pixel text-xs text-terracotta">CONNECT • SOCIAL &amp; EMAIL</span>
+            <h2 data-i18n="contactHeading" class="font-sans text-2xl sm:text-3xl font-extrabold text-cream">
+              Terhubung dengan Fahmi (miusky)
+            </h2>
+            <p data-i18n="contactDesc" class="text-cream/80 text-sm sm:text-base leading-relaxed">
+              Ingin menyapa, berdiskusi soal proyek web, tekstil, atau kolaborasi karya visual? Hubungi langsung lewat Instagram atau Gmail di samping.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Instagram Button with Crisp SVG Icon -->
+            <a
+              href="https://www.instagram.com/itsmiusky/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3.5 p-4 rounded-xl bg-espresso hover:bg-charcoal border-2 border-borderWarm hover:border-terracotta shadow-pixel-sm transition-all group"
+            >
+              <div class="w-10 h-10 rounded-lg bg-terracotta/15 border border-terracotta flex items-center justify-center text-terracotta group-hover:bg-terracotta group-hover:text-cream transition-colors shrink-0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <span class="font-pixel text-[10px] text-terracotta block">INSTAGRAM</span>
+                <span class="font-mono text-xs text-cream truncate block mt-0.5">@itsmiusky</span>
+              </div>
+            </a>
+
+            <!-- Gmail Card with Crisp SVG Icon + Copy Action -->
+            <div class="flex items-center justify-between gap-2 p-4 rounded-xl bg-espresso border-2 border-borderWarm hover:border-sage shadow-pixel-sm transition-all">
+              <a
+                href="mailto:themiusky@gmail.com"
+                class="flex items-center gap-3 min-w-0 group"
+              >
+                <div class="w-10 h-10 rounded-lg bg-sage/15 border border-sage flex items-center justify-center text-sage group-hover:bg-sage group-hover:text-espresso transition-colors shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <span class="font-pixel text-[10px] text-sage block">GMAIL</span>
+                  <span class="font-mono text-xs text-cream truncate block mt-0.5">themiusky@gmail.com</span>
+                </div>
+              </a>
+
+              <button
+                id="copy-email-btn"
+                type="button"
+                title="Salin alamat Gmail"
+                class="px-2.5 py-1.5 rounded bg-cardWarm hover:bg-sage hover:text-espresso border border-borderWarm font-pixel text-[9px] text-cream shrink-0 transition-colors"
+              >
+                COPY
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================
+       STICKY BOTTOM ORANGE PIXEL CAT OVERWORLD WALKING TRACK
+       ================================================================= -->
+  <div class="fixed bottom-0 inset-x-0 z-40 pointer-events-none select-none">
+    <!-- Walking Orange Pixel Cat Container -->
+    <div id="cat-walker-track" class="relative w-14 h-14 transition-transform duration-75" style="transform: translateX(16px);">
+      <!-- Mini Speech Bubble -->
+      <div
+        id="walker-cat-bubble"
+        class="opacity-0 scale-90 transition-all duration-200 absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap bg-parchment text-espresso font-pixel text-[9px] px-2.5 py-1 rounded border-2 border-[#0D0B0A] shadow-pixel-sm"
+      >
+        Meow~! 🐾
+      </div>
+
+      <!-- Clickable Walking Orange Pixel Cat -->
+      <div
+        id="walking-cat-btn"
+        role="button"
+        tabindex="0"
+        aria-label="Kucing oren berjalan saat scroll"
+        class="pointer-events-auto cursor-pointer w-14 h-14 flex items-end justify-center"
+      >
+        <div id="walking-cat-sprite" class="anim-cat-idle">
+          <svg viewBox="0 0 20 16" class="w-12 h-10 pixelated drop-shadow-[0_2px_0_rgba(0,0,0,0.9)]">            <!-- Orange Striped Tail -->
+            <rect x="1" y="7" width="3" height="2" fill="#F39C12"/>
+            <rect x="0" y="5" width="2" height="2" fill="#C05621"/>
+            <!-- Orange Body with Tabby Stripes -->
+            <rect x="4" y="8" width="9" height="5" fill="#F39C12"/>
+            <rect x="6" y="8" width="2" height="2" fill="#C05621"/>
+            <rect x="9" y="8" width="2" height="2" fill="#C05621"/>
+            <!-- Orange Head (Facing Right) -->
+            <rect x="10" y="3" width="7" height="6" fill="#F39C12"/>
+            <rect x="11" y="1" width="2" height="2" fill="#E67E22"/>
+            <rect x="15" y="1" width="2" height="2" fill="#E67E22"/>
+            <!-- Eye & Nose -->
+            <rect x="14" y="5" width="1.5" height="1.5" fill="#161412"/>
+            <rect x="16" y="7" width="1" height="1" fill="#D95D39"/>
+            <!-- Cream Paws / Legs -->
+            <rect x="5" y="13" width="2" height="3" fill="#F6F1E7"/>
+            <rect x="11" y="13" width="2" height="3" fill="#F6F1E7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Warm Terracotta & Sage Pixel Ground Strip with Updated Order -->
+    <div class="h-5 w-full bg-[#3A281C] border-t-4 border-sage relative overflow-hidden">
+      <div
+        class="h-1 w-full opacity-75"
+        style="background-image: repeating-linear-gradient(90deg, #E09F3E 0px, #E09F3E 4px, transparent 4px, transparent 24px);"
+      ></div>
+      <div class="max-w-5xl mx-auto px-6 flex justify-between items-center text-[8px] font-pixel text-cream/70 pt-0.5">
+        <span>🧶 01. TBPEDIA</span>
+        <span>📁 02. MIDOCS</span>
+        <span>💬 03. MIKOMIK-LENS</span>
+        <span>🎨 STUDIO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       PIXEL PAW/HEART PARTICLE CANVAS & TOAST NOTIFICATION
+       ================================================================= -->
+  <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <div
+    id="toast-box"
+    class="fixed top-20 right-6 z-50 -translate-y-6 opacity-0 pointer-events-none transition-all duration-300 bg-parchment text-espresso font-pixel text-xs px-4 py-3 rounded-lg border-2 border-[#0D0B0A] shadow-pixel"
+  >
+    <span id="toast-text">Tersalin!</span>
+  </div>
+
+  <!-- =================================================================
+       INTERACTIVE SCRIPT: LO-FI CHILLHOP BEAT, CAT MEOW SFX & ID/EN
+       ================================================================= -->
+  <script>
+    // ---------------------------------------------------------------
+    // 1. BILINGUAL (ID / EN) CONTENT DICTIONARY & STATE
+    // ---------------------------------------------------------------
+    let currentLang = 'id';
+
+    const i18nData = {
+      id: {
+        navHome: 'Beranda',
+        navProjects: 'Web Project',
+        navGallery: 'Art & Animasi',
+        navContact: 'Kontak',
+        heroDesc:
+          'Halo, aku <strong class="text-cream font-semibold">Fahmi (miusky)</strong>. Ini adalah ruang dokumentasi dan etalase proyek digitalku, mulai dari web pembelajaran tekstil, utilitas dokumen, pembuat subtitle komik, hingga tempat menempelkan karya art dan animasi ke depannya.',
+        heroCtaProjects: 'Lihat Web Project ↓',
+        heroCtaGallery: 'Slot Art & Animasi',
+        clickMeowHint: 'klik kucing = meow!',
+        projectsHeading: 'Web Project Pilihan',
+        projectsSub:
+          'Kumpulan aplikasi web buatan Fahmi (miusky) yang bisa langsung dipakai lewat browser.',
+        tbBadge: '4 KELOMPOK KEILMUAN',
+        major1Title: 'TEKNIK TEKSTIL',
+        major1Sub: 'Pintal, tenun & rajut',
+        major2Title: 'KIMIA TEKSTIL',
+        major2Sub: 'Pencelupan & proses kimia',
+        major3Title: 'PRODUKSI GARMEN',
+        major3Sub: 'Manufaktur & pola busana',
+        major4Title: 'FASHION DESIGN',
+        major4Sub: 'Estetika & rancangan busana',
+        p1Tag: '01 • TEKSTIL & FASHION',
+        cat1Label: 'KUCING TEKSTIL',
+        p1Desc:
+          'Web untuk membantu memahami dunia tekstil secara menyeluruh. Tidak hanya seputar tenun, tetapi terbagi ke dalam 4 kelompok utama: Teknik Tekstil, Kimia Tekstil, Produksi Garmen, dan Fashion Design.',
+        major1Badge: 'Teknik Tekstil',
+        major2Badge: 'Kimia Tekstil',
+        major3Badge: 'Produksi Garmen',
+        major4Badge: 'Fashion Design',
+        p2Tag: '02 • FILE & PDF ORGANIZER',
+        cat2Label: 'KUCING HITAM-PUTIH',
+        p2Desc:
+          'Web utilitas praktis untuk membantu merapikan file PDF, mengelola foto atau gambar, serta mempermudah kebutuhan pengolahan berkas harian langsung dari browser.',
+        p2Tag1: 'Rapikan PDF',
+        p2Tag2: 'Olah Foto & Gambar',
+        p2Tag3: 'Bantu Kelola File',
+        midocsCard1: 'Rapikan',
+        midocsCard2: 'Olah File',
+        midocsCard3: 'Praktis',
+        lensMockLabel: 'Deteksi balon kata',
+        lensMockResult: '→ "Subtitle komik siap disalin & diedit!"',
+        p3Tag: '03 • COMIC SUBTITLE TOOL',
+        cat3Label: 'KUCING SUBTITLE',
+        p3Desc:
+          'Web utilitas yang dirancang untuk membantu men-generate subtitle dan teks dialog pada halaman komik, sehingga proses pembuatan subtitle komik menjadi jauh lebih cepat dan praktis.',
+        p3Tag1: 'Generate Subtitle',
+        p3Tag2: 'Comic Workflow',
+        p3Tag3: 'Browser Tool',
+        openWebBtn: 'Buka Web',
+        galleryDesc:
+          'Papan pajang khusus yang disiapkan untuk menempelkan karya ilustrasi, pixel art, dan animasi buatan miusky ke depannya.',
+        galleryStatus: 'Siap diisi karya baru!',
+        slot1Desc: 'Ruang Ilustrasi / Pixel Art',
+        slot2Desc: 'Ruang Animasi / Motion Loop',
+        slot3Desc: 'Catatan & Eksperimen Visual',
+        contactHeading: 'Terhubung dengan Fahmi (miusky)',
+        contactDesc:
+          'Ingin menyapa, berdiskusi soal proyek web, tekstil, atau kolaborasi karya visual? Hubungi langsung lewat Instagram atau Gmail di samping.',
+      },
+      en: {
+        navHome: 'Home',
+        navProjects: 'Web Projects',
+        navGallery: 'Art & Animation',
+        navContact: 'Contact',
+        heroDesc:
+          'Hi, I am <strong class="text-cream font-semibold">Fahmi (miusky)</strong>. This is my digital workshop and showcase, featuring a textile learning web, document organizer, comic subtitle generator, and a corner reserved for upcoming art and animation works.',
+        heroCtaProjects: 'Explore Web Projects ↓',
+        heroCtaGallery: 'Art & Animation Slots',
+        clickMeowHint: 'click cat = meow!',
+        projectsHeading: 'Featured Web Projects',
+        projectsSub:
+          'A collection of browser-ready web applications crafted by Fahmi (miusky).',
+        tbBadge: '4 TEXTILE DEPARTMENTS',
+        major1Title: 'TEXTILE ENGINEERING',
+        major1Sub: 'Spinning, weaving & knitting',
+        major2Title: 'TEXTILE CHEMISTRY',
+        major2Sub: 'Dyeing & chemical finishing',
+        major3Title: 'GARMENT PRODUCTION',
+        major3Sub: 'Apparel manufacturing & patterns',
+        major4Title: 'FASHION DESIGN',
+        major4Sub: 'Apparel aesthetics & design',
+        p1Tag: '01 • TEXTILE & FASHION',
+        cat1Label: 'TEXTILE CAT',
+        p1Desc:
+          'A comprehensive web platform to understand the textile world, going beyond weaving into 4 core fields: Textile Engineering, Textile Chemistry, Garment Production, and Fashion Design.',
+        major1Badge: 'Textile Engineering',
+        major2Badge: 'Textile Chemistry',
+        major3Badge: 'Garment Production',
+        major4Badge: 'Fashion Design',
+        p2Tag: '02 • FILE & PDF ORGANIZER',
+        cat2Label: 'TUXEDO CAT',
+        p2Desc:
+          'A handy web utility designed to organize PDF files, manage photos and images, and streamline everyday document workflows right in your browser.',
+        p2Tag1: 'Organize PDF',
+        p2Tag2: 'Photo & Image Tools',
+        p2Tag3: 'File Helper',
+        midocsCard1: 'Organize',
+        midocsCard2: 'Edit Files',
+        midocsCard3: 'Handy',
+        lensMockLabel: 'Speech bubble detection',
+        lensMockResult: '→ "Comic subtitles ready to copy & edit!"',
+        p3Tag: '03 • COMIC SUBTITLE TOOL',
+        cat3Label: 'SUBTITLE CAT',
+        p3Desc:
+          'A browser utility built to generate dialogue subtitles for comic pages, making comic subtitling and translation workflows much faster and smoother.',
+        p3Tag1: 'Generate Subtitles',
+        p3Tag2: 'Comic Workflow',
+        p3Tag3: 'Browser Tool',
+        openWebBtn: 'Open Web',
+        galleryDesc:
+          'A dedicated pinboard prepared to showcase upcoming illustrations, pixel art, and animations created by miusky.',
+        galleryStatus: 'Ready for new works!',
+        slot1Desc: 'Illustration / Pixel Art Space',
+        slot2Desc: 'Animation / Motion Loop Space',
+        slot3Desc: 'Visual Notes & Experiments',
+        contactHeading: 'Connect with Fahmi (miusky)',
+        contactDesc:
+          'Want to say hello, chat about web projects, textiles, or visual collaborations? Reach out directly via Instagram or Gmail.',
+      },
+    };
+
+    const tbMajorDetails = {
+      id: {
+        teknik:
+          'Teknik Tekstil: Mempelajari rekayasa serat, pemintalan benang, pertenunan, dan perajutan kain.',
+        kimia:
+          'Kimia Tekstil: Mempelajari proses persiapan penyempurnaan, pencelupan warna, pencapan, dan pengujian kimia.',
+        garmen:
+          'Produksi Garmen: Mempelajari konstruksi pola, alur produksi massal, quality control, dan manufaktur pakaian.',
+        fashion:
+          'Fashion Design: Mempelajari perancangan konsep busana, ilustrasi fashion, tren, dan pengembangan koleksi.',
+      },
+      en: {
+        teknik:
+          'Textile Engineering: Covers fiber engineering, yarn spinning, weaving, and fabric knitting technologies.',
+        kimia:
+          'Textile Chemistry: Covers pretreatment, fabric dyeing, textile printing, finishing, and chemical testing.',
+        garmen:
+          'Garment Production: Covers pattern construction, mass apparel manufacturing workflows, and quality control.',
+        fashion:
+          'Fashion Design: Covers garment concept design, fashion illustration, trend research, and collection development.',
+      },
+    };
+    let activeTbMajor = 'teknik';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const idBadge = document.getElementById('lang-id');
+      const enBadge = document.getElementById('lang-en');
+      if (lang === 'id') {
+        idBadge.className = 'text-ochre font-bold';
+        enBadge.className = 'text-cream/60';
+      } else {
+        idBadge.className = 'text-cream/60';
+        enBadge.className = 'text-ochre font-bold';
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18nData[lang] && i18nData[lang][key]) {
+          el.innerHTML = i18nData[lang][key];
+        }
+      });
+
+      const detailBox = document.getElementById('tb-major-detail');
+      if (detailBox && tbMajorDetails[lang][activeTbMajor]) {
+        detailBox.textContent = tbMajorDetails[lang][activeTbMajor];
+      }
+    }
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      const nextLang = currentLang === 'id' ? 'en' : 'id';
+      applyLanguage(nextLang);
+      showToast(nextLang === 'id' ? 'Bahasa: Indonesia (ID)' : 'Language: English (EN)');
+    });
+
+    // TBpedia 4 Campus Majors Interactive Switcher
+    document.querySelectorAll('.tb-major-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTbMajor = btn.getAttribute('data-major');
+        document.querySelectorAll('.tb-major-btn').forEach((b) => {
+          b.classList.remove('border-2', 'border-ochre');
+          b.classList.add('border', 'border-borderWarm');
+        });
+        btn.classList.remove('border', 'border-borderWarm');
+        btn.classList.add('border-2', 'border-ochre');
+
+        const detailBox = document.getElementById('tb-major-detail');
+        if (detailBox) {
+          detailBox.textContent = tbMajorDetails[currentLang][activeTbMajor];
+        }
+      });
+    });
+
+    // ---------------------------------------------------------------
+    // 2. TOAST NOTIFICATION & PIXEL PARTICLE SYSTEM
+    // ---------------------------------------------------------------
+    const toastBox = document.getElementById('toast-box');
+    const toastText = document.getElementById('toast-text');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      if (!toastBox || !toastText) return;
+      toastText.textContent = msg;
+      toastBox.classList.remove('-translate-y-6', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBox.classList.add('-translate-y-6', 'opacity-0');
+      }, 2200);
+    }
+
+    const particleCanvas = document.getElementById('particle-canvas');
+    const pCtx = particleCanvas ? particleCanvas.getContext('2d') : null;
+    const particles = [];
+
+    function resizeParticleCanvas() {
+      if (!particleCanvas) return;
+      particleCanvas.width = window.innerWidth;
+      particleCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeParticleCanvas);
+    resizeParticleCanvas();
+
+    function spawnCatParticles(x, y) {
+      const colors = ['#F39C12', '#E09F3E', '#D95D39', '#F6F1E7', '#5B8C5A'];
+      for (let i = 0; i < 12; i++) {
+        const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.3;
+        const speed = 1.4 + Math.random() * 2.4;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          size: i % 2 === 0 ? 5 : 4,
+          color: colors[i % colors.length],
+          life: 26 + Math.floor(Math.random() * 10),
+        });
+      }
+    }
+
+    function loopParticles() {
+      if (pCtx && particleCanvas) {
+        pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.life -= 1;
+
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          pCtx.globalAlpha = Math.min(1, p.life / 14);
+          pCtx.fillStyle = p.color;
+          pCtx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+        }
+        pCtx.globalAlpha = 1;
+      }
+      requestAnimationFrame(loopParticles);
+    }
+
+    // ---------------------------------------------------------------
+    // 3. WEB AUDIO API: REALISTIC FELINE MEOW SFX & LO-FI CHILLHOP BEAT
+    // ---------------------------------------------------------------
+    let audioCtx = null;
+    let noiseBuffer = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+          const bufferSize = audioCtx.sampleRate * 2;
+          noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playCatMeow(pitchOffset = 0) {
+      try {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const duration = 0.56;
+        const baseFreq = 440 + pitchOffset;
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        osc1.type = 'sawtooth';
+        osc2.type = 'triangle';
+
+        osc1.frequency.setValueAtTime(baseFreq * 0.78, now);
+        osc1.frequency.exponentialRampToValueAtTime(baseFreq * 1.42, now + 0.14);
+        osc1.frequency.exponentialRampToValueAtTime(baseFreq * 1.18, now + 0.32);
+        osc1.frequency.exponentialRampToValueAtTime(baseFreq * 0.72, now + duration);
+
+        osc2.frequency.setValueAtTime(baseFreq * 1.56, now);
+        osc2.frequency.exponentialRampToValueAtTime(baseFreq * 2.84, now + 0.14);
+        osc2.frequency.exponentialRampToValueAtTime(baseFreq * 2.36, now + 0.32);
+        osc2.frequency.exponentialRampToValueAtTime(baseFreq * 1.44, now + duration);
+
+        const formant1 = ctx.createBiquadFilter();
+        formant1.type = 'bandpass';
+        formant1.Q.value = 3.5;
+        formant1.frequency.setValueAtTime(650, now);
+        formant1.frequency.exponentialRampToValueAtTime(1450, now + 0.16);
+        formant1.frequency.exponentialRampToValueAtTime(720, now + duration);
+
+        const formant2 = ctx.createBiquadFilter();
+        formant2.type = 'bandpass';
+        formant2.Q.value = 4.5;
+        formant2.frequency.setValueAtTime(1250, now);
+        formant2.frequency.exponentialRampToValueAtTime(2450, now + 0.16);
+        formant2.frequency.exponentialRampToValueAtTime(1150, now + duration);
+
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.001, now);
+        masterGain.gain.linearRampToValueAtTime(0.18, now + 0.08);
+        masterGain.gain.setValueAtTime(0.15, now + 0.28);
+        masterGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        const osc2Gain = ctx.createGain();
+        osc2Gain.gain.value = 0.35;
+
+        osc1.connect(formant1);
+        osc1.connect(formant2);
+        osc2.connect(osc2Gain);
+        osc2Gain.connect(formant1);
+        osc2Gain.connect(formant2);
+
+        formant1.connect(masterGain);
+        formant2.connect(masterGain);
+        masterGain.connect(ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 0.02);
+        osc2.stop(now + duration + 0.02);
+      } catch (err) {
+        // Ignore audio errors if blocked by browser autoplay policy
+      }
+    }
+
+    // ---------------------------------------------------------------
+    // 4. LO-FI CHILLHOP BEAT ENGINE (NON-COPYRIGHT SYNTHESIZER)
+    // ---------------------------------------------------------------
+    let bgmPlaying = false;
+    let bgmTimer = null;
+    let vinylSource = null;
+    let vinylGain = null;
+    let beatStep = 0;
+
+    const lofiChords = [
+      [174.61, 220.0, 261.63, 329.63], // Fmaj7
+      [164.81, 196.0, 246.94, 293.66], // Em7
+      [146.83, 174.61, 220.0, 261.63], // Dm7
+      [130.81, 164.81, 196.0, 246.94], // Cmaj7
+    ];
+
+    function triggerLofiKick(ctx, time) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(115, time);
+      osc.frequency.exponentialRampToValueAtTime(42, time + 0.14);
+      gain.gain.setValueAtTime(0.22, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(time);
+      osc.stop(time + 0.23);
+    }
+
+    function triggerLofiSnare(ctx, time) {
+      if (!noiseBuffer) return;
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1350;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.08, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.14);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(time);
+      src.stop(time + 0.15);
+    }
+
+    function triggerLofiHat(ctx, time, accent) {
+      if (!noiseBuffer) return;
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 6500;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(accent ? 0.032 : 0.016, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.045);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(time);
+      src.stop(time + 0.05);
+    }
+
+    function triggerLofiChord(ctx, freqs, time) {
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 920;
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.001, time);
+      master.gain.linearRampToValueAtTime(0.055, time + 0.09);
+      master.gain.exponentialRampToValueAtTime(0.001, time + 1.55);
+      filter.connect(master);
+      master.connect(ctx.destination);
+
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(f, time);
+        osc.detune.value = (idx - 1.5) * 4;
+        osc.connect(filter);
+        osc.start(time);
+        osc.stop(time + 1.6);
+      });
+    }
+
+    function startLofiBgm() {
+      const ctx = ensureAudioContext();
+      if (!ctx || bgmPlaying) return;
+      bgmPlaying = true;
+
+      if (noiseBuffer) {
+        vinylSource = ctx.createBufferSource();
+        vinylSource.buffer = noiseBuffer;
+        vinylSource.loop = true;
+        const crackleFilter = ctx.createBiquadFilter();
+        crackleFilter.type = 'bandpass';
+        crackleFilter.frequency.value = 2600;
+        vinylGain = ctx.createGain();
+        vinylGain.gain.value = 0.011;
+        vinylSource.connect(crackleFilter);
+        crackleFilter.connect(vinylGain);
+        vinylGain.connect(ctx.destination);
+        vinylSource.start();
+      }
+
+      beatStep = 0;
+      const stepMs = 210; // ~71 BPM chillhop groove
+      const runStep = () => {
+        if (!bgmPlaying || !audioCtx) return;
+        const now = audioCtx.currentTime + 0.02;
+        const stepInBar = beatStep % 8;
+
+        if (stepInBar === 0) {
+          const chord = lofiChords[Math.floor(beatStep / 8) % lofiChords.length];
+          triggerLofiChord(audioCtx, chord, now);
+        }
+        if (stepInBar === 0 || stepInBar === 3 || stepInBar === 5) {
+          triggerLofiKick(audioCtx, now);
+        }
+        if (stepInBar === 2 || stepInBar === 6) {
+          triggerLofiSnare(audioCtx, now);
+        }
+        triggerLofiHat(audioCtx, now, stepInBar % 2 === 0);
+        beatStep++;
+      };
+
+      runStep();
+      bgmTimer = setInterval(runStep, stepMs);
+    }
+
+    function stopLofiBgm() {
+      bgmPlaying = false;
+      clearInterval(bgmTimer);
+      if (vinylSource) {
+        try {
+          vinylSource.stop();
+        } catch (e) {}
+        vinylSource = null;
+      }
+    }
+
+    const bgmToggleBtn = document.getElementById('bgm-toggle');
+    const bgmIcon = document.getElementById('bgm-icon');
+    const bgmLabel = document.getElementById('bgm-label');
+
+    bgmToggleBtn.addEventListener('click', () => {
+      if (!bgmPlaying) {
+        startLofiBgm();
+        bgmIcon.textContent = '🎧';
+        bgmLabel.textContent = 'LO-FI: ON';
+        bgmToggleBtn.classList.add('border-ochre');
+        showToast(currentLang === 'id' ? 'Lo-Fi Chillhop Beat aktif!' : 'Lo-Fi Chillhop Beat playing!');
+      } else {
+        stopLofiBgm();
+        bgmIcon.textContent = '🔇';
+        bgmLabel.textContent = 'LO-FI: OFF';
+        bgmToggleBtn.classList.remove('border-ochre');
+        showToast(currentLang === 'id' ? 'Lo-Fi Beat dimatikan' : 'Lo-Fi Beat muted');
+      }
+    });
+
+    // ---------------------------------------------------------------
+    // 5. 16-BIT PIXEL ART VERTICAL GEOLOGICAL WORLD (SKY -> EARTH -> BONES -> DEEP CAVERN)
+    //    Scrolls vertically through strata so future sections can extend even deeper!
+    // ---------------------------------------------------------------
+    const bgCanvas = document.getElementById('pixel-bg-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    const PIXEL_SCALE = 3; // Crisp chunky 16-bit pixel blocks
+    let bgW = 320;
+    let bgH = 180;
+
+    // Sky Stars & Drifting Clouds (Top Surface Layer)
+    const bgStars = Array.from({ length: 36 }, (_, i) => ({
+      rx: ((i * 73) % 100) / 100,
+      ry: ((i * 31) % 38) / 100,
+      size: i % 5 === 0 ? 2 : 1,
+      phase: i * 0.7,
+    }));
+
+    const bgClouds = [
+      { rx: 0.10, ry: 0.11, w: 36, speed: 0.015 },
+      { rx: 0.52, ry: 0.08, w: 48, speed: 0.011 },
+      { rx: 0.82, ry: 0.16, w: 32, speed: 0.019 },
+    ];
+
+    // Pre-seeded Subterranean Props (Rocks, Roots, Bones, Skulls, Fossils, Crystals)
+    const undergroundProps = Array.from({ length: 68 }, (_, i) => {
+      const types = ['pebble', 'bone', 'skull', 'ribcage', 'spiralFossil', 'crystal', 'ore'];
+      // Distribute props naturally by depth layer
+      let type = 'pebble';
+      const depthBand = (i * 19) % 100;
+      if (depthBand < 22) type = i % 2 === 0 ? 'pebble' : 'ore';
+      else if (depthBand < 62) {
+        const bonePool = ['bone', 'skull', 'ribcage', 'spiralFossil'];
+        type = bonePool[i % bonePool.length];
+      } else {
+        type = i % 3 === 0 ? 'crystal' : i % 2 === 0 ? 'bone' : 'ore';
+      }
+
+      return {
+        rx: ((i * 67 + 13) % 94) / 100 + 0.03,
+        depthFactor: 0.18 + ((i * 41) % 82) / 100, // Spread across full vertical world depth
+        type,
+        flip: i % 2 === 0 ? 1 : -1,
+      };
+    });
+
+    function resizePixelBg() {
+      bgW = Math.max(240, Math.floor(window.innerWidth / PIXEL_SCALE));
+      bgH = Math.max(160, Math.floor(window.innerHeight / PIXEL_SCALE));
+      bgCanvas.width = bgW;
+      bgCanvas.height = bgH;
+      bgCtx.imageSmoothingEnabled = false;
+    }
+    window.addEventListener('resize', resizePixelBg);
+    resizePixelBg();
+
+    function drawPixelCloud(ctx, x, y, w) {
+      ctx.fillStyle = '#573D2E';
+      ctx.fillRect(x + 4, y + 2, w - 8, 5);
+      ctx.fillRect(x, y + 4, w, 4);
+      ctx.fillStyle = '#755340';
+      ctx.fillRect(x + 6, y, w - 14, 3);
+      ctx.fillRect(x + 2, y + 3, w - 6, 3);
+    }
+
+    function drawPixelPineTree(ctx, x, baseY, h) {
+      ctx.fillStyle = '#2B1D14';
+      ctx.fillRect(x - 1, baseY - 4, 3, 4);
+      for (let t = 0; t < 3; t++) {
+        const tierTop = baseY - h + t * Math.floor(h * 0.24);
+        const tierH = Math.floor(h * 0.42);
+        for (let row = 0; row < tierH; row++) {
+          const halfW = Math.floor((row / tierH) * (5 + t * 2)) + 1;
+          ctx.fillStyle = '#2E472D';
+          ctx.fillRect(x - halfW, tierTop + row, halfW * 2 + 1, 1);
+          ctx.fillStyle = '#476B45';
+          ctx.fillRect(x - halfW, tierTop + row, halfW, 1);
+        }
+      }
+    }
+
+    // Crisp Pixel Art Underground Bones, Skulls, Fossils & Crystals
+    function drawUndergroundSprite(ctx, x, y, type) {
+      if (type === 'bone') {
+        // Classic dog/dino bone in parchment cream
+        ctx.fillStyle = '#CFC6B4';
+        ctx.fillRect(x, y, 2, 2);
+        ctx.fillRect(x, y + 3, 2, 2);
+        ctx.fillRect(x + 2, y + 2, 7, 2);
+        ctx.fillRect(x + 9, y, 2, 2);
+        ctx.fillRect(x + 9, y + 3, 2, 2);
+        ctx.fillStyle = '#F4EFE6';
+        ctx.fillRect(x + 2, y + 2, 7, 1);
+      } else if (type === 'skull') {
+        // Ancient pixel skull fossil
+        ctx.fillStyle = '#DFD7C5';
+        ctx.fillRect(x + 1, y, 7, 5);
+        ctx.fillRect(x + 2, y + 5, 5, 2);
+        // Eye sockets & teeth
+        ctx.fillStyle = '#1B1512';
+        ctx.fillRect(x + 2, y + 2, 2, 2);
+        ctx.fillRect(x + 5, y + 2, 2, 2);
+        ctx.fillRect(x + 3, y + 6, 1, 1);
+        ctx.fillRect(x + 5, y + 6, 1, 1);
+      } else if (type === 'ribcage') {
+        // Buried ribcage fossil
+        ctx.fillStyle = '#B8AE9C';
+        ctx.fillRect(x + 4, y, 2, 10);
+        ctx.fillStyle = '#E6DEC8';
+        ctx.fillRect(x + 1, y + 1, 3, 1);
+        ctx.fillRect(x + 6, y + 1, 3, 1);
+        ctx.fillRect(x, y + 4, 4, 1);
+        ctx.fillRect(x + 6, y + 4, 4, 1);
+        ctx.fillRect(x + 1, y + 7, 3, 1);
+        ctx.fillRect(x + 6, y + 7, 3, 1);
+      } else if (type === 'spiralFossil') {
+        // Ammonite spiral shell fossil
+        ctx.fillStyle = '#B89E78';
+        ctx.fillRect(x + 1, y, 6, 1);
+        ctx.fillRect(x, y + 1, 8, 6);
+        ctx.fillRect(x + 1, y + 7, 6, 1);
+        ctx.fillStyle = '#2B211A';
+        ctx.fillRect(x + 2, y + 2, 4, 1);
+        ctx.fillRect(x + 5, y + 3, 1, 2);
+        ctx.fillRect(x + 3, y + 4, 2, 1);
+      } else if (type === 'crystal') {
+        // Glowing warm amber/terracotta deep-earth crystal
+        ctx.fillStyle = '#D95D39';
+        ctx.fillRect(x + 2, y, 2, 7);
+        ctx.fillRect(x, y + 3, 2, 4);
+        ctx.fillRect(x + 4, y + 2, 2, 5);
+        ctx.fillStyle = '#E09F3E';
+        ctx.fillRect(x + 2, y + 1, 1, 4);
+      } else if (type === 'ore') {
+        // Gold/ochre mineral cluster in stone
+        ctx.fillStyle = '#1A1512';
+        ctx.fillRect(x, y, 6, 5);
+        ctx.fillStyle = '#E09F3E';
+        ctx.fillRect(x + 1, y + 1, 2, 2);
+        ctx.fillRect(x + 3, y + 2, 2, 2);
+      } else {
+        // Soil pebble
+        ctx.fillStyle = '#241B15';
+        ctx.fillRect(x, y, 4, 3);
+        ctx.fillStyle = '#4A382B';
+        ctx.fillRect(x, y, 3, 1);
+      }
+    }
+
+    function renderPixelScenery(timeSec, scrollVal, scrollRatio) {
+      // Total virtual depth scales automatically with document height so future additions extend seamlessly
+      const docHeight = Math.max(document.documentElement.scrollHeight, window.innerHeight * 2);
+      const totalWorldH = Math.max(bgH * 2.6, Math.floor(docHeight / (PIXEL_SCALE * 1.45)));
+      const cameraY = scrollRatio * Math.max(0, totalWorldH - bgH);
+
+      // Surface ground horizon sits right around the bottom of the Hero section
+      const groundY = Math.floor(bgH * 0.72);
+      const screenGroundY = Math.floor(groundY - cameraY);
+
+      // 1. SKY LAYER (Above Ground)
+      if (screenGroundY > 0) {
+        const skyBands = [
+          { stop: 0.00, color: '#1B1613' },
+          { stop: 0.30, color: '#29201B' },
+          { stop: 0.60, color: '#3B2A21' },
+          { stop: 0.85, color: '#523728' },
+        ];
+        for (let i = 0; i < skyBands.length; i++) {
+          const y0 = Math.floor(groundY * skyBands[i].stop - cameraY);
+          const y1 =
+            i + 1 < skyBands.length
+              ? Math.floor(groundY * skyBands[i + 1].stop - cameraY)
+              : screenGroundY;
+          if (y1 > 0 && y0 < bgH) {
+            bgCtx.fillStyle = skyBands[i].color;
+            bgCtx.fillRect(0, Math.max(0, y0), bgW, Math.min(bgH, y1) - Math.max(0, y0));
+          }
+        }
+
+        // Pixel Crescent Moon
+        const moonX = Math.floor(bgW * 0.82);
+        const moonY = Math.floor(groundY * 0.22 - cameraY * 0.65);
+        if (moonY > -20 && moonY < bgH) {
+          bgCtx.fillStyle = 'rgba(224, 159, 62, 0.16)';
+          bgCtx.fillRect(moonX - 4, moonY - 4, 18, 18);
+          bgCtx.fillStyle = '#F6F1E7';
+          bgCtx.fillRect(moonX, moonY, 10, 10);
+          bgCtx.fillStyle = '#E09F3E';
+          bgCtx.fillRect(moonX, moonY + 7, 10, 3);
+          bgCtx.fillStyle = '#29201B';
+          bgCtx.fillRect(moonX + 5, moonY - 1, 6, 7);
+        }
+
+        // Twinkling Stars
+        bgStars.forEach((st) => {
+          const twinkle = Math.sin(timeSec * 2.2 + st.phase);
+          if (twinkle > -0.3) {
+            const sx = Math.floor(st.rx * bgW);
+            const sy = Math.floor(st.ry * groundY - cameraY * 0.7);
+            if (sy >= 0 && sy < screenGroundY - 8) {
+              bgCtx.fillStyle = twinkle > 0.5 ? '#F6F1E7' : '#E09F3E';
+              bgCtx.fillRect(sx, sy, st.size, st.size);
+            }
+          }
+        });
+
+        // Drifting Clouds
+        bgClouds.forEach((cl) => {
+          const cx = Math.floor(((cl.rx + timeSec * cl.speed) % 1.2) * bgW - 20);
+          const cy = Math.floor(cl.ry * groundY - cameraY * 0.85);
+          if (cy > -12 && cy < screenGroundY - 6) {
+            drawPixelCloud(bgCtx, cx, cy, cl.w);
+          }
+        });
+
+        // Distant Hills & Surface Pine Trees
+        bgCtx.fillStyle = '#28201B';
+        for (let x = 0; x < bgW; x += 2) {
+          const ridge = Math.sin(x * 0.03) * 10 + Math.cos(x * 0.07) * 5 + 12;
+          const mTop = Math.floor(screenGroundY - ridge);
+          if (mTop < screenGroundY) {
+            bgCtx.fillRect(x, mTop, 2, screenGroundY - mTop);
+          }
+        }
+
+        [0.06, 0.16, 0.31, 0.64, 0.78, 0.92].forEach((pos, idx) => {
+          const tx = Math.floor(pos * bgW);
+          const th = 15 + (idx % 3) * 4;
+          drawPixelPineTree(bgCtx, tx, screenGroundY, th);
+        });
+      }
+
+      // 2. SUBTERRANEAN GEOLOGICAL STRATA (Below Ground: Grass -> Topsoil -> Fossil Clay -> Deep Stone)
+      const strata = [
+        { start: groundY, end: groundY + 7, color: '#5B8C5A' }, // Lush Pixel Grass Top
+        { start: groundY + 7, end: groundY + 55, color: '#3B281C' }, // Rich Topsoil
+        { start: groundY + 55, end: groundY + 150, color: '#2D1F17' }, // Fossil & Bone Layer
+        { start: groundY + 150, end: groundY + 260, color: '#231A16' }, // Deep Sedimentary Rock
+        { start: groundY + 260, end: totalWorldH + 300, color: '#191412' }, // Ancient Cavern Bedrock
+      ];
+
+      strata.forEach((layer, idx) => {
+        const y0 = Math.floor(layer.start - cameraY);
+        const y1 = Math.floor(layer.end - cameraY);
+        if (y1 > 0 && y0 < bgH) {
+          const drawTop = Math.max(0, y0);
+          const drawBot = Math.min(bgH, y1);
+          bgCtx.fillStyle = layer.color;
+          bgCtx.fillRect(0, drawTop, bgW, drawBot - drawTop);
+
+          // Pixelated jagged border transition between geological layers
+          if (y0 >= -4 && y0 <= bgH + 4) {
+            bgCtx.fillStyle = idx === 0 ? '#74AB73' : layer.color;
+            for (let x = 0; x < bgW; x += 4) {
+              const tooth = ((x * 7 + idx * 13) % 3) - 1;
+              bgCtx.fillRect(x, y0 + tooth, 4, 2);
+            }
+          }
+        }
+      });
+
+      // Tree Roots dangling just beneath the grass surface
+      [0.06, 0.16, 0.31, 0.64, 0.78, 0.92].forEach((pos, idx) => {
+        const rx = Math.floor(pos * bgW);
+        const ry = Math.floor(groundY + 7 - cameraY);
+        if (ry > -20 && ry < bgH) {
+          bgCtx.fillStyle = '#523826';
+          bgCtx.fillRect(rx - 1, ry, 2, 8 + (idx % 3) * 3);
+          bgCtx.fillRect(rx - 4, ry + 4, 3, 2);
+          bgCtx.fillRect(rx + 1, ry + 6, 4, 2);
+        }
+      });
+
+      // 3. BURIED BONES, SKULLS, FOSSILS & CRYSTALS IN THE EARTH
+      const undergroundSpan = Math.max(180, totalWorldH - (groundY + 16));
+      undergroundProps.forEach((prop) => {
+        const worldY = groundY + 16 + prop.depthFactor * undergroundSpan;
+        const screenY = Math.floor(worldY - cameraY);
+        if (screenY > -16 && screenY < bgH + 16) {
+          const screenX = Math.floor(prop.rx * bgW);
+          drawUndergroundSprite(bgCtx, screenX, screenY, prop.type);
+        }
+      });
+    }
+
+    const catWalkerTrack = document.getElementById('cat-walker-track');
+    const walkingCatSprite = document.getElementById('walking-cat-sprite');
+    const scrollProgressBar = document.getElementById('scroll-progress-bar');
+
+    let targetScroll = window.scrollY;
+    let smoothScroll = window.scrollY;
+    let prevScroll = window.scrollY;
+    let catFacing = 1;
+    let walkingActive = false;
+    let idleTimer = null;
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        targetScroll = window.scrollY;
+        if (targetScroll > prevScroll + 1) catFacing = 1;
+        else if (targetScroll < prevScroll - 1) catFacing = -1;
+        prevScroll = targetScroll;
+
+        if (!walkingActive) {
+          walkingActive = true;
+          walkingCatSprite.classList.remove('anim-cat-idle');
+          walkingCatSprite.classList.add('anim-cat-walk');
+        }
+
+        // Spawn tiny pixel dust puffs behind trotting orange cat
+        if (Math.random() > 0.55) {
+          const rect = walkingCatSprite.getBoundingClientRect();
+          particles.push({
+            x: rect.left + (catFacing === 1 ? 6 : rect.width - 6),
+            y: rect.bottom - 3,
+            vx: -catFacing * (0.6 + Math.random() * 1.1),
+            vy: -0.4 - Math.random() * 0.8,
+            size: 3,
+            color: '#E09F3E',
+            life: 18,
+          });
+        }
+
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => {
+          walkingActive = false;
+          walkingCatSprite.classList.remove('anim-cat-walk');
+          walkingCatSprite.classList.add('anim-cat-idle');
+        }, 160);
+      },
+      { passive: true }
+    );
+
+    function animateOverworld(nowMs) {
+      const timeSec = (nowMs || performance.now()) * 0.001;
+      smoothScroll += (targetScroll - smoothScroll) * 0.14;
+
+      const maxDocScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = maxDocScroll > 0 ? Math.min(Math.max(smoothScroll / maxDocScroll, 0), 1) : 0;
+
+      // Update top scroll progress bar
+      if (scrollProgressBar) {
+        scrollProgressBar.style.width = `${(ratio * 100).toFixed(1)}%`;
+      }
+
+      // Render multi-layer 16-bit pixel background scenery with dynamic scroll parallax
+      renderPixelScenery(timeSec, smoothScroll, ratio);
+
+      // Move Orange Pixel Cat along bottom overworld path
+      const minX = 16;
+      const maxX = Math.max(window.innerWidth - 72, minX);
+      const posX = minX + ratio * (maxX - minX);
+
+      catWalkerTrack.style.transform = `translate3d(${posX}px, 0, 0)`;
+      walkingCatSprite.style.transform = `scaleX(${catFacing})`;
+
+      requestAnimationFrame(animateOverworld);
+    }
+
+    // ---------------------------------------------------------------
+    // 6. SCROLL REVEAL OBSERVER (TRIGGERS ON SCROLL UP & DOWN)
+    // ---------------------------------------------------------------
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          } else if (entry.boundingClientRect.top > 0) {
+            // Reset cards below the fold so scrolling down again replays the dynamic animation
+            entry.target.classList.remove('is-visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal-card').forEach((el) => revealObserver.observe(el));
+
+    // ---------------------------------------------------------------
+    // 7. INTERACTIVE PIXEL CATS (HERO ORANGE, COMPANIONS & BOTTOM WALKER)
+    // ---------------------------------------------------------------
+    const heroEyesOpen = document.getElementById('hero-cat-eyes-open');
+    const heroEyesBlink = document.getElementById('hero-cat-eyes-blink');
+    setInterval(() => {
+      heroEyesOpen.classList.add('hidden');
+      heroEyesBlink.classList.remove('hidden');
+      setTimeout(() => {
+        heroEyesBlink.classList.add('hidden');
+        heroEyesOpen.classList.remove('hidden');
+      }, 160);
+    }, 3600);
+
+    const heroCatBtn = document.getElementById('hero-cat-btn');
+    const heroCatBubble = document.getElementById('hero-cat-bubble');
+    const heroCatLines = {
+      id: [
+        'Meow~! Selamat datang di MIUSKY PROJECT! 🐾',
+        'Ada TBpedia, MiDocs, dan MiKomik-Lens di bawah! ↓',
+        'Coba klik tombol LO-FI di atas buat dengerin beat santai! 🎧',
+        'Nyaa~! Galeri art & animasi juga siap diisi nanti! 🎨',
+      ],
+      en: [
+        'Meow~! Welcome to MIUSKY PROJECT! 🐾',
+        'Check out TBpedia, MiDocs, and MiKomik-Lens below! ↓',
+        'Hit the LO-FI button at the top for chill beats! 🎧',
+        'Nyaa~! Art & animation corner is ready for upcoming works! 🎨',
+      ],
+    };
+    let heroLineIndex = 0;
+
+    heroCatBtn.addEventListener('click', () => {
+      playCatMeow(0);
+      const rect = heroCatBtn.getBoundingClientRect();
+      spawnCatParticles(rect.left + rect.width / 2, rect.top + 30);
+
+      heroCatBtn.classList.remove('anim-cat-jump');
+      void heroCatBtn.offsetWidth;
+      heroCatBtn.classList.add('anim-cat-jump');
+
+      const lines = heroCatLines[currentLang];
+      heroCatBubble.textContent = lines[heroLineIndex % lines.length];      heroLineIndex++;
+    });
+
+    // Bottom Walking Orange Cat Click
+    const walkingCatBtn = document.getElementById('walking-cat-btn');
+    const walkerCatBubble = document.getElementById('walker-cat-bubble');
+    const walkerCatLines = ['Meow~! 🐾', 'Nyaa~ ✨', 'Purrr~ 🎧', 'MIUSKY!'];
+    let walkerLineIdx = 0;
+
+    walkingCatBtn.addEventListener('click', () => {
+      playCatMeow(45);
+      const rect = walkingCatBtn.getBoundingClientRect();
+      spawnCatParticles(rect.left + rect.width / 2, rect.top + 8);
+
+      walkingCatSprite.classList.remove('anim-cat-jump');
+      void walkingCatSprite.offsetWidth;
+      walkingCatSprite.classList.add('anim-cat-jump');
+
+      walkerCatBubble.textContent = walkerCatLines[walkerLineIdx % walkerCatLines.length];
+      walkerLineIdx++;
+      walkerCatBubble.classList.remove('opacity-0', 'scale-90');
+      setTimeout(() => {
+        walkerCatBubble.classList.add('opacity-0', 'scale-90');
+      }, 2000);
+    });
+
+    // Project & Gallery Cat Companions Click (Each with distinct meow pitch!)
+    const companionPitches = {
+      tbpedia: 30,
+      midocs: -35,
+      mikomik: 65,
+      artist: 15,
+    };
+
+    const companionQuotes = {
+      id: {
+        tbpedia: [
+          '"Teknik, Kimia, Garmen & Fashion!"',
+          '"Meow~ Belajar 4 bidang tekstil yuk! 🧶"',
+          '"Klik tab jurusan di samping!"',
+        ],
+        midocs: [
+          '"PDF & foto tertata rapi!"',
+          '"Meow~ Berkas harian beres! 📁"',
+          '"Praktis langsung di browser!"',
+        ],
+        mikomik: [
+          '"Generate subtitle komik lebih praktis!"',
+          '"Nyaa~ Bikin subtitle gak ribet lagi! 💬"',
+          '"Coba MiKomik-Lens sekarang!"',
+        ],
+        artist: [
+          '"Siap diisi karya baru!"',
+          '"Meow~ Tunggu karya animasiku ya! 🎨"',
+        ],
+      },
+      en: {
+        tbpedia: [
+          '"Engineering, Chemistry, Garment & Fashion!"',
+          '"Meow~ Explore all 4 textile majors! 🧶"',
+          '"Click the major tabs on the left!"',
+        ],
+        midocs: [
+          '"PDFs & photos neatly organized!"',
+          '"Meow~ Daily documents sorted! 📁"',
+          '"Fast & handy in your browser!"',
+        ],
+        mikomik: [
+          '"Generate comic subtitles effortlessly!"',
+          '"Nyaa~ Faster comic subtitling! 💬"',
+          '"Try MiKomik-Lens now!"',
+        ],
+        artist: [
+          '"Ready for new artworks!"',
+          '"Meow~ Stay tuned for animations! 🎨"',
+        ],
+      },
+    };
+    const companionIdx = { tbpedia: 0, midocs: 0, mikomik: 0, artist: 0 };
+
+    document.querySelectorAll('.cat-companion').forEach((card) => {
+      card.addEventListener('click', () => {
+        const key = card.getAttribute('data-cat');
+        playCatMeow(companionPitches[key] || 0);
+        const rect = card.getBoundingClientRect();
+        spawnCatParticles(rect.left + 28, rect.top + 20);
+
+        const svg = card.querySelector('svg');
+        if (svg) {
+          svg.classList.remove('anim-cat-jump');
+          void svg.offsetWidth;
+          svg.classList.add('anim-cat-jump');
+        }
+
+        const list = companionQuotes[currentLang][key];
+        companionIdx[key] = (companionIdx[key] + 1) % list.length;
+        const msgEl = document.getElementById(`cat-msg-${key}`);
+        if (msgEl) msgEl.textContent = list[companionIdx[key]];
+      });
+    });
+
+    // Copy Gmail Address Button
+    document.getElementById('copy-email-btn').addEventListener('click', () => {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'themiusky@gmail.com';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(
+        currentLang === 'id' ? 'Gmail themiusky@gmail.com disalin!' : 'Gmail themiusky@gmail.com copied!'
+      );
+    });
+
+    // Initialize Loops
+    window.onload = function () {
+      loopParticles();
+      animateOverworld();
+    };
+  </script>
+</body>
+</html>
