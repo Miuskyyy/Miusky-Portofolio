@@ -362,7 +362,7 @@
             </div>
 
             <div class="mt-3.5 text-center">
-              <span class="font-pixel text-[10px] tracking-[0.3em] text-ochre">PIKO</span>
+              <span class="font-pixel text-[14px] sm:text-base font-bold tracking-[0.2em] text-ochre leading-none">PIKO</span>
             </div>
           </div>
         </div>
@@ -411,19 +411,19 @@
                   </div>
 
                   <div class="grid grid-cols-2 gap-2.5 pt-1" id="tb-major-grid">
-                    <button type="button" data-major="teknik" style="transition-delay: 60ms;" class="reveal-stagger tb-major-btn text-left bg-cardWarm border-2 border-[#FF5A5F] rounded-lg p-2.5 transition-all">
+                    <button type="button" data-major="teknik" aria-pressed="true" class="reveal-stagger tb-major-btn text-left bg-cardWarm border-2 border-ochre rounded-lg p-2.5 transition-colors w-full">
                       <span data-i18n="major1Title" class="font-sans font-bold text-xs text-[#FF5A5F] block">Teknik Tekstil</span>
                       <span data-i18n="major1Sub" class="text-[11px] text-cream/75 block mt-0.5">Pintal, tenun &amp; rajut</span>
                     </button>
-                    <button type="button" data-major="kimia" style="transition-delay: 120ms;" class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-[#4EA8DE] rounded-lg p-2.5 transition-all">
+                    <button type="button" data-major="kimia" aria-pressed="false" class="reveal-stagger tb-major-btn text-left bg-cardWarm border-2 border-borderWarm hover:border-ochre rounded-lg p-2.5 transition-colors w-full">
                       <span data-i18n="major2Title" class="font-sans font-bold text-xs text-[#4EA8DE] block">Kimia Tekstil</span>
                       <span data-i18n="major2Sub" class="text-[11px] text-cream/75 block mt-0.5">Pencelupan &amp; proses kimia</span>
                     </button>
-                    <button type="button" data-major="garmen" style="transition-delay: 180ms;" class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-[#6BCB77] rounded-lg p-2.5 transition-all">
+                    <button type="button" data-major="garmen" aria-pressed="false" class="reveal-stagger tb-major-btn text-left bg-cardWarm border-2 border-borderWarm hover:border-ochre rounded-lg p-2.5 transition-colors w-full">
                       <span data-i18n="major3Title" class="font-sans font-bold text-xs text-[#6BCB77] block">Produksi Garmen</span>
-                      <span data-i18n="major3Sub" class="text-[11px] text-cream/75 block mt-0.5">Manufaktur &amp; pola busana</span>
+                      <span data-i18n="major3Sub" class="text-[10px] whitespace-nowrap text-cream/75 block mt-0.5">Manufaktur &amp; pola busana</span>
                     </button>
-                    <button type="button" data-major="qc" style="transition-delay: 240ms;" class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-[#C77DFF] rounded-lg p-2.5 transition-all">
+                    <button type="button" data-major="qc" aria-pressed="false" class="reveal-stagger tb-major-btn text-left bg-cardWarm border-2 border-borderWarm hover:border-ochre rounded-lg p-2.5 transition-colors w-full">
                       <span data-i18n="major4Title" class="font-sans font-bold text-xs text-[#C77DFF] block">QC &amp; Laboratorium</span>
                       <span data-i18n="major4Sub" class="text-[11px] text-cream/75 block mt-0.5">Pengujian mutu &amp; standar</span>
                     </button>
@@ -1014,16 +1014,19 @@
       showToast(nextLang === 'id' ? 'Bahasa: Indonesia (ID)' : 'Language: English (EN)');
     });
 
-    // TBpedia 4 Campus Majors Interactive Switcher
+    // TBpedia 4 Campus Majors Interactive Switcher.
+    // Every card keeps a 2px border; selection changes only its color, never its dimensions.
     document.querySelectorAll('.tb-major-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeTbMajor = btn.getAttribute('data-major');
         document.querySelectorAll('.tb-major-btn').forEach((b) => {
-          b.classList.remove('border-2', 'border-ochre');
-          b.classList.add('border', 'border-borderWarm');
+          b.classList.remove('border-ochre');
+          b.classList.add('border-borderWarm');
+          b.setAttribute('aria-pressed', 'false');
         });
-        btn.classList.remove('border', 'border-borderWarm');
-        btn.classList.add('border-2', 'border-ochre');
+        btn.classList.remove('border-borderWarm');
+        btn.classList.add('border-ochre');
+        btn.setAttribute('aria-pressed', 'true');
 
         const detailBox = document.getElementById('tb-major-detail');
         if (detailBox) {
@@ -1127,9 +1130,8 @@
       return audioCtx;
     }
 
-    // Playful Kitten Cat Meow #75: a short, chirpy meow for a cheerful pet character.
-    // SFXMint marks this sound CC0 1.0; it is AI-generated, not a microphone recording.
-    const catMeowAudio = new Audio('https://sfxmint.com/dl/animal-cat-meow-75.mp3');
+    // User-provided Piko meow recording, bundled with the website.
+    const catMeowAudio = new Audio('./assets/piko-user-meow.mp3');
     catMeowAudio.preload = 'auto';
     catMeowAudio.volume = 0.78;
 
@@ -1140,7 +1142,7 @@
         const playback = catMeowAudio.play();
         if (playback && typeof playback.catch === 'function') playback.catch(() => {});
       } catch (error) {
-        // Keep the page interactive if audio playback is unavailable.
+        // Keep Piko interactive if audio playback is unavailable.
       }
     }
 
@@ -1531,24 +1533,32 @@
     ];
 
     function drawForestCat(ctx, x, groundLine, cat, timeSec, direction) {
-      const spriteWidth = 14;
+      const spriteWidth = 28;
       const ix = Math.round(x);
-      const bob = Math.sin(timeSec * 8) > 0 ? -1 : 0;
-      const iy = Math.round(groundLine - 9 + bob);
-      const stride = Math.sin(timeSec * 8) > 0 ? 1 : 0;
+      const bob = Math.sin(timeSec * 7.5) > 0 ? -1 : 0;
+      const top = Math.round(groundLine - 17 + bob);
+      const stride = Math.sin(timeSec * 7.5) > 0 ? 1 : 0;
+      const outline = '#171310';
 
-      let bodyColor = cat.fur;
-      let patchColor = cat.accent;
-      let bellyColor = cat.patch;
-      let tailColor = cat.fur;
+      let fur = cat.fur;
+      let shadowFur = cat.accent;
+      let cream = cat.patch;
       if (cat.fur === '#171513') {
-        bodyColor = '#171513'; patchColor = '#2E2A26'; bellyColor = '#F6F1E7'; tailColor = '#171513';
+        fur = '#171513';
+        shadowFur = '#2E2A26';
+        cream = '#F6F1E7';
       } else if (cat.fur === '#F6F1E7') {
-        bodyColor = '#F6F1E7'; patchColor = '#DCD3C1'; bellyColor = '#FFFFFF'; tailColor = '#F6F1E7';
+        fur = '#F6F1E7';
+        shadowFur = '#DCD3C1';
+        cream = '#FFFFFF';
       } else if (cat.fur === '#777C78') {
-        bodyColor = '#777C78'; patchColor = '#515651'; bellyColor = '#EAE5D9'; tailColor = '#777C78';
+        fur = '#777C78';
+        shadowFur = '#515651';
+        cream = '#EAE5D9';
       } else {
-        bodyColor = '#E67E22'; patchColor = '#9C421A'; bellyColor = '#F6F1E7'; tailColor = '#E67E22';
+        fur = '#E67E22';
+        shadowFur = '#9C421A';
+        cream = '#F6F1E7';
       }
 
       ctx.save();
@@ -1559,78 +1569,124 @@
         ctx.translate(ix, 0);
       }
 
-      ctx.fillStyle = 'rgba(13, 11, 10, 0.38)';
-      ctx.fillRect(0, groundLine, 13, 1);
+      // Soft contact shadow beneath the paws.
+      ctx.fillStyle = 'rgba(13, 11, 10, 0.42)';
+      ctx.fillRect(2, groundLine, 25, 1);
 
-      // Curved upright tail: a distinct feline silhouette, gently animated.
+      // Raised, curved tail with a dark outline and a moving tip.
       ctx.save();
-      ctx.translate(2, iy + 4);
-      ctx.rotate(Math.sin(timeSec * 4.4) * 0.12);
-      ctx.fillStyle = '#171310';
-      ctx.fillRect(-1, -1, 2, 3);
-      ctx.fillRect(-2, -4, 2, 4);
-      ctx.fillRect(-1, -6, 2, 3);
-      ctx.fillRect(1, -7, 2, 2);
-      ctx.fillStyle = tailColor;
-      ctx.fillRect(0, 0, 1, 2);
-      ctx.fillRect(-1, -3, 1, 3);
-      ctx.fillRect(0, -5, 1, 2);
-      ctx.fillRect(2, -6, 1, 1);
+      ctx.translate(5, top + 12);
+      ctx.rotate(Math.sin(timeSec * 4.3) * 0.12);
+      ctx.fillStyle = outline;
+      ctx.fillRect(-3, -2, 4, 5);
+      ctx.fillRect(-4, -6, 4, 5);
+      ctx.fillRect(-3, -10, 3, 5);
+      ctx.fillRect(0, -12, 4, 3);
+      ctx.fillStyle = fur;
+      ctx.fillRect(-2, -1, 2, 3);
+      ctx.fillRect(-3, -5, 2, 4);
+      ctx.fillRect(-2, -9, 2, 4);
+      ctx.fillRect(1, -11, 2, 2);
       if (cat.calico) {
         ctx.fillStyle = '#171513';
-        ctx.fillRect(-1, -3, 1, 2);
-      } else {
-        ctx.fillStyle = patchColor;
-        ctx.fillRect(0, -3, 1, 1);
+        ctx.fillRect(-3, -5, 2, 2);
+      } else if (cat.fur === '#D9862D' || cat.fur === '#E67E22') {
+        ctx.fillStyle = shadowFur;
+        ctx.fillRect(-2, -6, 1, 2);
       }
       ctx.restore();
 
-      // Low, elongated body with a soft arch across the back.
-      ctx.fillStyle = '#171310';
-      ctx.fillRect(2, iy + 3, 8, 4);
-      ctx.fillStyle = bodyColor;
-      ctx.fillRect(3, iy + 3, 6, 3);
-      ctx.fillRect(4, iy + 2, 4, 1);
-      ctx.fillStyle = patchColor;
-      ctx.fillRect(5, iy + 3, 2, 2);
+      // Low, broad torso with a gently arched back and visible chest.
+      ctx.fillStyle = outline;
+      ctx.fillRect(4, top + 8, 16, 8);
+      ctx.fillRect(7, top + 7, 11, 2);
+      ctx.fillStyle = fur;
+      ctx.fillRect(5, top + 8, 14, 6);
+      ctx.fillRect(8, top + 7, 9, 2);
+
+      // Coat markings: tabby stripes, tuxedo bib, or calico patches.
       if (cat.calico) {
-        ctx.fillStyle = '#171513'; ctx.fillRect(7, iy + 3, 2, 2);
-        ctx.fillStyle = '#D9862D'; ctx.fillRect(3, iy + 3, 2, 1);
+        ctx.fillStyle = '#D9862D';
+        ctx.fillRect(7, top + 8, 3, 2);
+        ctx.fillStyle = '#171513';
+        ctx.fillRect(11, top + 8, 3, 2);
+        ctx.fillRect(16, top + 11, 2, 2);
       } else if (cat.fur === '#D9862D' || cat.fur === '#E67E22') {
-        ctx.fillStyle = '#9C421A'; ctx.fillRect(4, iy + 3, 1, 2); ctx.fillRect(7, iy + 3, 1, 2);
+        ctx.fillStyle = shadowFur;
+        ctx.fillRect(8, top + 8, 1, 3);
+        ctx.fillRect(12, top + 8, 1, 3);
+        ctx.fillRect(16, top + 8, 1, 2);
+      } else if (cat.fur === '#171513') {
+        ctx.fillStyle = cream;
+        ctx.fillRect(14, top + 10, 4, 4);
+      } else {
+        ctx.fillStyle = shadowFur;
+        ctx.fillRect(8, top + 8, 2, 1);
       }
-      ctx.fillStyle = bellyColor;
-      ctx.fillRect(7, iy + 5, 2, 1);
 
-      // Cat head: compact cheeks and two separate pointed ears.
-      ctx.fillStyle = '#171310';
-      ctx.fillRect(8, iy, 5, 5);
-      ctx.fillRect(8, iy - 1, 1, 2);
-      ctx.fillRect(12, iy - 1, 1, 2);
-      ctx.fillStyle = bodyColor;
-      ctx.fillRect(9, iy + 1, 3, 3);
-      ctx.fillRect(9, iy, 1, 1);
-      ctx.fillRect(12, iy, 1, 1);
+      // Belly and chest patch sit inside the silhouette; no hanging dog-like breast.
+      ctx.fillStyle = cream;
+      ctx.fillRect(10, top + 12, 5, 2);
+      ctx.fillRect(16, top + 11, 3, 3);
+      ctx.fillStyle = shadowFur;
+      ctx.fillRect(15, top + 14, 2, 1);
+
+      // Head, outlined as one round feline shape with two separate pointed ears.
+      ctx.fillStyle = outline;
+      ctx.fillRect(15, top + 4, 11, 10);
+      ctx.fillRect(16, top + 1, 4, 5);
+      ctx.fillRect(22, top + 1, 4, 5);
+      ctx.fillStyle = fur;
+      ctx.fillRect(16, top + 5, 9, 8);
+      ctx.fillRect(17, top + 2, 2, 3);
+      ctx.fillRect(23, top + 2, 2, 3);
+
+      // Inner ears and forehead stripes.
+      ctx.fillStyle = cat.fur === '#171513' ? '#5A5148' : shadowFur;
+      ctx.fillRect(17, top + 2, 1, 2);
+      ctx.fillRect(23, top + 2, 1, 2);
       if (cat.calico) {
-        ctx.fillStyle = '#D9862D'; ctx.fillRect(9, iy + 1, 1, 2);
-        ctx.fillStyle = '#171513'; ctx.fillRect(11, iy + 1, 1, 2);
-      } else if (cat.fur === '#E67E22' || cat.fur === '#D9862D') {
-        ctx.fillStyle = '#9C421A'; ctx.fillRect(10, iy + 1, 1, 1);
+        ctx.fillStyle = '#D9862D';
+        ctx.fillRect(18, top + 5, 2, 2);
+        ctx.fillStyle = '#171513';
+        ctx.fillRect(22, top + 5, 2, 2);
+      } else if (cat.fur === '#D9862D' || cat.fur === '#E67E22') {
+        ctx.fillStyle = shadowFur;
+        ctx.fillRect(19, top + 5, 1, 2);
+        ctx.fillRect(22, top + 5, 1, 2);
       }
 
-      // One side eye and a one-pixel nose. There is no protruding dog-like muzzle.
-      ctx.fillStyle = cat.fur === '#171513' ? '#E09F3E' : '#171310';
-      ctx.fillRect(11, iy + 2, 1, 1);
-      ctx.fillStyle = cat.fur === '#171513' ? '#F6F1E7' : patchColor;
-      ctx.fillRect(12, iy + 3, 1, 1);
+      // Eye, cream cheek, tiny nose and a short mouth mark.
+      ctx.fillStyle = cat.fur === '#171513' ? '#E09F3E' : outline;
+      ctx.fillRect(22, top + 7, 1, 2);
+      ctx.fillStyle = cream;
+      ctx.fillRect(21, top + 9, 4, 3);
+      ctx.fillStyle = cat.accent;
+      ctx.fillRect(25, top + 10, 1, 1);
+      ctx.fillStyle = outline;
+      ctx.fillRect(24, top + 11, 1, 1);
 
-      // Two short visible paws alternate with each step.
-      ctx.fillStyle = '#171310';
-      ctx.fillRect(3 + stride, iy + 6, 1, 3);
-      ctx.fillRect(7 - stride, iy + 6, 1, 3);
-      ctx.fillStyle = bellyColor;
-      ctx.fillRect(3 + stride, iy + 7, 1, 1);
-      ctx.fillRect(7 - stride, iy + 7, 1, 1);
+      // Tiny whiskers; they extend only one or two pixels beyond the cheek.
+      ctx.fillStyle = cream;
+      ctx.fillRect(25, top + 9, 2, 1);
+      ctx.fillRect(25, top + 12, 2, 1);
+
+      // Four short legs with light paws and an alternating walking cycle.
+      ctx.fillStyle = outline;
+      ctx.fillRect(6 + stride, top + 14, 3, 3);
+      ctx.fillRect(10 - stride, top + 14, 3, 3);
+      ctx.fillRect(16 + stride, top + 14, 3, 3);
+      ctx.fillRect(19 - stride, top + 14, 3, 3);
+      ctx.fillStyle = fur;
+      ctx.fillRect(7 + stride, top + 14, 1, 2);
+      ctx.fillRect(11 - stride, top + 14, 1, 2);
+      ctx.fillRect(17 + stride, top + 14, 1, 2);
+      ctx.fillRect(20 - stride, top + 14, 1, 2);
+      ctx.fillStyle = cream;
+      ctx.fillRect(6 + stride, top + 16, 2, 1);
+      ctx.fillRect(10 - stride, top + 16, 2, 1);
+      ctx.fillRect(16 + stride, top + 16, 2, 1);
+      ctx.fillRect(19 - stride, top + 16, 2, 1);
 
       ctx.restore();
     }
@@ -1663,10 +1719,10 @@
         if (elapsed > cat.duration) return;
 
         const progress = elapsed / cat.duration;
-        const travel = bgW + 36;
+        const travel = bgW + 56;
         const x = cat.direction > 0
-          ? -18 + progress * travel
-          : bgW + 18 - progress * travel;
+          ? -28 + progress * travel
+          : bgW + 28 - progress * travel;
         drawForestCat(ctx, x, groundLine - 1, cat, timeSec, cat.direction);
       });
     }
