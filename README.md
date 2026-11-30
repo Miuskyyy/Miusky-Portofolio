@@ -1,13 +1,37 @@
-# MIUSKY PROJECT — Portfolio
+# Miusky Project
 
-Portfolio satu halaman milik Fahmi (miusky).
+Portfolio website milik Fahmi (miusky), diterbitkan menggunakan GitHub Pages.
 
-## GitHub Pages
+Website:
+https://miuskyyy.github.io/Miusky-Portofolio/
 
-Website ini dipublikasikan otomatis ke GitHub Pages melalui GitHub Actions setiap ada commit ke branch `main`.
+## Menambahkan karya ke Art & Animation Corner
 
-Target URL:
+Slot galeri mendukung karya milik sendiri; tidak harus memakai video dari internet.
 
-`https://miuskyyy.github.io/Miusky-Portofolio/`
+- **Gambar:** letakkan PNG/JPG/WEBP di folder `assets/gallery/`, lalu gunakan elemen `<img>`.
+- **Animasi:** GIF atau video WEBM/MP4 lokal dapat dipakai sebagai preview/loop.
+- **Video:** MP4 dapat disimpan di repo dan ditampilkan dengan elemen `<video controls>`.
+- **Video online:** YouTube/Vimeo dapat ditampilkan memakai embed iframe bila memang ingin memakai tautan publik.
 
-File utama website adalah `index.html` pada root repository.
+Contoh gambar:
+
+```html
+<img src="./assets/gallery/karya-01.webp" alt="Judul karya">
+```
+
+Contoh GIF:
+
+```html
+<img src="./assets/gallery/animasi-01.gif" alt="Animasi karya">
+```
+
+Contoh video lokal:
+
+```html
+<video controls muted loop playsinline>
+  <source src="./assets/gallery/video-01.mp4" type="video/mp4">
+</video>
+```
+
+Letakkan file media di repo agar tetap tersedia bersama website. Untuk video berukuran besar, lebih hemat memakai layanan video hosting lalu menanamkan embed-nya.

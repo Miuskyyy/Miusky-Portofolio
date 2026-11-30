@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MIUSKY PROJECT | Fahmi (miusky)</title>
+  <title>Miusky Project</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/favicon.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -179,6 +181,39 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #D95D39;
     }
+  
+    /* Transparent 16-bit sprites adapted from the supplied Miusky pixel-art reference. */
+    .pixel-asset {
+      display: inline-block;
+      flex: 0 0 auto;
+      background-image: url('./assets/cat-assets.webp');
+      background-repeat: no-repeat;
+      background-size: 500% 100%;
+      background-position-y: 50%;
+      image-rendering: pixelated;
+    }
+    .sprite-piko-header { width: 32px; height: 30px; background-position-x: 0%; }
+    .sprite-piko-hero { width: 164px; height: 132px; background-position-x: 0%; }
+    .sprite-sleeping { width: 144px; height: 118px; background-position-x: 25%; }
+    .sprite-meow { width: 132px; height: 118px; background-position-x: 50%; }
+    .sprite-cassette { width: 144px; height: 118px; background-position-x: 75%; }
+    .sprite-decor { width: 150px; height: 102px; background-position-x: 100%; }
+    .gallery-slot-preview {
+      min-height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      border-radius: 0.65rem;
+      background: rgba(13, 11, 10, 0.45);
+      border: 1px solid rgba(224, 159, 62, 0.18);
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+    }
+    @media (max-width: 640px) {
+      .sprite-decor { width: 112px; height: 76px; }
+    }
+
   </style>
 </head>
 <body class="antialiased selection:bg-terracotta selection:text-cream overflow-x-hidden pb-24">
@@ -197,16 +232,7 @@
       <a href="#beranda" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
         <div class="w-10 h-10 rounded-lg bg-cardWarm border-2 border-ochre flex items-center justify-center group-hover:-translate-y-0.5 transition-transform">
           <!-- Mini Orange Tabby Pixel Cat Emblem -->
-          <svg viewBox="0 0 16 16" class="w-7 h-7 pixelated">
-            <rect x="3" y="2" width="2" height="2" fill="#E67E22"/>
-            <rect x="11" y="2" width="2" height="2" fill="#E67E22"/>
-            <rect x="3" y="4" width="10" height="7" fill="#F39C12"/>
-            <rect x="7" y="4" width="2" height="2" fill="#C05621"/>
-            <rect x="5" y="7" width="2" height="2" fill="#161412"/>
-            <rect x="9" y="7" width="2" height="2" fill="#161412"/>
-            <rect x="7" y="9" width="2" height="1" fill="#F6F1E7"/>
-            <rect x="4" y="11" width="8" height="3" fill="#5B8C5A"/>
-          </svg>
+          <span class="pixel-asset sprite-piko-header" role="img" aria-label="Piko memakai headphone"></span>
         </div>
         <span class="font-pixel font-bold text-xs sm:text-sm text-cream tracking-tight">
           Fahmi (miusky)
@@ -348,72 +374,7 @@
                 aria-label="Kucing oren pixel bernama Piko"
                 class="relative self-center mt-auto cursor-pointer select-none z-10 group"
               >
-                <svg viewBox="0 0 26 22" class="w-40 h-32 pixelated">
-                  <!-- Books & Mug Prop on Desk -->
-                  <rect x="1" y="14" width="5" height="2" fill="#5B8C5A"/>
-                  <rect x="1" y="16" width="6" height="2" fill="#D95D39"/>
-                  <rect x="21" y="14" width="3" height="4" fill="#F6F1E7"/>
-                  <rect x="22" y="12" width="1" height="2" fill="#E09F3E"/>
-
-                  <!-- Orange Cat Striped Tail -->
-                  <g class="anim-tail">
-                    <rect x="17" y="13" width="3" height="2" fill="#F39C12"/>
-                    <rect x="19" y="10" width="2" height="3" fill="#C05621"/>
-                  </g>
-
-                  <!-- Orange Tabby Cat Body & Head (Breathing) -->
-                  <g class="anim-cat-idle">
-                    <!-- Ears -->
-                    <rect x="8" y="3" width="2" height="2" fill="#E67E22"/>
-                    <rect x="14" y="3" width="2" height="2" fill="#E67E22"/>
-                    <rect x="9" y="4" width="1" height="1" fill="#F6F1E7"/>
-                    <rect x="14" y="4" width="1" height="1" fill="#F6F1E7"/>
-
-                    <!-- Head (Warm Orange) -->
-                    <rect x="7" y="5" width="10" height="6" fill="#F39C12"/>
-                    <!-- Tabby Forehead Stripes -->
-                    <rect x="11" y="5" width="2" height="2" fill="#C05621"/>
-                    <rect x="9" y="5" width="1" height="1" fill="#C05621"/>
-                    <rect x="14" y="5" width="1" height="1" fill="#C05621"/>
-                    <!-- Cream Muzzle Patch -->
-                    <rect x="9" y="9" width="6" height="2" fill="#F6F1E7"/>
-
-                    <!-- Eyes (Open by default, blinks via JS) -->
-                    <g id="hero-cat-eyes-open">
-                      <rect x="9" y="7" width="2" height="2" fill="#161412"/>
-                      <rect x="13" y="7" width="2" height="2" fill="#161412"/>
-                      <rect x="9" y="7" width="1" height="1" fill="#F6F1E7"/>
-                      <rect x="13" y="7" width="1" height="1" fill="#F6F1E7"/>
-                    </g>
-                    <g id="hero-cat-eyes-blink" class="hidden">
-                      <rect x="9" y="8" width="2" height="1" fill="#161412"/>
-                      <rect x="13" y="8" width="2" height="1" fill="#161412"/>
-                    </g>
-
-                    <!-- Pink Nose & Whiskers -->
-                    <rect x="11" y="9" width="2" height="1" fill="#D95D39"/>
-                    <rect x="5" y="8" width="2" height="1" fill="#E09F3E"/>
-                    <rect x="17" y="8" width="2" height="1" fill="#E09F3E"/>
-
-                    <!-- Collar & Bell -->
-                    <rect x="8" y="11" width="8" height="1" fill="#5B8C5A"/>
-                    <rect x="11" y="11" width="2" height="1" fill="#F6F1E7"/>
-
-                    <!-- Sitting Orange Body with Cream Belly & Tabby Stripes -->
-                    <rect x="7" y="12" width="10" height="6" fill="#F39C12"/>
-                    <rect x="10" y="12" width="4" height="5" fill="#F6F1E7"/>
-                    <rect x="7" y="14" width="2" height="1" fill="#C05621"/>
-                    <rect x="15" y="14" width="2" height="1" fill="#C05621"/>
-
-                    <!-- Cream Paws -->
-                    <rect x="8" y="17" width="3" height="1" fill="#F6F1E7"/>
-                    <rect x="13" y="17" width="3" height="1" fill="#F6F1E7"/>
-                  </g>
-
-                  <!-- Wooden Studio Floor / Desk -->
-                  <rect x="0" y="18" width="26" height="4" fill="#4A3525"/>
-                  <rect x="0" y="18" width="26" height="1" fill="#70523B"/>
-                </svg>
+                <span class="pixel-asset sprite-piko-hero anim-cat-idle" role="img" aria-label="Piko, kucing oren dengan headphone hijau"></span>
               </div>
             </div>
 
@@ -437,9 +398,6 @@
             Web Project Pilihan
           </h2>
         </div>
-        <p data-i18n="projectsSub" class="text-cream/75 text-sm max-w-md">
-          Kumpulan aplikasi web buatan Fahmi (miusky) yang bisa langsung dipakai lewat browser.
-        </p>
       </div>
 
       <div class="space-y-12">
@@ -529,36 +487,7 @@
                   </h3>
                 </div>
 
-                <!-- Pixel Cat Companion #1: Cream & Orange Yarn Cat -->
-                <div
-                  data-cat="tbpedia"
-                  role="button"
-                  tabindex="0"
-                  title="Klik kucing TBpedia (Meow!)"
-                  class="cat-companion flex items-center gap-3 bg-espresso border-2 border-borderWarm hover:border-ochre rounded-xl px-3.5 py-2 cursor-pointer select-none transition-colors"
-                >
-                  <svg viewBox="0 0 20 16" class="w-12 h-10 pixelated anim-cat-idle shrink-0">
-                    <!-- Cream Cat with Orange Ears & Yarn Ball -->
-                    <rect x="2" y="2" width="2" height="2" fill="#F39C12"/>
-                    <rect x="8" y="2" width="2" height="2" fill="#F39C12"/>
-                    <rect x="2" y="4" width="8" height="6" fill="#F6F1E7"/>
-                    <rect x="4" y="6" width="1" height="1" fill="#161412"/>
-                    <rect x="7" y="6" width="1" height="1" fill="#161412"/>
-                    <rect x="5" y="8" width="2" height="1" fill="#D95D39"/>
-                    <rect x="2" y="10" width="8" height="4" fill="#F6F1E7"/>
-                    <!-- Yarn Ball -->
-                    <rect x="12" y="8" width="6" height="6" fill="#D95D39"/>
-                    <rect x="13" y="9" width="4" height="1" fill="#F6F1E7"/>
-                    <rect x="13" y="11" width="4" height="1" fill="#E09F3E"/>
-                    <rect x="10" y="13" width="3" height="1" fill="#D95D39"/>
-                  </svg>
-                  <div>
-                    <span data-i18n="cat1Label" class="font-pixel text-[9px] text-ochre block">KUCING TEKSTIL</span>
-                    <span id="cat-msg-tbpedia" class="text-xs text-cream/85 block">
-                      "Teknik, Kimia, Garmen &amp; Fashion!"
-                    </span>
-                  </div>
-                </div>
+
               </div>
 
               <p data-i18n="p1Desc" class="text-cream/85 text-sm sm:text-base leading-relaxed">
@@ -605,38 +534,7 @@
                   </h3>
                 </div>
 
-                <!-- Pixel Cat Companion #2: Black & White Tuxedo Cat -->
-                <div
-                  data-cat="midocs"
-                  role="button"
-                  tabindex="0"
-                  title="Klik kucing hitam-putih MiDocs (Meow!)"
-                  class="cat-companion flex items-center gap-3 bg-espresso border-2 border-borderWarm hover:border-sage rounded-xl px-3.5 py-2 cursor-pointer select-none transition-colors"
-                >
-                  <svg viewBox="0 0 20 16" class="w-12 h-10 pixelated anim-cat-idle shrink-0">
-                    <!-- Black & White Tuxedo Cat -->
-                    <rect x="2" y="2" width="2" height="2" fill="#11100F"/>
-                    <rect x="8" y="2" width="2" height="2" fill="#11100F"/>
-                    <rect x="2" y="4" width="8" height="6" fill="#11100F"/>
-                    <!-- White Muzzle & Chest -->
-                    <rect x="4" y="7" width="4" height="3" fill="#F6F1E7"/>
-                    <rect x="4" y="6" width="1" height="1" fill="#E09F3E"/>
-                    <rect x="7" y="6" width="1" height="1" fill="#E09F3E"/>
-                    <rect x="5" y="8" width="2" height="1" fill="#D95D39"/>
-                    <rect x="2" y="10" width="8" height="4" fill="#11100F"/>
-                    <rect x="4" y="10" width="4" height="4" fill="#F6F1E7"/>
-                    <!-- Neat Document Stack -->
-                    <rect x="12" y="6" width="6" height="2" fill="#F6F1E7"/>
-                    <rect x="12" y="9" width="6" height="2" fill="#5B8C5A"/>
-                    <rect x="12" y="12" width="6" height="2" fill="#F6F1E7"/>
-                  </svg>
-                  <div>
-                    <span data-i18n="cat2Label" class="font-pixel text-[9px] text-sage block">KUCING HITAM-PUTIH</span>
-                    <span id="cat-msg-midocs" class="text-xs text-cream/85 block">
-                      "PDF &amp; foto tertata rapi!"
-                    </span>
-                  </div>
-                </div>
+
               </div>
 
               <p data-i18n="p2Desc" class="text-cream/85 text-sm sm:text-base leading-relaxed">
@@ -751,37 +649,7 @@
                   </h3>
                 </div>
 
-                <!-- Pixel Cat Companion #3: Calico (White, Orange & Black Spots) Cat -->
-                <div
-                  data-cat="mikomik"
-                  role="button"
-                  tabindex="0"
-                  title="Klik kucing belang MiKomik-Lens (Meow!)"
-                  class="cat-companion flex items-center gap-3 bg-espresso border-2 border-borderWarm hover:border-terracotta rounded-xl px-3.5 py-2 cursor-pointer select-none transition-colors"
-                >
-                  <svg viewBox="0 0 20 16" class="w-12 h-10 pixelated anim-cat-idle shrink-0">
-                    <!-- Calico Cat -->
-                    <rect x="2" y="2" width="2" height="2" fill="#F39C12"/>
-                    <rect x="8" y="2" width="2" height="2" fill="#161412"/>
-                    <rect x="2" y="4" width="8" height="6" fill="#F6F1E7"/>
-                    <rect x="2" y="4" width="3" height="3" fill="#F39C12"/>
-                    <rect x="7" y="4" width="3" height="2" fill="#161412"/>
-                    <rect x="4" y="6" width="1" height="1" fill="#161412"/>
-                    <rect x="7" y="6" width="1" height="1" fill="#161412"/>
-                    <rect x="2" y="10" width="8" height="4" fill="#F6F1E7"/>
-                    <rect x="6" y="11" width="3" height="2" fill="#F39C12"/>
-                    <!-- Comic Speech Bubble Icon -->
-                    <rect x="12" y="4" width="6" height="5" fill="#F6F1E7"/>
-                    <rect x="13" y="6" width="4" height="1" fill="#D95D39"/>
-                    <rect x="13" y="9" width="2" height="2" fill="#F6F1E7"/>
-                  </svg>
-                  <div>
-                    <span data-i18n="cat3Label" class="font-pixel text-[9px] text-terracotta block">KUCING SUBTITLE</span>
-                    <span id="cat-msg-mikomik" class="text-xs text-cream/85 block">
-                      "Generate subtitle komik lebih praktis!"
-                    </span>
-                  </div>
-                </div>
+
               </div>
 
               <p data-i18n="p3Desc" class="text-cream/85 text-sm sm:text-base leading-relaxed">
@@ -819,79 +687,41 @@
          =============================================================== -->
     <section id="galeri" class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
       <div class="reveal-card bg-cardWarm/95 backdrop-blur-sm border-2 border-borderWarm rounded-2xl p-6 sm:p-10 shadow-pixel">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b-2 border-borderWarm">
+        <div class="flex items-center justify-between gap-4 pb-6 mb-8 border-b-2 border-borderWarm">
           <div>
             <span class="font-pixel text-xs text-sage block mb-1.5">ARCHIVE 02 • SKETCHBOOK &amp; MOTION</span>
             <h2 class="font-sans text-2xl sm:text-3xl font-extrabold text-cream">
               Art &amp; Animation Corner
             </h2>
-            <p data-i18n="galleryDesc" class="text-cream/75 text-sm mt-1">
-              Papan pajang khusus yang disiapkan untuk menempelkan karya ilustrasi, pixel art, dan animasi buatan miusky ke depannya.
-            </p>
           </div>
-
-          <!-- Black & White Artist Pixel Cat holding Paintbrush -->
-          <div
-            data-cat="artist"
-            role="button"
-            tabindex="0"
-            title="Klik kucing pelukis (Meow!)"
-            class="cat-companion flex items-center gap-3 bg-espresso border-2 border-borderWarm hover:border-ochre rounded-xl px-4 py-2.5 self-start sm:self-auto cursor-pointer select-none transition-colors"
-          >
-            <svg viewBox="0 0 20 18" class="w-12 h-11 pixelated anim-cat-idle">
-              <!-- Beret & Black-White Artist Cat -->
-              <rect x="4" y="1" width="7" height="2" fill="#D95D39"/>
-              <rect x="3" y="3" width="8" height="6" fill="#161412"/>
-              <rect x="5" y="7" width="4" height="2" fill="#F6F1E7"/>
-              <rect x="5" y="5" width="1" height="1" fill="#E09F3E"/>
-              <rect x="8" y="5" width="1" height="1" fill="#E09F3E"/>
-              <rect x="3" y="9" width="8" height="6" fill="#5B8C5A"/>
-              <!-- Paintbrush -->
-              <rect x="14" y="3" width="2" height="3" fill="#F39C12"/>
-              <rect x="14" y="6" width="2" height="7" fill="#70523B"/>
-            </svg>
-            <div>
-              <span class="font-pixel text-[10px] text-ochre block">STUDIO BOARD</span>
-              <span id="cat-msg-artist" data-i18n="galleryStatus" class="font-mono text-[11px] text-cream/75">Siap diisi karya baru!</span>
-            </div>
-          </div>
+          <span class="pixel-asset sprite-decor" role="img" aria-label="Dekorasi bintang, paw, dan gelembung percakapan"></span>
         </div>
 
-        <!-- 3 Framed Pinboard Slots ready for future Art / Animation embeds -->
+        <!-- Placeholder previews: replace the sprite with your own IMG, GIF, MP4 or embed later. -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          <!-- Slot 1 -->
-          <div style="transition-delay: 100ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-5 flex flex-col items-center justify-center text-center min-h-[190px] group hover:border-ochre transition-colors">
-            <svg viewBox="0 0 16 16" class="w-10 h-10 pixelated mb-3 opacity-80 group-hover:scale-110 transition-transform">
-              <rect x="2" y="2" width="12" height="12" fill="#24201C" stroke="#E09F3E" stroke-width="1"/>
-              <rect x="4" y="9" width="3" height="3" fill="#5B8C5A"/>
-              <rect x="7" y="7" width="4" height="5" fill="#D95D39"/>
-              <rect x="10" y="4" width="2" height="2" fill="#E09F3E"/>
-            </svg>
-            <span class="font-pixel text-[11px] text-ochre">SLOT ART #01</span>
-            <span data-i18n="slot1Desc" class="text-xs text-cream/60 mt-1">Ruang Ilustrasi / Pixel Art</span>
-          </div>
+          <article style="transition-delay: 100ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[222px] group hover:border-ochre transition-colors">
+            <div class="gallery-slot-preview">
+              <span class="pixel-asset sprite-sleeping" role="img" aria-label="Ilustrasi kucing oren tidur"></span>
+            </div>
+            <span class="font-pixel text-[11px] text-ochre">SLOT 01 • IMAGE</span>
+            <span class="text-xs text-cream/60 mt-1">PNG / JPG / WEBP</span>
+          </article>
 
-          <!-- Slot 2 -->
-          <div style="transition-delay: 200ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-5 flex flex-col items-center justify-center text-center min-h-[190px] group hover:border-terracotta transition-colors">
-            <svg viewBox="0 0 16 16" class="w-10 h-10 pixelated mb-3 opacity-80 group-hover:scale-110 transition-transform">
-              <rect x="2" y="3" width="12" height="10" fill="#24201C" stroke="#D95D39" stroke-width="1"/>
-              <polygon points="7,6 11,8 7,10" fill="#F6F1E7"/>
-            </svg>
-            <span class="font-pixel text-[11px] text-terracotta">SLOT ANIMASI #02</span>
-            <span data-i18n="slot2Desc" class="text-xs text-cream/60 mt-1">Ruang Animasi / Motion Loop</span>
-          </div>
+          <article style="transition-delay: 200ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[222px] group hover:border-terracotta transition-colors">
+            <div class="gallery-slot-preview">
+              <span class="pixel-asset sprite-meow" role="img" aria-label="Ilustrasi kucing oren mengeong"></span>
+            </div>
+            <span class="font-pixel text-[11px] text-terracotta">SLOT 02 • ANIMATION</span>
+            <span class="text-xs text-cream/60 mt-1">GIF / WEBM / MP4</span>
+          </article>
 
-          <!-- Slot 3 -->
-          <div style="transition-delay: 300ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-5 flex flex-col items-center justify-center text-center min-h-[190px] group hover:border-sage transition-colors">
-            <svg viewBox="0 0 16 16" class="w-10 h-10 pixelated mb-3 opacity-80 group-hover:scale-110 transition-transform">
-              <rect x="3" y="2" width="10" height="12" fill="#24201C" stroke="#5B8C5A" stroke-width="1"/>
-              <rect x="5" y="5" width="6" height="1" fill="#F6F1E7"/>
-              <rect x="5" y="8" width="4" height="1" fill="#E09F3E"/>
-              <rect x="5" y="11" width="5" height="1" fill="#5B8C5A"/>
-            </svg>
-            <span class="font-pixel text-[11px] text-sage">SLOT SKETCH #03</span>
-            <span data-i18n="slot3Desc" class="text-xs text-cream/60 mt-1">Catatan &amp; Eksperimen Visual</span>
-          </div>
+          <article style="transition-delay: 300ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[222px] group hover:border-sage transition-colors">
+            <div class="gallery-slot-preview">
+              <span class="pixel-asset sprite-cassette" role="img" aria-label="Ilustrasi kaset retro"></span>
+            </div>
+            <span class="font-pixel text-[11px] text-sage">SLOT 03 • VIDEO</span>
+            <span class="text-xs text-cream/60 mt-1">MP4 / VIDEO EMBED</span>
+          </article>
         </div>
       </div>
     </section>
@@ -1059,8 +889,6 @@
         heroCtaProjects: 'Lihat Web Project ↓',
         heroCtaGallery: 'Slot Art & Animasi',
         projectsHeading: 'Web Project Pilihan',
-        projectsSub:
-          'Kumpulan aplikasi web buatan Fahmi (miusky) yang bisa langsung dipakai lewat browser.',
         tbBadge: '4 KELOMPOK KEILMUAN',
         major1Title: 'TEKNIK TEKSTIL',
         major1Sub: 'Pintal, tenun & rajut',
@@ -1071,7 +899,6 @@
         major4Title: 'FASHION DESIGN',
         major4Sub: 'Estetika & rancangan busana',
         p1Tag: '01 • TEKSTIL & FASHION',
-        cat1Label: 'KUCING TEKSTIL',
         p1Desc:
           'Web untuk membantu memahami dunia tekstil secara menyeluruh. Tidak hanya seputar tenun, tetapi terbagi ke dalam 4 kelompok utama: Teknik Tekstil, Kimia Tekstil, Produksi Garmen, dan Fashion Design.',
         major1Badge: 'Teknik Tekstil',
@@ -1079,7 +906,6 @@
         major3Badge: 'Produksi Garmen',
         major4Badge: 'Fashion Design',
         p2Tag: '02 • FILE & PDF ORGANIZER',
-        cat2Label: 'KUCING HITAM-PUTIH',
         p2Desc:
           'Web utilitas praktis untuk membantu merapikan file PDF, mengelola foto atau gambar, serta mempermudah kebutuhan pengolahan berkas harian langsung dari browser.',
         p2Tag1: 'Rapikan PDF',
@@ -1091,19 +917,12 @@
         lensMockLabel: 'Deteksi balon kata',
         lensMockResult: '→ "Subtitle komik siap disalin & diedit!"',
         p3Tag: '03 • COMIC SUBTITLE TOOL',
-        cat3Label: 'KUCING SUBTITLE',
         p3Desc:
           'Web utilitas yang dirancang untuk membantu men-generate subtitle dan teks dialog pada halaman komik, sehingga proses pembuatan subtitle komik menjadi jauh lebih cepat dan praktis.',
         p3Tag1: 'Generate Subtitle',
         p3Tag2: 'Comic Workflow',
         p3Tag3: 'Browser Tool',
         openWebBtn: 'Buka Web',
-        galleryDesc:
-          'Papan pajang khusus yang disiapkan untuk menempelkan karya ilustrasi, pixel art, dan animasi buatan miusky ke depannya.',
-        galleryStatus: 'Siap diisi karya baru!',
-        slot1Desc: 'Ruang Ilustrasi / Pixel Art',
-        slot2Desc: 'Ruang Animasi / Motion Loop',
-        slot3Desc: 'Catatan & Eksperimen Visual',
         contactHeading: 'Terhubung dengan Fahmi (miusky)',
         contactDesc:
           'Ingin menyapa, berdiskusi soal proyek web, tekstil, atau kolaborasi karya visual? Hubungi langsung lewat Instagram atau Gmail di samping.',
@@ -1118,8 +937,6 @@
         heroCtaProjects: 'Explore Web Projects ↓',
         heroCtaGallery: 'Art & Animation Slots',
         projectsHeading: 'Featured Web Projects',
-        projectsSub:
-          'A collection of browser-ready web applications crafted by Fahmi (miusky).',
         tbBadge: '4 TEXTILE DEPARTMENTS',
         major1Title: 'TEXTILE ENGINEERING',
         major1Sub: 'Spinning, weaving & knitting',
@@ -1130,7 +947,6 @@
         major4Title: 'FASHION DESIGN',
         major4Sub: 'Apparel aesthetics & design',
         p1Tag: '01 • TEXTILE & FASHION',
-        cat1Label: 'TEXTILE CAT',
         p1Desc:
           'A comprehensive web platform to understand the textile world, going beyond weaving into 4 core fields: Textile Engineering, Textile Chemistry, Garment Production, and Fashion Design.',
         major1Badge: 'Textile Engineering',
@@ -1138,7 +954,6 @@
         major3Badge: 'Garment Production',
         major4Badge: 'Fashion Design',
         p2Tag: '02 • FILE & PDF ORGANIZER',
-        cat2Label: 'TUXEDO CAT',
         p2Desc:
           'A handy web utility designed to organize PDF files, manage photos and images, and streamline everyday document workflows right in your browser.',
         p2Tag1: 'Organize PDF',
@@ -1150,19 +965,12 @@
         lensMockLabel: 'Speech bubble detection',
         lensMockResult: '→ "Comic subtitles ready to copy & edit!"',
         p3Tag: '03 • COMIC SUBTITLE TOOL',
-        cat3Label: 'SUBTITLE CAT',
         p3Desc:
           'A browser utility built to generate dialogue subtitles for comic pages, making comic subtitling and translation workflows much faster and smoother.',
         p3Tag1: 'Generate Subtitles',
         p3Tag2: 'Comic Workflow',
         p3Tag3: 'Browser Tool',
         openWebBtn: 'Open Web',
-        galleryDesc:
-          'A dedicated pinboard prepared to showcase upcoming illustrations, pixel art, and animations created by miusky.',
-        galleryStatus: 'Ready for new works!',
-        slot1Desc: 'Illustration / Pixel Art Space',
-        slot2Desc: 'Animation / Motion Loop Space',
-        slot3Desc: 'Visual Notes & Experiments',
         contactHeading: 'Connect with Fahmi (miusky)',
         contactDesc:
           'Want to say hello, chat about web projects, textiles, or visual collaborations? Reach out directly via Instagram or Gmail.',
@@ -2115,17 +1923,6 @@
     // ---------------------------------------------------------------
     // 7. INTERACTIVE PIXEL CATS (HERO ORANGE, COMPANIONS & BOTTOM WALKER)
     // ---------------------------------------------------------------
-    const heroEyesOpen = document.getElementById('hero-cat-eyes-open');
-    const heroEyesBlink = document.getElementById('hero-cat-eyes-blink');
-    setInterval(() => {
-      heroEyesOpen.classList.add('hidden');
-      heroEyesBlink.classList.remove('hidden');
-      setTimeout(() => {
-        heroEyesBlink.classList.add('hidden');
-        heroEyesOpen.classList.remove('hidden');
-      }, 160);
-    }, 3600);
-
     const heroCatBtn = document.getElementById('hero-cat-btn');
     const heroCatBubble = document.getElementById('hero-cat-bubble');
     const heroCatLines = {
@@ -2178,81 +1975,6 @@
       setTimeout(() => {
         walkerCatBubble.classList.add('opacity-0', 'scale-90');
       }, 2000);
-    });
-
-    // Project & Gallery Cat Companions Click (Each with distinct meow pitch!)
-    const companionPitches = {
-      tbpedia: 30,
-      midocs: -35,
-      mikomik: 65,
-      artist: 15,
-    };
-
-    const companionQuotes = {
-      id: {
-        tbpedia: [
-          '"Teknik, Kimia, Garmen & Fashion!"',
-          '"Meow~ Belajar 4 bidang tekstil yuk! 🧶"',
-          '"Klik tab jurusan di samping!"',
-        ],
-        midocs: [
-          '"PDF & foto tertata rapi!"',
-          '"Meow~ Berkas harian beres! 📁"',
-          '"Praktis langsung di browser!"',
-        ],
-        mikomik: [
-          '"Generate subtitle komik lebih praktis!"',
-          '"Nyaa~ Bikin subtitle gak ribet lagi! 💬"',
-          '"Coba MiKomik-Lens sekarang!"',
-        ],
-        artist: [
-          '"Siap diisi karya baru!"',
-          '"Meow~ Tunggu karya animasiku ya! 🎨"',
-        ],
-      },
-      en: {
-        tbpedia: [
-          '"Engineering, Chemistry, Garment & Fashion!"',
-          '"Meow~ Explore all 4 textile majors! 🧶"',
-          '"Click the major tabs on the left!"',
-        ],
-        midocs: [
-          '"PDFs & photos neatly organized!"',
-          '"Meow~ Daily documents sorted! 📁"',
-          '"Fast & handy in your browser!"',
-        ],
-        mikomik: [
-          '"Generate comic subtitles effortlessly!"',
-          '"Nyaa~ Faster comic subtitling! 💬"',
-          '"Try MiKomik-Lens now!"',
-        ],
-        artist: [
-          '"Ready for new artworks!"',
-          '"Meow~ Stay tuned for animations! 🎨"',
-        ],
-      },
-    };
-    const companionIdx = { tbpedia: 0, midocs: 0, mikomik: 0, artist: 0 };
-
-    document.querySelectorAll('.cat-companion').forEach((card) => {
-      card.addEventListener('click', () => {
-        const key = card.getAttribute('data-cat');
-        playCatMeow(companionPitches[key] || 0);
-        const rect = card.getBoundingClientRect();
-        spawnCatParticles(rect.left + 28, rect.top + 20);
-
-        const svg = card.querySelector('svg');
-        if (svg) {
-          svg.classList.remove('anim-cat-jump');
-          void svg.offsetWidth;
-          svg.classList.add('anim-cat-jump');
-        }
-
-        const list = companionQuotes[currentLang][key];
-        companionIdx[key] = (companionIdx[key] + 1) % list.length;
-        const msgEl = document.getElementById(`cat-msg-${key}`);
-        if (msgEl) msgEl.textContent = list[companionIdx[key]];
-      });
     });
 
     // Copy Gmail Address Button
