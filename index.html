@@ -145,6 +145,21 @@
       transform: translateY(0) scale(1);
     }
 
+    /* Remove the old 100/200/300 ms hover delay from the gallery cards. */
+    #galeri .gallery-slot-card {
+      transition-delay: 0ms !important;
+    }
+
+    /* Brighter, distinct major labels against the warm dark card. */
+    #tb-major-grid .major-tech { color: #F06F69; }
+    #tb-major-grid .major-chem { color: #69B8FF; }
+    #tb-major-grid .major-garment { color: #5B8C5A; }
+    #tb-major-grid .major-qc { color: #C58BFF; }
+
+    /* Piko's body stays still; only the mouth overlay appears on click. */
+    #hero-cat-btn.is-piko-meowing #piko-mouth-open { opacity: 1; }
+    #piko-mouth-open { transition: opacity 45ms steps(1, end); }
+
     /* Crisp Speech Bubble */
     .pixel-bubble {
       position: relative;
@@ -365,11 +380,49 @@
                   <rect x="21" y="15" width="3" height="1" fill="#D8C6A7"/>
 
                   <!-- Detailed full-body Piko, scaled to the original mascot footprint. -->
+                  <!-- Keep the existing Piko artwork. Only its real tail pixels are separated for a subtle wag. -->
+                  <defs>
+                    <path id="piko-tail-shape"
+                      d="M17.35 15.25 L17.85 14.82 L18.02 14.10 L18.18 13.30
+                         L18.55 12.48 L19.18 11.82 L19.98 11.62 L20.62 12.02
+                         L20.96 12.72 L20.83 13.46 L20.38 14.22 L19.82 14.92
+                         L19.42 15.72 L19.02 16.56 L18.40 17.10 L17.74 16.98
+                         L17.38 16.35 Z"/>
+                    <clipPath id="piko-tail-clip" clipPathUnits="userSpaceOnUse">
+                      <use href="#piko-tail-shape"/>
+                    </clipPath>
+                    <mask id="piko-body-tail-mask" maskUnits="userSpaceOnUse"
+                          x="4.85" y="2.1" width="16.5" height="17.2">
+                      <rect x="4.85" y="2.1" width="16.5" height="17.2" fill="#fff"/>
+                      <use href="#piko-tail-shape" fill="#000"/>
+                    </mask>
+                  </defs>
+
+                  <!-- Piko's original full-body sprite stays in its original place and size. -->
                   <image href="./assets/piko-detailed.webp"
                          x="4.85" y="2.1" width="16.5" height="17.2"
                          preserveAspectRatio="xMidYMid meet"
-                         class="anim-cat-idle"
+                         mask="url(#piko-body-tail-mask)"
                          style="image-rendering: pixelated;" />
+
+                  <!-- The actual tail pixels are drawn as a separate layer and gently wag. -->
+                  <g clip-path="url(#piko-tail-clip)">
+                    <animateTransform attributeName="transform" type="rotate"
+                      values="-4 17.35 15.25;4 17.35 15.25;-4 17.35 15.25"
+                      dur="1.35s" repeatCount="indefinite"/>
+                    <image href="./assets/piko-detailed.webp"
+                           x="4.85" y="2.1" width="16.5" height="17.2"
+                           preserveAspectRatio="xMidYMid meet"
+                           style="image-rendering: pixelated;" />
+                  </g>
+
+                  <!-- This mouth overlay is the only part that changes when Piko meows. -->
+                  <g id="piko-mouth-open" opacity="0" shape-rendering="crispEdges">
+                    <path d="M12.76 14.34 H13.34 V14.48 H13.50 V14.92
+                             H13.34 V15.06 H12.76 V14.92 H12.60 V14.48
+                             H12.76 Z" fill="#17120F"/>
+                    <path d="M12.82 14.61 H13.30 V14.88 H12.82 Z" fill="#E97877"/>
+                  </g>
 
                   <!-- Keep the existing blink hooks available for the current interaction script. -->
                   <g id="hero-cat-eyes-open" opacity="0" aria-hidden="true">
@@ -442,7 +495,7 @@
                       style="transition-delay: 80ms;"
                       class="reveal-stagger tb-major-btn text-left bg-cardWarm border-2 border-ochre rounded-lg p-2.5 transition-all"
                     >
-                      <span data-i18n="major1Title" class="font-pixel text-[10px] text-ochre block">TEKNIK TEKSTIL</span>
+                      <span data-i18n="major1Title" class="major-label major-tech font-pixel text-[10px] block">TEKNIK TEKSTIL</span>
                       <span data-i18n="major1Sub" class="text-[11px] text-cream/75 block mt-0.5">Pintal, tenun &amp; rajut</span>
                     </button>
 
@@ -452,7 +505,7 @@
                       style="transition-delay: 160ms;"
                       class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-terracotta rounded-lg p-2.5 transition-all"
                     >
-                      <span data-i18n="major2Title" class="font-pixel text-[10px] text-terracotta block">KIMIA TEKSTIL</span>
+                      <span data-i18n="major2Title" class="major-label major-chem font-pixel text-[10px] block">KIMIA TEKSTIL</span>
                       <span data-i18n="major2Sub" class="text-[11px] text-cream/75 block mt-0.5">Pencelupan &amp; proses kimia</span>
                     </button>
 
@@ -462,17 +515,17 @@
                       style="transition-delay: 240ms;"
                       class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-sage rounded-lg p-2.5 transition-all"
                     >
-                      <span data-i18n="major3Title" class="font-pixel text-[10px] text-sage block">PRODUKSI GARMEN</span>
+                      <span data-i18n="major3Title" class="major-label major-garment font-pixel text-[10px] block">PRODUKSI GARMEN</span>
                       <span data-i18n="major3Sub" class="text-[11px] text-cream/75 block mt-0.5">Manufaktur &amp; pola busana</span>
                     </button>
 
                     <button
                       type="button"
-                      data-major="fashion"
+                      data-major="qc"
                       style="transition-delay: 320ms;"
                       class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-ochre rounded-lg p-2.5 transition-all"
                     >
-                      <span data-i18n="major4Title" class="font-pixel text-[10px] text-cream block">FASHION DESIGN</span>
+                      <span data-i18n="major4Title" class="major-label major-qc font-pixel text-[10px] block">FASHION DESIGN</span>
                       <span data-i18n="major4Sub" class="text-[11px] text-cream/75 block mt-0.5">Estetika &amp; rancangan busana</span>
                     </button>
                   </div>
@@ -499,7 +552,7 @@
               </div>
 
               <p data-i18n="p1Desc" class="text-cream/85 text-sm sm:text-base leading-relaxed">
-                Web untuk membantu memahami dunia tekstil secara menyeluruh. Tidak hanya seputar tenun, tetapi terbagi ke dalam 4 kelompok utama: Teknik Tekstil, Kimia Tekstil, Produksi Garmen, dan Fashion Design.
+                Web untuk membantu memahami dunia tekstil secara menyeluruh. Tidak hanya seputar tenun, tetapi terbagi ke dalam 4 kelompok utama: Teknik Tekstil, Kimia Tekstil, Produksi Garmen, dan QC & Laboratorium.
               </p>
 
               <div class="flex flex-wrap gap-2">
@@ -706,7 +759,7 @@
 
         <!-- Placeholder previews: replace the sprite with your own IMG, GIF, MP4 or embed later. -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          <article style="transition-delay: 100ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[222px] group hover:border-ochre transition-colors">
+          <article class="gallery-slot-card reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[222px] group hover:border-ochre transition-colors">
             <div class="gallery-slot-preview">
               <svg viewBox="0 0 16 16" class="w-10 h-10 pixelated mb-3 opacity-80 group-hover:scale-110 transition-transform">
               <rect x="2" y="2" width="12" height="12" fill="#24201C" stroke="#E09F3E" stroke-width="1"/>
@@ -719,7 +772,7 @@
             <span class="text-xs text-cream/60 mt-1">PNG / JPG / WEBP</span>
           </article>
 
-          <article style="transition-delay: 200ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[222px] group hover:border-terracotta transition-colors">
+          <article class="gallery-slot-card reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[222px] group hover:border-terracotta transition-colors">
             <div class="gallery-slot-preview">
               <svg viewBox="0 0 16 16" class="w-10 h-10 pixelated mb-3 opacity-80 group-hover:scale-110 transition-transform">
               <rect x="2" y="3" width="12" height="10" fill="#24201C" stroke="#D95D39" stroke-width="1"/>
@@ -730,7 +783,7 @@
             <span class="text-xs text-cream/60 mt-1">GIF / WEBM / MP4</span>
           </article>
 
-          <article style="transition-delay: 300ms;" class="reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[222px] group hover:border-sage transition-colors">
+          <article class="gallery-slot-card reveal-stagger bg-espresso/90 border-2 border-dashed border-borderWarm rounded-xl p-4 flex flex-col items-center justify-center text-center min-h-[222px] group hover:border-sage transition-colors">
             <div class="gallery-slot-preview">
               <svg viewBox="0 0 16 16" class="w-10 h-10 pixelated mb-3 opacity-80 group-hover:scale-110 transition-transform">
               <rect x="3" y="2" width="10" height="12" fill="#24201C" stroke="#5B8C5A" stroke-width="1"/>
@@ -916,15 +969,15 @@
         major2Sub: 'Pencelupan & proses kimia',
         major3Title: 'PRODUKSI GARMEN',
         major3Sub: 'Manufaktur & pola busana',
-        major4Title: 'FASHION DESIGN',
-        major4Sub: 'Estetika & rancangan busana',
-        p1Tag: '01 • TEKSTIL & FASHION',
+        major4Title: 'QC & LABORATORIUM',
+        major4Sub: 'Pengujian mutu & analisis laboratorium',
+        p1Tag: '01 • TEKSTIL & QC',
         p1Desc:
           'Web untuk membantu memahami dunia tekstil secara menyeluruh. Tidak hanya seputar tenun, tetapi terbagi ke dalam 4 kelompok utama: Teknik Tekstil, Kimia Tekstil, Produksi Garmen, dan Fashion Design.',
         major1Badge: 'Teknik Tekstil',
         major2Badge: 'Kimia Tekstil',
         major3Badge: 'Produksi Garmen',
-        major4Badge: 'Fashion Design',
+        major4Badge: 'QC & Laboratorium',
         p2Tag: '02 • FILE & PDF ORGANIZER',
         p2Desc:
           'Web utilitas praktis untuk membantu merapikan file PDF, mengelola foto atau gambar, serta mempermudah kebutuhan pengolahan berkas harian langsung dari browser.',
@@ -964,15 +1017,15 @@
         major2Sub: 'Dyeing & chemical finishing',
         major3Title: 'GARMENT PRODUCTION',
         major3Sub: 'Apparel manufacturing & patterns',
-        major4Title: 'FASHION DESIGN',
-        major4Sub: 'Apparel aesthetics & design',
-        p1Tag: '01 • TEXTILE & FASHION',
+        major4Title: 'QC & LABORATORY',
+        major4Sub: 'Quality inspection & laboratory testing',
+        p1Tag: '01 • TEXTILE & QUALITY CONTROL',
         p1Desc:
-          'A comprehensive web platform to understand the textile world, going beyond weaving into 4 core fields: Textile Engineering, Textile Chemistry, Garment Production, and Fashion Design.',
+          'A comprehensive web platform to understand the textile world, going beyond weaving into 4 core fields: Textile Engineering, Textile Chemistry, Garment Production, and QC & Laboratory.',
         major1Badge: 'Textile Engineering',
         major2Badge: 'Textile Chemistry',
         major3Badge: 'Garment Production',
-        major4Badge: 'Fashion Design',
+        major4Badge: 'QC & Laboratory',
         p2Tag: '02 • FILE & PDF ORGANIZER',
         p2Desc:
           'A handy web utility designed to organize PDF files, manage photos and images, and streamline everyday document workflows right in your browser.',
@@ -1005,8 +1058,8 @@
           'Kimia Tekstil: Mempelajari proses persiapan penyempurnaan, pencelupan warna, pencapan, dan pengujian kimia.',
         garmen:
           'Produksi Garmen: Mempelajari konstruksi pola, alur produksi massal, quality control, dan manufaktur pakaian.',
-        fashion:
-          'Fashion Design: Mempelajari perancangan konsep busana, ilustrasi fashion, tren, dan pengembangan koleksi.',
+        qc:
+          'QC & Laboratorium: Mempelajari inspeksi kain, pengujian fisik, evaluasi warna, dan pengendalian mutu.',
       },
       en: {
         teknik:
@@ -1015,8 +1068,8 @@
           'Textile Chemistry: Covers pretreatment, fabric dyeing, textile printing, finishing, and chemical testing.',
         garmen:
           'Garment Production: Covers pattern construction, mass apparel manufacturing workflows, and quality control.',
-        fashion:
-          'Fashion Design: Covers garment concept design, fashion illustration, trend research, and collection development.',
+        qc:
+          'QC & Laboratory: Covers fabric inspection, physical testing, color assessment, and quality assurance.',
       },
     };
     let activeTbMajor = 'teknik';
@@ -1961,14 +2014,17 @@
     };
     let heroLineIndex = 0;
 
+        let pikoMouthTimer = null;
     heroCatBtn.addEventListener('click', () => {
       playCatMeow(0);
       const rect = heroCatBtn.getBoundingClientRect();
       spawnCatParticles(rect.left + rect.width / 2, rect.top + 30);
 
-      heroCatBtn.classList.remove('anim-cat-jump');
-      void heroCatBtn.offsetWidth;
-      heroCatBtn.classList.add('anim-cat-jump');
+      heroCatBtn.classList.add('is-piko-meowing');
+      clearTimeout(pikoMouthTimer);
+      pikoMouthTimer = setTimeout(() => {
+        heroCatBtn.classList.remove('is-piko-meowing');
+      }, 780);
 
       const lines = heroCatLines[currentLang];
       heroCatBubble.textContent = lines[heroLineIndex % lines.length];      heroLineIndex++;
