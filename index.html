@@ -397,7 +397,7 @@
                     <span class="w-2.5 h-2.5 bg-ochre"></span>
                     <span class="w-2.5 h-2.5 bg-sage"></span>
                   </div>
-                  <span class="font-mono text-[11px] text-cream/70">tbpedia.vercel.app</span>
+                  <span class="font-sans text-xs font-medium text-cream/70">tbpedia.vercel.app</span>
                 </div>
 
                 <!-- 4 Campus Majors Interactive Grid -->
@@ -438,10 +438,28 @@
             <div class="lg:col-span-7 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <span data-i18n="p1Tag" class="font-pixel text-[11px] text-ochre">01 • TEKSTIL &amp; QC</span>
+                  <span data-i18n="p1Tag" class="font-pixel text-[11px] text-ochre">01 • TEKSTIL &amp; GARMEN</span>
                   <h3 class="font-sans text-2xl sm:text-3xl font-extrabold text-cream mt-1">
                     TBpedia
                   </h3>
+                </div>
+
+                <!-- Pixel Cat Companion from the uploaded TBpedia source layout -->
+                <div class="flex items-center gap-3 bg-espresso border-2 border-borderWarm rounded-xl px-3.5 py-2 select-none">
+                  <svg viewBox="0 0 20 16" class="w-12 h-10 pixelated shrink-0" aria-hidden="true">
+                    <rect x="2" y="2" width="2" height="2" fill="#F39C12"/>
+                    <rect x="8" y="2" width="2" height="2" fill="#F39C12"/>
+                    <rect x="2" y="4" width="8" height="6" fill="#F6F1E7"/>
+                    <rect x="4" y="6" width="1" height="1" fill="#161412"/>
+                    <rect x="7" y="6" width="1" height="1" fill="#161412"/>
+                    <rect x="5" y="8" width="2" height="1" fill="#D95D39"/>
+                    <rect x="2" y="10" width="8" height="4" fill="#F6F1E7"/>
+                    <rect x="12" y="8" width="6" height="6" fill="#D95D39"/>
+                    <rect x="13" y="9" width="4" height="1" fill="#F6F1E7"/>
+                    <rect x="13" y="11" width="4" height="1" fill="#E09F3E"/>
+                    <rect x="10" y="13" width="3" height="1" fill="#D95D39"/>
+                  </svg>
+                  <span class="text-xs text-cream/85 block">"Teknik, Kimia, Garmen &amp; QC!"</span>
                 </div>
 
 
@@ -451,11 +469,12 @@
                 Web untuk membantu memahami dunia tekstil secara menyeluruh. Tidak hanya seputar tenun, tetapi terbagi ke dalam 4 kelompok utama: Teknik Tekstil, Kimia Tekstil, Produksi Garmen, serta QC & Laboratorium.
               </p>
 
+              <!-- 4 Colored Major Badges (Sans-serif, matching the uploaded source) -->
               <div class="flex flex-wrap gap-2">
-                <span data-i18n="major1Badge" class="px-2.5 py-1 rounded bg-espresso border border-borderWarm font-mono text-xs text-ochre">Teknik Tekstil</span>
-                <span data-i18n="major2Badge" class="px-2.5 py-1 rounded bg-espresso border border-borderWarm font-mono text-xs text-terracotta">Kimia Tekstil</span>
-                <span data-i18n="major3Badge" class="px-2.5 py-1 rounded bg-espresso border border-borderWarm font-mono text-xs text-sage">Produksi Garmen</span>
-                <span data-i18n="major4Badge" class="px-2.5 py-1 rounded bg-espresso border border-borderWarm font-mono text-xs text-cream">QC &amp; Laboratorium</span>
+                <span data-i18n="major1Badge" class="px-3 py-1 rounded-md bg-espresso border border-[#FF5A5F]/60 font-sans font-semibold text-xs text-[#FF5A5F]">Teknik Tekstil</span>
+                <span data-i18n="major2Badge" class="px-3 py-1 rounded-md bg-espresso border border-[#4EA8DE]/60 font-sans font-semibold text-xs text-[#4EA8DE]">Kimia Tekstil</span>
+                <span data-i18n="major3Badge" class="px-3 py-1 rounded-md bg-espresso border border-[#6BCB77]/60 font-sans font-semibold text-xs text-[#6BCB77]">Produksi Garmen</span>
+                <span data-i18n="major4Badge" class="px-3 py-1 rounded-md bg-espresso border border-[#C77DFF]/60 font-sans font-semibold text-xs text-[#C77DFF]">QC &amp; Laboratorium</span>
               </div>
 
               <div class="pt-2 flex flex-wrap items-center gap-4">
@@ -468,7 +487,7 @@
                   <span data-i18n="openWebBtn">Buka Web</span>
                   <span>↗</span>
                 </a>
-                <span class="font-mono text-xs text-cream/50">https://tbpedia.vercel.app/</span>
+                <span class="font-sans text-xs text-cream/50">https://tbpedia.vercel.app/</span>
               </div>
             </div>
 
@@ -735,7 +754,9 @@
             <!-- Gmail Card with Crisp SVG Icon + Copy Action -->
             <div class="flex items-center justify-between gap-2 p-4 rounded-xl bg-espresso border-2 border-borderWarm hover:border-sage shadow-pixel-sm transition-all">
               <a
-                href="mailto:themiusky@gmail.com"
+                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=themiusky%40gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 class="flex items-center gap-3 min-w-0 group"
               >
                 <div class="w-10 h-10 rounded-lg bg-sage/15 border border-sage flex items-center justify-center text-sage group-hover:bg-sage group-hover:text-espresso transition-colors shrink-0">
@@ -789,28 +810,31 @@
         class="pointer-events-auto cursor-pointer w-14 h-14 flex items-end justify-center"
       >
         <div id="walking-cat-sprite" class="anim-cat-idle">
-          <svg viewBox="0 0 28 20" class="w-12 h-10 pixelated drop-shadow-[0_2px_0_rgba(0,0,0,0.9)]">
+          <svg viewBox="0 0 18 13" class="w-10 h-7 pixelated drop-shadow-[0_2px_0_rgba(0,0,0,0.9)]">
   <g class="anim-tail">
-    <rect x="2" y="8" width="4" height="5" fill="#171310"/><rect x="1" y="5" width="4" height="4" fill="#171310"/>
-    <rect x="2" y="2" width="4" height="4" fill="#171310"/><rect x="5" y="1" width="4" height="3" fill="#171310"/>
-    <rect x="3" y="8" width="2" height="4" fill="#E67E22"/><rect x="2" y="5" width="2" height="3" fill="#E67E22"/>
-    <rect x="3" y="3" width="2" height="3" fill="#E67E22"/><rect x="6" y="2" width="2" height="1" fill="#E67E22"/>
+    <rect x="1" y="6" width="2" height="3" fill="#171310"/>
+    <rect x="0" y="3" width="2" height="4" fill="#171310"/>
+    <rect x="1" y="1" width="2" height="3" fill="#171310"/>
+    <rect x="3" y="0" width="2" height="2" fill="#171310"/>
+    <rect x="2" y="6" width="1" height="2" fill="#E67E22"/>
+    <rect x="1" y="3" width="1" height="3" fill="#E67E22"/>
+    <rect x="2" y="1" width="1" height="2" fill="#E67E22"/>
   </g>
-  <rect x="5" y="9" width="16" height="8" fill="#171310"/><rect x="6" y="9" width="14" height="6" fill="#E67E22"/>
-  <rect x="9" y="10" width="1" height="2" fill="#9C421A"/><rect x="13" y="10" width="1" height="2" fill="#9C421A"/><rect x="17" y="11" width="1" height="2" fill="#9C421A"/>
-  <rect x="15" y="11" width="3" height="4" fill="#F6F1E7"/>
-  <rect x="16" y="4" width="10" height="10" fill="#171310"/>
-  <rect x="16" y="1" width="4" height="5" fill="#171310"/><rect x="21" y="1" width="4" height="5" fill="#171310"/>
-  <rect x="17" y="2" width="2" height="3" fill="#E67E22"/><rect x="22" y="2" width="2" height="3" fill="#E67E22"/>
-  <rect x="17" y="5" width="8" height="8" fill="#E67E22"/>
-  <rect x="19" y="5" width="1" height="2" fill="#9C421A"/>
-  <rect x="22" y="7" width="1" height="1" fill="#171310"/>
-  <rect x="21" y="9" width="2" height="2" fill="#F6F1E7"/>
-  <rect x="24" y="9" width="1" height="1" fill="#D95D39"/>
-  <rect x="23" y="11" width="1" height="1" fill="#171310"/>
-  <rect x="25" y="8" width="2" height="1" fill="#F6F1E7"/><rect x="25" y="11" width="2" height="1" fill="#F6F1E7"/>
-  <rect x="7" y="15" width="3" height="4" fill="#171310"/><rect x="11" y="15" width="3" height="4" fill="#171310"/><rect x="16" y="15" width="3" height="4" fill="#171310"/>
-  <rect x="8" y="15" width="1" height="3" fill="#F6F1E7"/><rect x="12" y="15" width="1" height="3" fill="#F6F1E7"/><rect x="17" y="15" width="1" height="3" fill="#F6F1E7"/>
+  <rect x="3" y="6" width="7" height="4" fill="#171310"/>
+  <rect x="4" y="6" width="5" height="3" fill="#E67E22"/>
+  <rect x="5" y="6" width="1" height="1" fill="#9C421A"/>
+  <rect x="8" y="6" width="1" height="1" fill="#9C421A"/>
+  <rect x="8" y="2" width="6" height="6" fill="#171310"/>
+  <rect x="9" y="3" width="4" height="4" fill="#E67E22"/>
+  <rect x="8" y="0" width="2" height="3" fill="#171310"/>
+  <rect x="9" y="1" width="1" height="2" fill="#E67E22"/>
+  <rect x="12" y="0" width="2" height="3" fill="#171310"/>
+  <rect x="13" y="1" width="1" height="2" fill="#E67E22"/>
+  <rect x="12" y="4" width="1" height="1" fill="#171310"/>
+  <rect x="12" y="5" width="1" height="1" fill="#F6F1E7"/>
+  <rect x="14" y="5" width="1" height="1" fill="#D95D39"/>
+  <rect x="5" y="9" width="2" height="3" fill="#171310"/>
+  <rect x="8" y="9" width="2" height="3" fill="#171310"/>
 </svg>
         </div>
       </div>
@@ -1121,10 +1145,12 @@
       return audioCtx;
     }
 
-    // Selected cheerful-sounding soft rising cat meow: SFXMint #77, CC0 1.0.
-    const catMeowAudio = new Audio('https://sfxmint.com/dl/animal-cat-meow-77.mp3');
+    // Single Soft Cat Meowing #46 from SFXMint, CC0 1.0.
+    // This is a quieter, neutral single meow rather than the rising asking-meow #77.
+    const catMeowAudio = new Audio('https://sfxmint.com/dl/animal-cat-meow-46.mp3');
     catMeowAudio.preload = 'auto';
-    catMeowAudio.volume = 0.68;
+    catMeowAudio.volume = 0.82;
+
     function playCatMeow() {
       try {
         catMeowAudio.pause();
@@ -1132,7 +1158,7 @@
         const playback = catMeowAudio.play();
         if (playback && typeof playback.catch === 'function') playback.catch(() => {});
       } catch (error) {
-        // Keep the page interactive if the browser cannot play the remote sound.
+        // Keep the page interactive if audio playback is unavailable.
       }
     }
 
@@ -1504,7 +1530,7 @@
     const forestRandom = createSeededRandom(0x50494B4F);
     const forestTrees = Array.from({ length: 9 }, () => ({
       rx: 0.035 + forestRandom() * 0.93,
-      height: 14 + Math.floor(forestRandom() * 13),
+      height: 25 + Math.floor(forestRandom() * 16),
     })).sort((a, b) => a.rx - b.rx);
 
     const forestGroundDetails = Array.from({ length: 46 }, () => ({
@@ -1523,11 +1549,13 @@
     ];
 
     function drawForestCat(ctx, x, groundLine, cat, timeSec, direction) {
+      // Compact side-view cat: 16x10 internal pixels instead of the oversized 28x18 sprite.
+      // Short cheeks, pointed ears and a tiny nose inside the head; no dog/wolf-like snout.
+      const width = 16;
       const frame = Math.floor(timeSec * 5.5) % 2;
-      const width = 28;
-      const top = Math.round(groundLine - 18 + (frame ? 0 : -1));
-      const outline = '#171310';
+      const top = Math.round(groundLine - 10 + (frame ? 0 : -1));
       const stride = frame ? 1 : 0;
+      const outline = '#171310';
 
       ctx.save();
       if (direction < 0) {
@@ -1537,112 +1565,86 @@
         ctx.translate(Math.round(x), 0);
       }
 
-      ctx.fillStyle = 'rgba(13, 11, 10, 0.44)';
-      ctx.fillRect(3, groundLine, 24, 1);
+      ctx.fillStyle = 'rgba(13, 11, 10, 0.42)';
+      ctx.fillRect(1, groundLine, 14, 1);
 
-      // Curled tail, gently moving from its base.
+      // Raised tail curls upward from the back and moves gently.
       ctx.save();
-      ctx.translate(7, top + 13);
-      ctx.rotate(Math.sin(timeSec * 4.8) * 0.13);
+      ctx.translate(3, top + 7);
+      ctx.rotate(Math.sin(timeSec * 4.6) * 0.16);
       ctx.fillStyle = outline;
-      ctx.fillRect(-5, -3, 4, 6);
-      ctx.fillRect(-6, -7, 4, 5);
-      ctx.fillRect(-5, -10, 4, 4);
-      ctx.fillRect(-2, -12, 4, 3);
+      ctx.fillRect(-2, -1, 3, 3);
+      ctx.fillRect(-3, -4, 2, 4);
+      ctx.fillRect(-2, -6, 2, 3);
+      ctx.fillRect(0, -7, 3, 2);
       ctx.fillStyle = cat.fur;
-      ctx.fillRect(-4, -2, 2, 4);
-      ctx.fillRect(-5, -6, 2, 4);
-      ctx.fillRect(-4, -9, 2, 3);
-      ctx.fillRect(-1, -11, 2, 2);
+      ctx.fillRect(-1, 0, 1, 2);
+      ctx.fillRect(-2, -3, 1, 3);
+      ctx.fillRect(-1, -5, 1, 2);
+      ctx.fillRect(1, -6, 1, 1);
       if (cat.calico) {
         ctx.fillStyle = '#171513';
-        ctx.fillRect(-5, -6, 2, 2);
+        ctx.fillRect(-2, -3, 1, 2);
       } else {
         ctx.fillStyle = cat.accent;
-        ctx.fillRect(-4, -5, 1, 2);
+        ctx.fillRect(-1, -3, 1, 1);
       }
       ctx.restore();
 
-      // Compact torso and chest.
+      // Small body and short paws.
       ctx.fillStyle = outline;
-      ctx.fillRect(5, top + 9, 16, 8);
-      ctx.fillRect(8, top + 8, 11, 2);
+      ctx.fillRect(3, top + 4, 8, 5);
       ctx.fillStyle = cat.fur;
-      ctx.fillRect(6, top + 9, 14, 6);
-      ctx.fillRect(9, top + 8, 9, 1);
+      ctx.fillRect(4, top + 4, 6, 3);
+      ctx.fillRect(5, top + 3, 4, 1);
       ctx.fillStyle = cat.patch;
-      ctx.fillRect(15, top + 10, 3, 4);
+      ctx.fillRect(7, top + 5, 2, 2);
 
+      // Keep coat markings minimal at this tiny pixel scale.
       if (cat.calico) {
         ctx.fillStyle = '#D9862D';
-        ctx.fillRect(8, top + 9, 3, 2);
+        ctx.fillRect(4, top + 4, 2, 1);
         ctx.fillStyle = '#171513';
-        ctx.fillRect(12, top + 9, 3, 2);
-        ctx.fillRect(17, top + 12, 2, 2);
+        ctx.fillRect(7, top + 4, 2, 1);
       } else if (cat.fur === '#D9862D' || cat.fur === '#E67E22') {
         ctx.fillStyle = cat.accent;
-        ctx.fillRect(9, top + 9, 1, 2);
-        ctx.fillRect(13, top + 9, 1, 2);
+        ctx.fillRect(5, top + 4, 1, 2);
+        ctx.fillRect(8, top + 4, 1, 2);
       } else if (cat.fur === '#171513') {
         ctx.fillStyle = '#F6F1E7';
-        ctx.fillRect(14, top + 10, 3, 4);
+        ctx.fillRect(7, top + 5, 2, 2);
       }
 
-      // Cat head with two pointed ears and broad, rounded cheeks.
+      // Rounded cat head with two pointed ears.
       ctx.fillStyle = outline;
-      ctx.fillRect(16, top + 4, 10, 10);
-      ctx.fillRect(16, top + 1, 4, 5);
-      ctx.fillRect(21, top + 1, 4, 5);
+      ctx.fillRect(8, top + 1, 7, 6);
+      ctx.fillRect(8, top, 2, 2);
+      ctx.fillRect(12, top, 2, 2);
       ctx.fillStyle = cat.fur;
-      ctx.fillRect(17, top + 5, 8, 8);
-      ctx.fillRect(17, top + 2, 2, 3);
-      ctx.fillRect(22, top + 2, 2, 3);
+      ctx.fillRect(9, top + 2, 5, 4);
+      ctx.fillRect(9, top + 1, 1, 1);
+      ctx.fillRect(12, top + 1, 1, 1);
       ctx.fillStyle = cat.accent;
-      ctx.fillRect(17, top + 2, 1, 2);
-      ctx.fillRect(22, top + 2, 1, 2);
+      ctx.fillRect(9, top + 1, 1, 1);
+      ctx.fillRect(12, top + 1, 1, 1);
 
-      // Tiny forehead stripes for orange coats and separate calico patches.
-      if (cat.calico) {
-        ctx.fillStyle = '#D9862D';
-        ctx.fillRect(18, top + 5, 3, 2);
-        ctx.fillStyle = '#171513';
-        ctx.fillRect(22, top + 5, 2, 2);
-      } else if (cat.fur === '#D9862D' || cat.fur === '#E67E22') {
-        ctx.fillStyle = cat.accent;
-        ctx.fillRect(19, top + 5, 1, 2);
-      }
-
-      // Side-facing cat face: eye, cheek, tiny nose, tiny mouth.
+      // One tiny side eye and nose remain within the head.
       ctx.fillStyle = cat.fur === '#171513' ? '#E09F3E' : '#171310';
-      ctx.fillRect(22, top + 7, 1, 1);
+      ctx.fillRect(12, top + 3, 1, 1);
       ctx.fillStyle = cat.patch;
-      ctx.fillRect(21, top + 9, 2, 2);
+      ctx.fillRect(12, top + 4, 2, 1);
       ctx.fillStyle = cat.accent;
-      ctx.fillRect(24, top + 9, 1, 1);
-      ctx.fillStyle = outline;
-      ctx.fillRect(23, top + 11, 1, 1);
+      ctx.fillRect(14, top + 4, 1, 1);
 
-      // Short whisker pixels; the muzzle stays within the head silhouette.
-      ctx.fillStyle = cat.patch;
-      ctx.fillRect(25, top + 8, 2, 1);
-      ctx.fillRect(25, top + 11, 2, 1);
-
-      // Four short paws alternate in two walking frames.
+      // Two small pairs of stepping feet.
       ctx.fillStyle = outline;
-      ctx.fillRect(7 + stride, top + 14, 3, 4);
-      ctx.fillRect(11 - stride, top + 14, 3, 4);
-      ctx.fillRect(16 + stride, top + 14, 3, 4);
-      ctx.fillRect(19 - stride, top + 14, 3, 4);
+      ctx.fillRect(4 + stride, top + 8, 2, 2);
+      ctx.fillRect(7 - stride, top + 8, 2, 2);
+      ctx.fillRect(10 + stride, top + 8, 2, 2);
       ctx.fillStyle = cat.fur;
-      ctx.fillRect(8 + stride, top + 14, 1, 3);
-      ctx.fillRect(12 - stride, top + 14, 1, 3);
-      ctx.fillRect(17 + stride, top + 14, 1, 3);
-      ctx.fillRect(20 - stride, top + 14, 1, 3);
-      ctx.fillStyle = cat.patch;
-      ctx.fillRect(7 + stride, top + 17, 2, 1);
-      ctx.fillRect(11 - stride, top + 17, 2, 1);
-      ctx.fillRect(16 + stride, top + 17, 2, 1);
-      ctx.fillRect(19 - stride, top + 17, 2, 1);
+      ctx.fillRect(4 + stride, top + 8, 1, 1);
+      ctx.fillRect(7 - stride, top + 8, 1, 1);
+      ctx.fillRect(10 + stride, top + 8, 1, 1);
 
       ctx.restore();
     }
@@ -1675,10 +1677,10 @@
         if (elapsed > cat.duration) return;
 
         const progress = elapsed / cat.duration;
-        const travel = bgW + 30;
+        const travel = bgW + 36;
         const x = cat.direction > 0
-          ? -22 + progress * travel
-          : bgW + 22 - progress * travel;
+          ? -18 + progress * travel
+          : bgW + 18 - progress * travel;
         drawForestCat(ctx, x, groundLine - 1, cat, timeSec, cat.direction);
       });
     }
