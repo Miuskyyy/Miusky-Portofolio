@@ -150,12 +150,6 @@
       transition-delay: 0ms !important;
     }
 
-    /* Textile fields: colors from the uploaded reference design. */
-    #tb-major-grid .major-tech { color: #FF5A5F; }
-    #tb-major-grid .major-chem { color: #4EA8DE; }
-    #tb-major-grid .major-garment { color: #6BCB77; }
-    #tb-major-grid .major-qc { color: #C77DFF; }
-
     /* Crisp Speech Bubble */
     .pixel-bubble {
       position: relative;
@@ -414,44 +408,21 @@
                   </div>
 
                   <div class="grid grid-cols-2 gap-2.5 pt-1" id="tb-major-grid">
-                    <button
-                      type="button"
-                      data-major="teknik"
-                      style="transition-delay: 80ms;"
-                      class="reveal-stagger tb-major-btn text-left bg-cardWarm border-2 border-ochre rounded-lg p-2.5 transition-all"
-                    >
-                      <span data-i18n="major1Title" class="major-label major-tech font-sans font-bold text-xs block">Teknik Tekstil</span>
+                    <button type="button" data-major="teknik" style="transition-delay: 60ms;" class="reveal-stagger tb-major-btn text-left bg-cardWarm border-2 border-[#FF5A5F] rounded-lg p-2.5 transition-all">
+                      <span data-i18n="major1Title" class="font-sans font-bold text-xs text-[#FF5A5F] block">Teknik Tekstil</span>
                       <span data-i18n="major1Sub" class="text-[11px] text-cream/75 block mt-0.5">Pintal, tenun &amp; rajut</span>
                     </button>
-
-                    <button
-                      type="button"
-                      data-major="kimia"
-                      style="transition-delay: 160ms;"
-                      class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-terracotta rounded-lg p-2.5 transition-all"
-                    >
-                      <span data-i18n="major2Title" class="major-label major-chem font-sans font-bold text-xs block">Kimia Tekstil</span>
+                    <button type="button" data-major="kimia" style="transition-delay: 120ms;" class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-[#4EA8DE] rounded-lg p-2.5 transition-all">
+                      <span data-i18n="major2Title" class="font-sans font-bold text-xs text-[#4EA8DE] block">Kimia Tekstil</span>
                       <span data-i18n="major2Sub" class="text-[11px] text-cream/75 block mt-0.5">Pencelupan &amp; proses kimia</span>
                     </button>
-
-                    <button
-                      type="button"
-                      data-major="garmen"
-                      style="transition-delay: 240ms;"
-                      class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-sage rounded-lg p-2.5 transition-all"
-                    >
-                      <span data-i18n="major3Title" class="major-label major-garment font-sans font-bold text-xs block">Produksi Garmen</span>
+                    <button type="button" data-major="garmen" style="transition-delay: 180ms;" class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-[#6BCB77] rounded-lg p-2.5 transition-all">
+                      <span data-i18n="major3Title" class="font-sans font-bold text-xs text-[#6BCB77] block">Produksi Garmen</span>
                       <span data-i18n="major3Sub" class="text-[11px] text-cream/75 block mt-0.5">Manufaktur &amp; pola busana</span>
                     </button>
-
-                    <button
-                      type="button"
-                      data-major="qc"
-                      style="transition-delay: 320ms;"
-                      class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-ochre rounded-lg p-2.5 transition-all"
-                    >
-                      <span data-i18n="major4Title" class="major-label major-qc font-sans font-bold text-xs block">QC &amp; Laboratorium</span>
-                      <span data-i18n="major4Sub" class="text-[11px] text-cream/75 block mt-0.5">Pengujian mutu &amp; analisis laboratorium</span>
+                    <button type="button" data-major="qc" style="transition-delay: 240ms;" class="reveal-stagger tb-major-btn text-left bg-cardWarm border border-borderWarm hover:border-[#C77DFF] rounded-lg p-2.5 transition-all">
+                      <span data-i18n="major4Title" class="font-sans font-bold text-xs text-[#C77DFF] block">QC &amp; Laboratorium</span>
+                      <span data-i18n="major4Sub" class="text-[11px] text-cream/75 block mt-0.5">Pengujian mutu &amp; standar</span>
                     </button>
                   </div>
 
@@ -818,11 +789,28 @@
         class="pointer-events-auto cursor-pointer w-14 h-14 flex items-end justify-center"
       >
         <div id="walking-cat-sprite" class="anim-cat-idle">
-          <svg viewBox="0 0 28 22" class="w-12 h-10 pixelated drop-shadow-[0_2px_0_rgba(0,0,0,0.9)]">
-<g class="anim-tail"><rect x="2" y="9" width="4" height="3" fill="#9C421A"/><rect x="1" y="6" width="3" height="4" fill="#E67E22"/><rect x="2" y="3" width="3" height="4" fill="#E67E22"/><rect x="5" y="2" width="4" height="3" fill="#9C421A"/><rect x="6" y="3" width="2" height="2" fill="#F39C12"/></g>
-<rect x="5" y="9" width="15" height="8" fill="#161412"/><rect x="6" y="9" width="13" height="6" fill="#E67E22"/><rect x="8" y="10" width="2" height="2" fill="#9C421A"/><rect x="12" y="10" width="2" height="2" fill="#9C421A"/><rect x="16" y="10" width="2" height="2" fill="#9C421A"/><rect x="15" y="12" width="3" height="3" fill="#F6F1E7"/>
-<rect x="15" y="4" width="9" height="8" fill="#161412"/><rect x="16" y="5" width="7" height="6" fill="#E67E22"/><rect x="16" y="2" width="3" height="4" fill="#161412"/><rect x="17" y="3" width="1" height="2" fill="#E67E22"/><rect x="21" y="2" width="3" height="4" fill="#161412"/><rect x="22" y="3" width="1" height="2" fill="#E67E22"/><rect x="23" y="8" width="4" height="3" fill="#F6F1E7"/><rect x="24" y="8" width="1" height="1" fill="#D95D39"/><rect x="21" y="6" width="1" height="1" fill="#161412"/><rect x="25" y="7" width="2" height="1" fill="#F6F1E7"/><rect x="25" y="10" width="2" height="1" fill="#F6F1E7"/>
-<rect x="7" y="15" width="2" height="4" fill="#161412"/><rect x="12" y="15" width="2" height="4" fill="#161412"/><rect x="17" y="15" width="2" height="4" fill="#161412"/><rect x="8" y="15" width="1" height="3" fill="#F6F1E7"/><rect x="13" y="15" width="1" height="3" fill="#F6F1E7"/><rect x="18" y="15" width="1" height="3" fill="#F6F1E7"/>
+          <svg viewBox="0 0 28 20" class="w-12 h-10 pixelated drop-shadow-[0_2px_0_rgba(0,0,0,0.9)]">
+  <g class="anim-tail">
+    <rect x="2" y="8" width="4" height="5" fill="#171310"/><rect x="1" y="5" width="4" height="4" fill="#171310"/>
+    <rect x="2" y="2" width="4" height="4" fill="#171310"/><rect x="5" y="1" width="4" height="3" fill="#171310"/>
+    <rect x="3" y="8" width="2" height="4" fill="#E67E22"/><rect x="2" y="5" width="2" height="3" fill="#E67E22"/>
+    <rect x="3" y="3" width="2" height="3" fill="#E67E22"/><rect x="6" y="2" width="2" height="1" fill="#E67E22"/>
+  </g>
+  <rect x="5" y="9" width="16" height="8" fill="#171310"/><rect x="6" y="9" width="14" height="6" fill="#E67E22"/>
+  <rect x="9" y="10" width="1" height="2" fill="#9C421A"/><rect x="13" y="10" width="1" height="2" fill="#9C421A"/><rect x="17" y="11" width="1" height="2" fill="#9C421A"/>
+  <rect x="15" y="11" width="3" height="4" fill="#F6F1E7"/>
+  <rect x="16" y="4" width="10" height="10" fill="#171310"/>
+  <rect x="16" y="1" width="4" height="5" fill="#171310"/><rect x="21" y="1" width="4" height="5" fill="#171310"/>
+  <rect x="17" y="2" width="2" height="3" fill="#E67E22"/><rect x="22" y="2" width="2" height="3" fill="#E67E22"/>
+  <rect x="17" y="5" width="8" height="8" fill="#E67E22"/>
+  <rect x="19" y="5" width="1" height="2" fill="#9C421A"/>
+  <rect x="22" y="7" width="1" height="1" fill="#171310"/>
+  <rect x="21" y="9" width="2" height="2" fill="#F6F1E7"/>
+  <rect x="24" y="9" width="1" height="1" fill="#D95D39"/>
+  <rect x="23" y="11" width="1" height="1" fill="#171310"/>
+  <rect x="25" y="8" width="2" height="1" fill="#F6F1E7"/><rect x="25" y="11" width="2" height="1" fill="#F6F1E7"/>
+  <rect x="7" y="15" width="3" height="4" fill="#171310"/><rect x="11" y="15" width="3" height="4" fill="#171310"/><rect x="16" y="15" width="3" height="4" fill="#171310"/>
+  <rect x="8" y="15" width="1" height="3" fill="#F6F1E7"/><rect x="12" y="15" width="1" height="3" fill="#F6F1E7"/><rect x="17" y="15" width="1" height="3" fill="#F6F1E7"/>
 </svg>
         </div>
       </div>
@@ -883,7 +871,7 @@
         major3Title: 'Produksi Garmen',
         major3Sub: 'Manufaktur & pola busana',
         major4Title: 'QC & Laboratorium',
-        major4Sub: 'Pengujian mutu & analisis laboratorium',
+        major4Sub: 'Pengujian mutu & standar',
         p1Tag: '01 • TEKSTIL & GARMEN',
         p1Desc:
           'Web untuk membantu memahami dunia tekstil secara menyeluruh. Tidak hanya seputar tenun, tetapi terbagi ke dalam 4 kelompok utama: Teknik Tekstil, Kimia Tekstil, Produksi Garmen, dan QC & Laboratorium.',
@@ -1133,21 +1121,19 @@
       return audioCtx;
     }
 
-    // Three soft CC0 meow clips, randomly chosen without immediate repetition.
-    const catMeowAudioBank = [
-      new Audio('https://sfxmint.com/dl/animal-cat-meow-46.mp3'),
-      new Audio('https://sfxmint.com/dl/animal-cat-meow-78.mp3'),
-      new Audio('https://sfxmint.com/dl/animal-cat-meow-77.mp3'),
-    ];
-    catMeowAudioBank.forEach(audio=>{audio.preload='auto';audio.volume=0.56;});
-    let lastCatMeowIndex=-1;
-    function playCatMeow(){
-      let index=Math.floor(Math.random()*catMeowAudioBank.length);
-      if(index===lastCatMeowIndex)index=(index+1+Math.floor(Math.random()*(catMeowAudioBank.length-1)))%catMeowAudioBank.length;
-      lastCatMeowIndex=index;
-      catMeowAudioBank.forEach(audio=>{audio.pause();try{audio.currentTime=0;}catch(e){}});
-      const playback=catMeowAudioBank[index].play();
-      if(playback&&typeof playback.catch==='function')playback.catch(()=>{});
+    // Selected cheerful-sounding soft rising cat meow: SFXMint #77, CC0 1.0.
+    const catMeowAudio = new Audio('https://sfxmint.com/dl/animal-cat-meow-77.mp3');
+    catMeowAudio.preload = 'auto';
+    catMeowAudio.volume = 0.68;
+    function playCatMeow() {
+      try {
+        catMeowAudio.pause();
+        catMeowAudio.currentTime = 0;
+        const playback = catMeowAudio.play();
+        if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+      } catch (error) {
+        // Keep the page interactive if the browser cannot play the remote sound.
+      }
     }
 
     // 4. LO-FI CHILLHOP BEAT ENGINE (NON-COPYRIGHT SYNTHESIZER)
@@ -1536,33 +1522,128 @@
       { fur: '#F6F1E7', patch: '#D9862D', accent: '#171513', period: 94, startAt: 74, duration: 24, direction: 1, calico: true },
     ];
 
-    function drawForestCat(ctx,x,groundLine,cat,timeSec,direction){
-      const frame=Math.floor(timeSec*5.2)%2,width=26,top=Math.round(groundLine-16+(frame?0:-1)),outline='#171310';
-      ctx.save();if(direction<0){ctx.translate(Math.round(x+width),0);ctx.scale(-1,1);}else ctx.translate(Math.round(x),0);
-      ctx.fillStyle='rgba(13,11,10,0.46)';ctx.fillRect(2,groundLine,22,1);
-      // Curled upright cat tail.
-      ctx.fillStyle=outline;ctx.fillRect(2,top+7,4,5);ctx.fillRect(1,top+4,4,5);ctx.fillRect(2,top+2,4,4);ctx.fillRect(4,top+1,4,3);
-      ctx.fillStyle=cat.fur;ctx.fillRect(3,top+7,2,4);ctx.fillRect(2,top+4,2,4);ctx.fillRect(3,top+2,2,3);ctx.fillRect(5,top+2,2,1);
-      if(cat.calico){ctx.fillStyle='#171513';ctx.fillRect(2,top+4,2,2);}else{ctx.fillStyle=cat.accent;ctx.fillRect(3,top+5,1,2);}
-      ctx.fillStyle=outline;ctx.fillRect(5,top+8,13,7);ctx.fillRect(7,top+7,9,2);
-      ctx.fillStyle=cat.fur;ctx.fillRect(6,top+8,11,5);ctx.fillRect(8,top+7,7,1);ctx.fillStyle=cat.patch;ctx.fillRect(13,top+10,3,3);
-      if(cat.calico){ctx.fillStyle='#D9862D';ctx.fillRect(7,top+8,3,2);ctx.fillStyle='#171513';ctx.fillRect(11,top+8,3,2);ctx.fillRect(15,top+11,2,2);}
-      else if(cat.fur==='#D9862D'||cat.fur==='#E67E22'){ctx.fillStyle=cat.accent;ctx.fillRect(8,top+8,1,2);ctx.fillRect(12,top+8,1,2);}
-      // Head with two pointed ears.
-      ctx.fillStyle=outline;ctx.fillRect(15,top+5,8,7);ctx.fillRect(16,top+2,3,5);ctx.fillRect(20,top+2,3,5);
-      ctx.fillStyle=cat.fur;ctx.fillRect(16,top+5,6,6);ctx.fillRect(17,top+3,1,2);ctx.fillRect(21,top+3,1,2);
-      ctx.fillStyle=cat.accent;ctx.fillRect(17,top+3,1,2);ctx.fillRect(21,top+3,1,2);
-      if(cat.calico){ctx.fillStyle='#D9862D';ctx.fillRect(16,top+5,3,2);ctx.fillStyle='#171513';ctx.fillRect(20,top+5,2,2);}
-      else if(cat.fur==='#171513'){ctx.fillStyle='#F6F1E7';ctx.fillRect(17,top+8,4,2);}
-      else{ctx.fillStyle=cat.patch;ctx.fillRect(19,top+8,3,2);}
-      // Face and small muzzle with whiskers.
-      ctx.fillStyle=cat.fur==='#171513'?'#E09F3E':'#211A16';ctx.fillRect(20,top+7,1,1);
-      ctx.fillStyle=cat.accent;ctx.fillRect(22,top+9,1,1);ctx.fillStyle=cat.patch;ctx.fillRect(21,top+9,2,1);
-      ctx.fillStyle='#D9D0C1';ctx.fillRect(23,top+8,2,1);ctx.fillRect(23,top+10,2,1);
-      const stride=frame?1:0;ctx.fillStyle=outline;
-      ctx.fillRect(6+stride,top+12,3,4);ctx.fillRect(11-stride,top+12,3,4);ctx.fillRect(15+stride,top+12,3,4);
-      ctx.fillStyle=cat.fur;ctx.fillRect(7+stride,top+12,1,3);ctx.fillRect(12-stride,top+12,1,3);ctx.fillRect(16+stride,top+12,1,3);
-      ctx.fillStyle=cat.patch;ctx.fillRect(6+stride,top+15,2,1);ctx.fillRect(11-stride,top+15,2,1);ctx.fillRect(15+stride,top+15,2,1);
+    function drawForestCat(ctx, x, groundLine, cat, timeSec, direction) {
+      const frame = Math.floor(timeSec * 5.5) % 2;
+      const width = 28;
+      const top = Math.round(groundLine - 18 + (frame ? 0 : -1));
+      const outline = '#171310';
+      const stride = frame ? 1 : 0;
+
+      ctx.save();
+      if (direction < 0) {
+        ctx.translate(Math.round(x + width), 0);
+        ctx.scale(-1, 1);
+      } else {
+        ctx.translate(Math.round(x), 0);
+      }
+
+      ctx.fillStyle = 'rgba(13, 11, 10, 0.44)';
+      ctx.fillRect(3, groundLine, 24, 1);
+
+      // Curled tail, gently moving from its base.
+      ctx.save();
+      ctx.translate(7, top + 13);
+      ctx.rotate(Math.sin(timeSec * 4.8) * 0.13);
+      ctx.fillStyle = outline;
+      ctx.fillRect(-5, -3, 4, 6);
+      ctx.fillRect(-6, -7, 4, 5);
+      ctx.fillRect(-5, -10, 4, 4);
+      ctx.fillRect(-2, -12, 4, 3);
+      ctx.fillStyle = cat.fur;
+      ctx.fillRect(-4, -2, 2, 4);
+      ctx.fillRect(-5, -6, 2, 4);
+      ctx.fillRect(-4, -9, 2, 3);
+      ctx.fillRect(-1, -11, 2, 2);
+      if (cat.calico) {
+        ctx.fillStyle = '#171513';
+        ctx.fillRect(-5, -6, 2, 2);
+      } else {
+        ctx.fillStyle = cat.accent;
+        ctx.fillRect(-4, -5, 1, 2);
+      }
+      ctx.restore();
+
+      // Compact torso and chest.
+      ctx.fillStyle = outline;
+      ctx.fillRect(5, top + 9, 16, 8);
+      ctx.fillRect(8, top + 8, 11, 2);
+      ctx.fillStyle = cat.fur;
+      ctx.fillRect(6, top + 9, 14, 6);
+      ctx.fillRect(9, top + 8, 9, 1);
+      ctx.fillStyle = cat.patch;
+      ctx.fillRect(15, top + 10, 3, 4);
+
+      if (cat.calico) {
+        ctx.fillStyle = '#D9862D';
+        ctx.fillRect(8, top + 9, 3, 2);
+        ctx.fillStyle = '#171513';
+        ctx.fillRect(12, top + 9, 3, 2);
+        ctx.fillRect(17, top + 12, 2, 2);
+      } else if (cat.fur === '#D9862D' || cat.fur === '#E67E22') {
+        ctx.fillStyle = cat.accent;
+        ctx.fillRect(9, top + 9, 1, 2);
+        ctx.fillRect(13, top + 9, 1, 2);
+      } else if (cat.fur === '#171513') {
+        ctx.fillStyle = '#F6F1E7';
+        ctx.fillRect(14, top + 10, 3, 4);
+      }
+
+      // Cat head with two pointed ears and broad, rounded cheeks.
+      ctx.fillStyle = outline;
+      ctx.fillRect(16, top + 4, 10, 10);
+      ctx.fillRect(16, top + 1, 4, 5);
+      ctx.fillRect(21, top + 1, 4, 5);
+      ctx.fillStyle = cat.fur;
+      ctx.fillRect(17, top + 5, 8, 8);
+      ctx.fillRect(17, top + 2, 2, 3);
+      ctx.fillRect(22, top + 2, 2, 3);
+      ctx.fillStyle = cat.accent;
+      ctx.fillRect(17, top + 2, 1, 2);
+      ctx.fillRect(22, top + 2, 1, 2);
+
+      // Tiny forehead stripes for orange coats and separate calico patches.
+      if (cat.calico) {
+        ctx.fillStyle = '#D9862D';
+        ctx.fillRect(18, top + 5, 3, 2);
+        ctx.fillStyle = '#171513';
+        ctx.fillRect(22, top + 5, 2, 2);
+      } else if (cat.fur === '#D9862D' || cat.fur === '#E67E22') {
+        ctx.fillStyle = cat.accent;
+        ctx.fillRect(19, top + 5, 1, 2);
+      }
+
+      // Side-facing cat face: eye, cheek, tiny nose, tiny mouth.
+      ctx.fillStyle = cat.fur === '#171513' ? '#E09F3E' : '#171310';
+      ctx.fillRect(22, top + 7, 1, 1);
+      ctx.fillStyle = cat.patch;
+      ctx.fillRect(21, top + 9, 2, 2);
+      ctx.fillStyle = cat.accent;
+      ctx.fillRect(24, top + 9, 1, 1);
+      ctx.fillStyle = outline;
+      ctx.fillRect(23, top + 11, 1, 1);
+
+      // Short whisker pixels; the muzzle stays within the head silhouette.
+      ctx.fillStyle = cat.patch;
+      ctx.fillRect(25, top + 8, 2, 1);
+      ctx.fillRect(25, top + 11, 2, 1);
+
+      // Four short paws alternate in two walking frames.
+      ctx.fillStyle = outline;
+      ctx.fillRect(7 + stride, top + 14, 3, 4);
+      ctx.fillRect(11 - stride, top + 14, 3, 4);
+      ctx.fillRect(16 + stride, top + 14, 3, 4);
+      ctx.fillRect(19 - stride, top + 14, 3, 4);
+      ctx.fillStyle = cat.fur;
+      ctx.fillRect(8 + stride, top + 14, 1, 3);
+      ctx.fillRect(12 - stride, top + 14, 1, 3);
+      ctx.fillRect(17 + stride, top + 14, 1, 3);
+      ctx.fillRect(20 - stride, top + 14, 1, 3);
+      ctx.fillStyle = cat.patch;
+      ctx.fillRect(7 + stride, top + 17, 2, 1);
+      ctx.fillRect(11 - stride, top + 17, 2, 1);
+      ctx.fillRect(16 + stride, top + 17, 2, 1);
+      ctx.fillRect(19 - stride, top + 17, 2, 1);
+
       ctx.restore();
     }
 
