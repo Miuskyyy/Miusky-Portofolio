@@ -57,6 +57,9 @@
 
     /* Warm Earthy Base Canvas (No Purple/Blue Gradients) */
     html, body { max-width: 100%; overflow-x: hidden; }
+    .grid > *, .flex > * { min-width: 0; }
+    p, h1, h2, h3, h4, span, a, li { overflow-wrap: break-word; }
+    @media (max-width: 480px) { .shadow-pixel { box-shadow: 3px 3px 0 #0D0B0A; } }
     img, svg, video { max-width: 100%; }
     body {
       background-color: #161412;
@@ -220,9 +223,9 @@
        HEADER / NAVBAR: FAHMI (MIUSKY) + ID/EN + LO-FI BEAT TOGGLE
        ================================================================= -->
   <header class="sticky top-0 z-40 px-4 sm:px-6 pt-4">
-    <nav class="max-w-5xl mx-auto bg-charcoal/95 backdrop-blur-md border-2 border-borderWarm rounded-xl px-4 sm:px-6 py-3 shadow-pixel flex items-center justify-between gap-2 sm:gap-3">
+    <nav class="max-w-5xl mx-auto bg-charcoal/95 backdrop-blur-md border-2 border-borderWarm rounded-xl px-3 sm:px-6 py-2.5 sm:py-3 shadow-pixel flex items-center justify-between gap-2 sm:gap-3 min-w-0">
       <!-- Brand Identity (Orange Cat Emblem + Single Text: Fahmi (miusky)) -->
-      <a href="#beranda" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+      <a href="#beranda" class="flex items-center gap-2.5 sm:gap-3 group shrink-0" aria-label="Fahmi (miusky)">
         <div class="w-10 h-10 rounded-lg bg-cardWarm border-2 border-ochre flex items-center justify-center group-hover:-translate-y-0.5 transition-transform">
           <!-- Mini Orange Tabby Pixel Cat Emblem -->
           <svg viewBox="0 0 18 18" class="w-8 h-8 pixelated" role="img" aria-label="Kucing oren memakai headphone">
@@ -232,7 +235,7 @@
 <rect x="4" y="5" width="10" height="8" fill="#E67E22"/><rect x="8" y="5" width="2" height="2" fill="#9C421A"/><rect x="6" y="5" width="1" height="1" fill="#9C421A"/><rect x="11" y="5" width="1" height="1" fill="#9C421A"/>
 <rect x="6" y="10" width="6" height="3" fill="#F6F1E7"/><rect x="6" y="8" width="2" height="2" fill="#161412"/><rect x="10" y="8" width="2" height="2" fill="#161412"/><rect x="8" y="10" width="2" height="1" fill="#D95D39"/><rect x="7" y="11" width="4" height="1" fill="#161412"/></svg>
         </div>
-        <span class="font-pixel font-bold text-xs sm:text-sm text-cream tracking-tight">
+        <span class="hidden min-[560px]:inline font-pixel font-bold text-xs sm:text-sm text-cream tracking-tight">
           Fahmi (miusky)
         </span>
       </a>
@@ -268,7 +271,7 @@
           title="Putar / Matikan BGM"
         >
           <span id="bgm-icon">🔇</span>
-          <span id="bgm-label">BGM: OFF</span>
+          <span id="bgm-label" class="hidden min-[400px]:inline whitespace-nowrap">BGM: OFF</span>
         </button>
 
 </div>
@@ -425,7 +428,7 @@
                     </button>
                     <button type="button" data-major="garmen" aria-pressed="false" class="reveal-stagger tb-major-btn text-left bg-cardWarm border-2 border-borderWarm hover:border-ochre rounded-lg p-2.5 transition-colors w-full">
                       <span data-i18n="major3Title" class="font-sans font-bold text-xs text-[#6BCB77] block">Produksi Garmen</span>
-                      <span data-i18n="major3Sub" class="text-[10px] whitespace-nowrap text-cream/75 block mt-0.5">Manufaktur &amp; pola busana</span>
+                      <span data-i18n="major3Sub" class="text-[10px] leading-snug text-cream/75 block mt-0.5 break-words">Manufaktur &amp; pola busana</span>
                     </button>
                     <button type="button" data-major="qc" aria-pressed="false" class="reveal-stagger tb-major-btn text-left bg-cardWarm border-2 border-borderWarm hover:border-ochre rounded-lg p-2.5 transition-colors w-full">
                       <span data-i18n="major4Title" class="font-sans font-bold text-xs text-[#C77DFF] block">QC &amp; Laboratorium</span>
@@ -1365,8 +1368,8 @@
 
       catWalkerTrack.style.transform = `translate3d(${posX}px, 0, 0)`;
       walkCatImg.style.transform = `scaleX(${-catFacing})`;
-      const wf = walkingActive ? 'w' + (Math.floor(timeSec * 6) % 2) : 'sit';
-      if (walkCatImg.dataset.f !== wf) { walkCatImg.dataset.f = wf; walkCatImg.src = walkingActive ? pixelWorld.walk(2, wf === 'w1' ? 1 : 0) : pixelWorld.cat(2, 'sit', false); }
+      const wf = walkingActive ? 'w' + (Math.floor(timeSec * 8) % 4) : 'w1';
+      if (walkCatImg.dataset.f !== wf) { walkCatImg.dataset.f = wf; walkCatImg.src = pixelWorld.walk(2, +wf[1]); }
 
       requestAnimationFrame(animateOverworld);
     }
