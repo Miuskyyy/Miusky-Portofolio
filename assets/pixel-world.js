@@ -107,9 +107,9 @@
       a: ['mush', 'shell', 'ore'], b: ['trilo', 'ammo', 'femur', 'ribs', 'shell'], c: ['skull', 'ribs', 'femur', 'ammo', 'trilo'], d: ['chest', 'coins', 'gem', 'gemr', 'crystal', 'key', 'ore'], e: ['crystal', 'chest', 'gem', 'gemr', 'coins', 'skull'],
     };
     const props = [];
-    for (let i = 0; i < 70; i++) {
+    for (let i = 0; i < 26; i++) {
       let rx, df, n = 0;
-      do { rx = 0.04 + R() * 0.92; df = 0.03 + R() * 0.94; n++; } while (n < 30 && props.some((p) => Math.abs(p.rx - rx) < 0.1 && Math.abs(p.df - df) < 0.06));
+      do { rx = 0.04 + R() * 0.92; df = 0.03 + R() * 0.94; n++; } while (n < 30 && props.some((p) => Math.abs(p.rx - rx) < 0.16 && Math.abs(p.df - df) < 0.1));
       const pool = df < 0.2 ? types.a : df < 0.45 ? types.b : df < 0.65 ? types.c : df < 0.85 ? types.d : types.e;
       props.push({ rx, df, k: pool[Math.floor(R() * pool.length)], sc: R() > 0.5 ? 3 : 2, fl: R() > 0.5 });
     }
@@ -118,6 +118,15 @@
     function resize() { S = innerWidth < 640 ? 2 : (opt.scale || 3); W = Math.max(1, Math.ceil(innerWidth / S)); H = Math.max(1, Math.ceil(innerHeight / S)); cv.width = W; cv.height = H; ctx.imageSmoothingEnabled = false; }
     addEventListener('resize', resize); resize();
     const px = (c, x, y, flip, sc) => { sc = sc || 1; ctx.save(); ctx.translate(Math.round(x), Math.round(y)); if (flip) ctx.scale(-1, 1); ctx.drawImage(c, -(c.width * sc >> 1), -c.height * sc, c.width * sc, c.height * sc); ctx.restore(); };
+    // Walk = one side-view pose; only the legs shuffle (no hopping)
+    function legs(c, ph) {
+      const w = c.width, h = c.height, o = el(w + 2, h), x = o.getContext('2d'), half = w >> 1, d = ph ? 1 : -1;
+      x.drawImage(c, 0, 0, w, h - 3, 1, 0, w, h - 3);
+      x.drawImage(c, 0, h - 3, half, 3, 1 + d, h - 3, half, 3);
+      x.drawImage(c, half, h - 3, w - half, 3, 1 + half - d, h - 3, w - half, 3);
+      return o;
+    }
+    const WALK = FR.map((f) => [0, 1].map((fl) => [legs(f.walkB[fl], 0), legs(f.walkB[fl], 1)]));
     function drawCat(i, t, gl) {
       const P = 70 + i * 9, st = 3 + i * 12.5; let e = (t - st) % P; if (e < 0) e += P;
       const dur = 38, ph = e / dur; if (ph > 1) return;
@@ -130,9 +139,9 @@
       else if (ph < T[3] && i === 4) { x = stopX; k = 'peek'; }
       else if (ph < T[4]) { x = stopX; k = 'lie'; }
       else { x = stopX + ((dir > 0 ? W + 44 : -44) - stopX) * ((ph - T[4]) / (1 - T[4])); k = wk; }
-      const bob = k.startsWith('walk') && Math.floor(t * 10) % 2 ? -1 : 0;
+      
       if (k === 'peek') { px(f.sit[flip], x, gl - 4, 0, CS); px(BOX, x, gl + 1, 0, CS); return; }
-      px(f[k][flip], x, gl + oy + bob * 2, 0, CS);
+      if (k.startsWith('walk')) px(WALK[i][flip][Math.floor(t * 6) % 2], x, gl, 0, CS); else px(f[k][flip], x, gl + oy, 0, CS);
       if (k === 'lie') { for (let z = 0; z < 3; z++) { const q = (t * 0.6 + z / 3) % 1; ctx.globalAlpha = 1 - q; px(PROPS.z, x + (dir > 0 ? 12 : -12) + q * 8, gl - 24 - q * 16, 0, 1); } ctx.globalAlpha = 1; }
     }
     function render(t, ratio) {
@@ -158,7 +167,7 @@
       const us = Math.max(180, total - (gy + 16));
       props.forEach((p) => { const y = Math.floor(gy + 16 + p.df * us - cam); if (y > -20 && y < H + 20) { const im = PROPS[p.k]; px(im, p.rx * W, y + im.height * p.sc, p.fl, p.sc); if ((p.k === 'chest' || p.k === 'gem' || p.k === 'gemr' || p.k === 'coins') && Math.sin(t * 3 + p.rx * 40) > 0.85) { ctx.fillStyle = CONFIG.cream; const sx = Math.round(p.rx * W) + 3, sy = y - 2; ctx.fillRect(sx, sy, 1, 1); ctx.fillRect(sx - 1, sy, 3, 1); ctx.fillRect(sx, sy - 1, 1, 3); } } });
     }
-    return { render, resize, cat: (n, k, f) => FR[n][k][f ? 1 : 0].toDataURL() };
+    return { render, resize, walk: (n, ph) => WALK[n][0][ph].toDataURL(), cat: (n, k, f) => FR[n][k][f ? 1 : 0].toDataURL() };
   }
   g.PixelWorld = { create };
 })(window);

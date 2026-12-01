@@ -107,6 +107,8 @@
       transform-origin: bottom center;
     }
 
+    #walking-cat-sprite.anim-cat-idle, #walking-cat-sprite.anim-cat-walk { animation: none; }
+
     .anim-cat-jump {
       animation: catJump 0.45s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
       transform-origin: bottom center;
@@ -223,12 +225,7 @@
       <a href="#beranda" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
         <div class="w-10 h-10 rounded-lg bg-cardWarm border-2 border-ochre flex items-center justify-center group-hover:-translate-y-0.5 transition-transform">
           <!-- Mini Orange Tabby Pixel Cat Emblem -->
-          <svg viewBox="0 0 18 18" class="w-8 h-8 pixelated" role="img" aria-label="Kucing oren memakai headphone">
-<rect x="4" y="1" width="10" height="1" fill="#3B3A36"/><rect x="3" y="2" width="12" height="1" fill="#5E5B52"/>
-<rect x="4" y="3" width="2" height="2" fill="#E67E22"/><rect x="12" y="3" width="2" height="2" fill="#E67E22"/>
-<rect x="1" y="6" width="3" height="6" fill="#3B3A36"/><rect x="2" y="7" width="1" height="4" fill="#7D8C5C"/><rect x="14" y="6" width="3" height="6" fill="#3B3A36"/><rect x="15" y="7" width="1" height="4" fill="#7D8C5C"/>
-<rect x="4" y="5" width="10" height="8" fill="#E67E22"/><rect x="8" y="5" width="2" height="2" fill="#9C421A"/><rect x="6" y="5" width="1" height="1" fill="#9C421A"/><rect x="11" y="5" width="1" height="1" fill="#9C421A"/>
-<rect x="6" y="10" width="6" height="3" fill="#F6F1E7"/><rect x="6" y="8" width="2" height="2" fill="#161412"/><rect x="10" y="8" width="2" height="2" fill="#161412"/><rect x="8" y="10" width="2" height="1" fill="#D95D39"/><rect x="7" y="11" width="4" height="1" fill="#161412"/></svg>
+          <img id="brand-cat" alt="Kucing oren" class="pixelated w-8 h-8 object-contain" draggable="false">
         </div>
         <span class="font-pixel font-bold text-xs sm:text-sm text-cream tracking-tight">
           Fahmi (miusky)
@@ -342,24 +339,7 @@
                 aria-label="Kucing oren pixel bernama Piko"
                 class="relative self-center mt-auto cursor-pointer select-none z-10 group"
               >
-                <svg viewBox="0 0 32 24" class="w-40 h-30 sm:w-48 sm:h-36 pixelated" style="aspect-ratio:32/24">
-<rect x="1" y="15" width="7" height="5" fill="#2A2623"/><rect x="2" y="16" width="5" height="2" fill="#D95D39"/><rect x="3" y="18" width="1" height="1" fill="#F6F1E7"/><rect x="5" y="18" width="1" height="1" fill="#F6F1E7"/>
-<rect x="26" y="7" width="1" height="3" fill="#E09F3E"/><rect x="25" y="8" width="3" height="1" fill="#E09F3E"/><rect x="25" y="16" width="4" height="4" fill="#F6F1E7"/><rect x="26" y="14" width="2" height="2" fill="#E09F3E"/>
-<g class="anim-tail"><rect x="21" y="15" width="3" height="2" fill="#E67E22"/><rect x="23" y="12" width="2" height="3" fill="#9C421A"/><rect x="22" y="10" width="2" height="2" fill="#E67E22"/></g>
-<g class="anim-cat-idle">
-<rect x="10" y="2" width="2" height="3" fill="#9C421A"/><rect x="18" y="2" width="2" height="3" fill="#9C421A"/><rect x="11" y="3" width="1" height="2" fill="#F6F1E7"/><rect x="18" y="3" width="1" height="2" fill="#F6F1E7"/>
-<rect x="9" y="5" width="12" height="7" fill="#E67E22"/><rect x="14" y="5" width="2" height="2" fill="#9C421A"/><rect x="11" y="5" width="1" height="2" fill="#9C421A"/><rect x="18" y="5" width="1" height="2" fill="#9C421A"/><rect x="9" y="8" width="2" height="1" fill="#9C421A"/><rect x="19" y="8" width="2" height="1" fill="#9C421A"/>
-<rect x="11" y="9" width="8" height="3" fill="#F6F1E7"/>
-<g id="hero-cat-eyes-open"><rect x="11" y="7" width="2" height="2" fill="#161412"/><rect x="17" y="7" width="2" height="2" fill="#161412"/><rect x="11" y="7" width="1" height="1" fill="#F6F1E7"/><rect x="17" y="7" width="1" height="1" fill="#F6F1E7"/></g>
-<g id="hero-cat-eyes-blink" class="hidden"><rect x="11" y="8" width="2" height="1" fill="#161412"/><rect x="17" y="8" width="2" height="1" fill="#161412"/></g>
-<rect x="14" y="9" width="2" height="1" fill="#D95D39"/>
-<g id="piko-mouth-closed"><rect x="13" y="10" width="1" height="1" fill="#161412"/><rect x="16" y="10" width="1" height="1" fill="#161412"/><rect x="14" y="11" width="2" height="1" fill="#161412"/></g>
-<g id="piko-mouth-open" class="hidden"><rect x="13" y="10" width="4" height="3" fill="#161412"/><rect x="14" y="10" width="2" height="2" fill="#D95D39"/><rect x="14" y="12" width="2" height="1" fill="#F39C12"/></g>
-<rect x="7" y="8" width="2" height="1" fill="#F6F1E7"/><rect x="7" y="10" width="2" height="1" fill="#F6F1E7"/><rect x="21" y="8" width="2" height="1" fill="#F6F1E7"/><rect x="21" y="10" width="2" height="1" fill="#F6F1E7"/>
-<rect x="10" y="12" width="10" height="1" fill="#5B8C5A"/><rect x="14" y="12" width="2" height="2" fill="#E09F3E"/>
-<rect x="9" y="13" width="12" height="7" fill="#E67E22"/><rect x="12" y="14" width="6" height="5" fill="#F6F1E7"/><rect x="9" y="15" width="2" height="1" fill="#9C421A"/><rect x="19" y="15" width="2" height="1" fill="#9C421A"/><rect x="9" y="17" width="2" height="1" fill="#9C421A"/><rect x="19" y="17" width="2" height="1" fill="#9C421A"/>
-<rect x="10" y="19" width="4" height="1" fill="#F6F1E7"/><rect x="16" y="19" width="4" height="1" fill="#F6F1E7"/>
-</g><rect x="0" y="20" width="32" height="4" fill="#4A3525"/><rect x="0" y="20" width="32" height="1" fill="#70523B"/></svg>
+                <img id="hero-cat-img" alt="Piko" class="pixelated w-32 sm:w-40 h-auto" draggable="false">
               </div>
             </div>
 
@@ -1362,9 +1342,9 @@
       const posX = minX + ratio * (maxX - minX);
 
       catWalkerTrack.style.transform = `translate3d(${posX}px, 0, 0)`;
-      walkingCatSprite.style.transform = `scaleX(${-catFacing})`;
-      const wf = walkingActive ? (Math.floor(timeSec * 6) % 2 ? 'walkA' : 'walkB') : 'sit';
-      if (walkCatImg.dataset.f !== wf) { walkCatImg.dataset.f = wf; walkCatImg.src = pixelWorld.cat(2, wf, false); }
+      walkCatImg.style.transform = `scaleX(${-catFacing})`;
+      const wf = walkingActive ? 'w' + (Math.floor(timeSec * 6) % 2) : 'sit';
+      if (walkCatImg.dataset.f !== wf) { walkCatImg.dataset.f = wf; walkCatImg.src = walkingActive ? pixelWorld.walk(2, wf === 'w1' ? 1 : 0) : pixelWorld.cat(2, 'sit', false); }
 
       requestAnimationFrame(animateOverworld);
     }
@@ -1390,10 +1370,14 @@
     // ---------------------------------------------------------------
     // 7. INTERACTIVE PIXEL CATS (HERO ORANGE, COMPANIONS & BOTTOM WALKER)
     // ---------------------------------------------------------------
-    const heroEyesOpen=document.getElementById('hero-cat-eyes-open');
-    const heroEyesBlink=document.getElementById('hero-cat-eyes-blink');
-    const pikoMouthClosed=document.getElementById('piko-mouth-closed');
-    const pikoMouthOpen=document.getElementById('piko-mouth-open');
+    const NOOP={classList:{add(){},remove(){}}};
+    const heroCatImg=document.getElementById('hero-cat-img');
+    heroCatImg.src=pixelWorld.cat(2,'sit',false);
+    document.getElementById('brand-cat').src=pixelWorld.cat(2,'sit',false);
+    const heroEyesOpen=NOOP;
+    const heroEyesBlink=NOOP;
+    const pikoMouthClosed=NOOP;
+    const pikoMouthOpen={classList:{remove(){heroCatImg.src=pixelWorld.cat(2,'play',false);},add(){heroCatImg.src=pixelWorld.cat(2,'sit',false);}}};
     let isPikoMeowing=false;
     setInterval(()=>{
       if(isPikoMeowing)return;
