@@ -1365,8 +1365,8 @@
 
       catWalkerTrack.style.transform = `translate3d(${posX}px, 0, 0)`;
       walkCatImg.style.transform = `scaleX(${-catFacing})`;
-      const wf = walkingActive ? 'w' + (Math.floor(timeSec * 6) % 2) : 'sit';
-      if (walkCatImg.dataset.f !== wf) { walkCatImg.dataset.f = wf; walkCatImg.src = walkingActive ? pixelWorld.walk(2, wf === 'w1' ? 1 : 0) : pixelWorld.cat(2, 'sit', false); }
+      const wf = walkingActive ? 'w' + (Math.floor(timeSec * 8) % 4) : 'w1';
+      if (walkCatImg.dataset.f !== wf) { walkCatImg.dataset.f = wf; walkCatImg.src = pixelWorld.walk(2, +wf[1]); }
 
       requestAnimationFrame(animateOverworld);
     }
