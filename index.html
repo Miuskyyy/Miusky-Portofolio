@@ -1302,7 +1302,7 @@
     // 5. BACKGROUND: see assets/pixel-world.js (reusable scenery module)
     const bgCanvas = document.getElementById('pixel-bg-canvas');
     const pixelWorld = PixelWorld.create({ canvas: bgCanvas, scale: 3 });
-    function renderPixelScenery(timeSec, scrollVal, scrollRatio) { pixelWorld.render(timeSec, scrollRatio); }
+    function renderPixelScenery(timeSec, scrollVal) { pixelWorld.render(timeSec, scrollVal); }
 
     const catWalkerTrack = document.getElementById('cat-walker-track');
     const walkingCatSprite = document.getElementById('walking-cat-sprite');
@@ -1354,13 +1354,12 @@
     const walkCatImg = document.getElementById('walking-cat-img');
     function animateOverworld(nowMs) {
       const timeSec = (nowMs || performance.now()) * 0.001;
-      smoothScroll += (targetScroll - smoothScroll) * 0.14;
-
-      const maxDocScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxDocScroll > 0 ? Math.min(Math.max(smoothScroll / maxDocScroll, 0), 1) : 0;
+      const sy = window.scrollY; // read directly every frame: background stays glued to the page, no lag/wobble
+      const maxDocScroll = document.documentElement.scrollHeight - pixelWorld.vh();
+      const ratio = maxDocScroll > 0 ? Math.min(Math.max(sy / maxDocScroll, 0), 1) : 0;
 
         // Render multi-layer 16-bit pixel background scenery with dynamic scroll parallax
-      renderPixelScenery(timeSec, smoothScroll, ratio);
+      renderPixelScenery(timeSec, sy);
 
       // Move Orange Pixel Cat along bottom overworld path
       const minX = 16;
@@ -1369,8 +1368,8 @@
 
       catWalkerTrack.style.transform = `translate3d(${posX}px, 0, 0)`;
       walkCatImg.style.transform = `scaleX(${-catFacing})`;
-      const wf = walkingActive ? 'w' + (Math.floor(timeSec * 8) % 4) : 'w1';
-      if (walkCatImg.dataset.f !== wf) { walkCatImg.dataset.f = wf; walkCatImg.src = pixelWorld.walk(2, +wf[1]); }
+      const wf = walkingActive ? 'w' + (Math.floor(timeSec * 8) % 4) : 's' + (timeSec % 4 < 0.15 ? 2 : Math.floor(timeSec * 2) % 2);
+      if (walkCatImg.dataset.f !== wf) { walkCatImg.dataset.f = wf; walkCatImg.src = wf[0] === 'w' ? pixelWorld.walk(2, +wf[1]) : pixelWorld.sit(2, +wf[1]); }
 
       requestAnimationFrame(animateOverworld);
     }

@@ -93,7 +93,12 @@
   function create(opt) {
     const cv = opt.canvas, ctx = cv.getContext('2d');
     let S = opt.scale || 3; // square pixels always: no stretching on phones
-    let W = 320, H = 180;
+    let W = 320, H = 180, docH = 0, lastDoc = -9;
+    // 100lvh ignores the mobile address-bar show/hide, so the scene never resizes or jumps while scrolling
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
+    document.documentElement.appendChild(probe);
+    const vh = () => Math.max(probe.offsetHeight || 0, innerHeight);
     const R = rng(0x4D495553);
     const trees = [];
     for (let i = 0; i < 14; i++) {
@@ -115,7 +120,12 @@
     }
     const CS = 2; // cat/sprite size multiplier (integer keeps pixels crisp)
     const actions = [0.14, 0.32, 0.52, 0.7, 0.88];
-    function resize() { S = innerWidth < 640 ? 2 : (opt.scale || 3); W = Math.max(1, Math.ceil(innerWidth / S)); H = Math.max(1, Math.ceil(innerHeight / S)); cv.width = W; cv.height = H; ctx.imageSmoothingEnabled = false; }
+    function resize() {
+      const nS = innerWidth < 640 ? 2 : (opt.scale || 3), nW = Math.max(1, Math.ceil(innerWidth / nS)), nH = Math.max(1, Math.ceil(vh() / nS));
+      if (nS === S && nW === W && nH === H && cv.width === W) return;
+      S = nS; W = nW; H = nH; cv.width = W; cv.height = H; ctx.imageSmoothingEnabled = false;
+      cv.style.cssText += ';position:fixed;left:0;top:0;right:auto;bottom:auto;width:' + W * S + 'px;height:' + H * S + 'px';
+    }
     addEventListener('resize', resize); resize();
     const px = (c, x, y, flip, sc) => { sc = sc || 1; ctx.save(); ctx.translate(Math.round(x), Math.round(y)); if (flip) ctx.scale(-1, 1); ctx.drawImage(c, -(c.width * sc >> 1), -c.height * sc, c.width * sc, c.height * sc); ctx.restore(); };
     // Piko-style walking cat (4-frame cycle, faces left). Colors: fur, stripe, cream, far-leg, collar, eye base, highlight
@@ -126,27 +136,58 @@
       { f: '#8d928e', s: '#565b58', c: '#D9D4C8', d: '#777C78', k: '#E09F3E', e: '#161412', h: '#F6F1E7', i: '#D9D4C8' },
       { f: '#F6F1E7', s: '#D9862D', c: '#FFFFFF', d: '#E4DACA', k: '#D95D39', e: '#161412', h: '#F6F1E7', i: '#E8B9A8' },
     ];
-    function pikoWalk(P, fr, flip) {
-      const W = 34, c = el(W, 23), x = c.getContext('2d'), r = (px_, py, w, h, col) => { x.fillStyle = col; x.fillRect(flip ? W - px_ - w : px_, py, w, h); };
-      const sw = [-1, 0, 1, 0][fr % 4], sw2 = [1, 0, -1, 0][fr % 4], lift = (v) => (v === 0 ? 1 : 0), tail = [0, 1, 0, -1][fr % 4];
-      const leg = (lx, dx, col) => { const l = lift(dx); r(lx + dx, 18, 2, 5 - l, col); r(lx + dx, 22 - l, 2, 1, P.c); };
-      leg(23, sw2, P.d); leg(12, sw, P.d);                     // far legs
-      r(27, 12, 2, 4, P.f); r(28 + tail, 8, 2, 4, P.s); r(29 + tail, 4, 2, 5, P.f); r(29 + tail, 4, 2, 1, P.s); // tail
-      r(8, 10, 21, 9, P.f); r(12, 10, 1, 4, P.s); r(16, 10, 1, 4, P.s); r(20, 10, 1, 4, P.s); r(24, 10, 1, 4, P.s); // body + stripes
-      r(10, 17, 17, 2, P.c); r(26, 14, 2, 1, P.s);
-      leg(25, sw, P.f); leg(14, sw2, P.f);                     // near legs
-      // head = exact Piko face (x-7)
+    const mk = (W, H, flip, fn) => { const c = el(W, H), x = c.getContext('2d'); fn((a, b, w, h, col) => { x.fillStyle = col; x.fillRect(flip ? W - a - w : a, b, w, h); }); return c; };
+    // Piko's exact face, used by EVERY pose so the cats stay consistent
+    function head(r0, ox, oy, P, closed) {
+      const r = (a, b, w, h, col) => r0(a + ox, b + oy, w, h, col);
       r(3, 2, 2, 3, P.s); r(11, 2, 2, 3, P.s); r(4, 3, 1, 2, P.i); r(11, 3, 1, 2, P.i);
       r(2, 5, 12, 7, P.f); r(7, 5, 2, 2, P.s); r(4, 5, 1, 2, P.s); r(11, 5, 1, 2, P.s); r(2, 8, 2, 1, P.s); r(12, 8, 2, 1, P.s);
       r(4, 9, 8, 3, P.c);
-      r(4, 7, 2, 2, P.e); r(10, 7, 2, 2, P.e); r(4, 7, 1, 1, P.h); r(10, 7, 1, 1, P.h);
-      if (P.e !== '#161412') { r(5, 7, 1, 2, '#161412'); r(11, 7, 1, 2, '#161412'); }
+      if (closed) { r(4, 8, 2, 1, '#161412'); r(10, 8, 2, 1, '#161412'); }
+      else { r(4, 7, 2, 2, P.e); r(10, 7, 2, 2, P.e); r(4, 7, 1, 1, P.h); r(10, 7, 1, 1, P.h); if (P.e !== '#161412') { r(5, 7, 1, 2, '#161412'); r(11, 7, 1, 2, '#161412'); } }
       r(7, 9, 2, 1, '#D95D39'); r(6, 10, 1, 1, '#161412'); r(9, 10, 1, 1, '#161412'); r(7, 11, 2, 1, '#161412');
       r(0, 8, 2, 1, '#F6F1E7'); r(0, 10, 2, 1, '#F6F1E7'); r(14, 8, 2, 1, '#F6F1E7'); r(14, 10, 2, 1, '#F6F1E7');
-      r(3, 12, 10, 1, P.k); r(7, 12, 2, 2, '#E09F3E');         // collar + tag
-      return c;
+      r(3, 12, 10, 1, P.k); r(7, 12, 2, 2, '#E09F3E');
+    }
+    function pikoWalk(P, fr, flip, o) {
+      o = o || {};
+      return mk(34, 23, flip, (r) => {
+        const sw = [-1, 0, 1, 0][fr % 4], sw2 = [1, 0, -1, 0][fr % 4], tail = [0, 1, 0, -1][fr % 4];
+        const leg = (lx, dx, col) => { const l = dx === 0 ? 1 : 0; r(lx + dx, 18, 2, 5 - l, col); r(lx + dx, 22 - l, 2, 1, P.c); };
+        leg(23, sw2, P.d); leg(12, sw, P.d);
+        r(27, 12, 2, 4, P.f); r(28 + tail, 8, 2, 4, P.s); r(29 + tail, 4, 2, 5, P.f); r(29 + tail, 4, 2, 1, P.s);
+        r(8, 10, 21, 9, P.f); r(12, 10, 1, 4, P.s); r(16, 10, 1, 4, P.s); r(20, 10, 1, 4, P.s); r(24, 10, 1, 4, P.s);
+        r(10, 17, 17, 2, P.c); r(26, 14, 2, 1, P.s);
+        leg(25, sw, P.f); leg(14, sw2, P.f);
+        if (o.ball !== undefined) { const bx = 3 + o.ball * 2; r(bx, 19, 4, 4, '#D95D39'); r(bx + 1, 20, 1, 1, '#F6F1E7'); r(bx + 3, 22, 4, 1, '#F6F1E7'); }
+        head(r, 0, o.oy || 0, P, false);
+      });
+    }
+    function pikoSit(P, fr, flip) {
+      return mk(20, 22, flip, (r) => {
+        r(4, 13, 12, 9, P.f); r(7, 14, 6, 6, P.c);
+        r(4, 15, 2, 1, P.s); r(4, 18, 2, 1, P.s); r(14, 15, 2, 1, P.s); r(14, 18, 2, 1, P.s);
+        r(5, 21, 3, 1, P.c); r(12, 21, 3, 1, P.c);
+        if (fr % 2 === 0) { r(16, 18, 3, 2, P.f); r(18, 14, 2, 5, P.s); r(18, 13, 2, 1, P.f); }
+        else { r(16, 19, 4, 2, P.f); r(19, 16, 1, 4, P.s); }
+        head(r, 2, 0, P, fr === 2);
+      });
+    }
+    function pikoLie(P, fr, flip) {
+      return mk(34, 18, flip, (r) => {
+        const up = fr % 2;
+        r(8, 11 - up, 22, 7 + up, P.f); [13, 17, 21, 25].forEach((v) => r(v, 11 - up, 1, 3, P.s));
+        r(29, 15, 4, 3, P.f); r(32, 12, 2, 4, P.s); r(14, 17, 3, 1, P.c);
+        head(r, 0, 4, P, true);
+      });
     }
     const WALK = PK.map((P) => [0, 1].map((fl) => [0, 1, 2, 3].map((fr) => pikoWalk(P, fr, fl))));
+    const SIT = PK.map((P) => [0, 1].map((fl) => [0, 1, 2].map((fr) => pikoSit(P, fr, fl))));
+    const LIE = PK.map((P) => [0, 1].map((fl) => [0, 1].map((fr) => pikoLie(P, fr, fl))));
+    const PLAY = PK.map((P) => [0, 1].map((fl) => [0, 1].map((fr) => pikoWalk(P, 1 + fr * 0, fl, { ball: fr, oy: fr }))));
+    const padded = (c) => { const o = el(34, 23); o.getContext('2d').drawImage(c, (34 - c.width) >> 1, 23 - c.height); return o; };
+    const URLS = {};
+    const url = (k, c) => URLS[k] || (URLS[k] = padded(c).toDataURL());
     function drawCat(i, t, gl) {
       const P = 40 + i * 3, st = i * 8; let e = (t - st) % P; if (e < 0) e += P;
       const dur = 38, ph = e / dur; if (ph > 1) return;
@@ -155,18 +196,21 @@
       const wk = Math.floor(t * 5) % 2 ? 'walkB' : 'walkA';
       if (ph < T[0]) { x = edge + (stopX - edge) * (ph / T[0]); k = wk; }
       else if (ph < T[1]) { x = stopX; k = 'sit'; }
-      else if (ph < T[2]) { x = stopX; k = 'play'; oy = Math.sin(t * 6) > 0.6 ? -1 : 0; }
+      else if (ph < T[2]) { x = stopX; k = 'play'; }
       else if (ph < T[3] && i === 4) { x = stopX; k = 'peek'; }
       else if (ph < T[4]) { x = stopX; k = 'lie'; }
       else { x = stopX + ((dir > 0 ? W + 44 : -44) - stopX) * ((ph - T[4]) / (1 - T[4])); k = wk; }
       
-      if (k === 'peek') { px(f.sit[flip], x, gl - 4, 0, CS); px(BOX, x, gl + 1, 0, CS); return; }
-      if (k.startsWith('walk')) px(WALK[i][flip][Math.floor(t * 8) % 4], x, gl, 0, 1); else px(f[k][flip], x, gl + oy, 0, CS);
-      if (k === 'lie') { for (let z = 0; z < 3; z++) { const q = (t * 0.6 + z / 3) % 1; ctx.globalAlpha = 1 - q; px(PROPS.z, x + (dir > 0 ? 12 : -12) + q * 8, gl - 24 - q * 16, 0, 1); } ctx.globalAlpha = 1; }
+      if (k === 'peek') { px(SIT[i][flip][0], x, gl + 1, 0, 2); px(BOX, x, gl + 1, 0, CS); return; }
+      if (k.startsWith('walk')) px(WALK[i][flip][Math.floor(t * 8) % 4], x, gl, 0, 1);
+      else if (k === 'sit') px(SIT[i][flip][t % 4 < 0.15 ? 2 : Math.floor(t * 2) % 2], x, gl, 0, 1);
+      else if (k === 'play') px(PLAY[i][flip][Math.floor(t * 3) % 2], x, gl, 0, 1);
+      else px(LIE[i][flip][Math.floor(t * 1.2) % 2], x, gl, 0, 1);
+      if (k === 'lie') { for (let z = 0; z < 3; z++) { const q = (t * 0.6 + z / 3) % 1; ctx.globalAlpha = 1 - q; px(PROPS.z, x + (dir > 0 ? 10 : -10) + q * 8, gl - 22 - q * 16, 0, 1); } ctx.globalAlpha = 1; }
     }
-    function render(t, ratio) {
-      const docH = Math.max(document.documentElement.scrollHeight, innerHeight * 2);
-      const total = Math.max(H * 2.6, Math.floor(docH / (S * 1.45))), cam = ratio * Math.max(0, total - H), gy = Math.floor(H * 0.72), sg = Math.floor(gy - cam);
+    function render(t, scrollY) {
+      if (t - lastDoc > 0.5) { docH = Math.max(document.documentElement.scrollHeight, innerHeight * 2); lastDoc = t; }
+      const total = Math.max(H * 2.6, Math.floor(docH / (S * 1.45))), cam = Math.floor(scrollY / (S * 1.45)), gy = Math.floor(H * 0.72), sg = gy - cam;
       if (sg > 0) {
         CONFIG.sky.forEach((c, i) => { const a = Math.floor((gy * i) / 4 - cam), b = i === 3 ? sg : Math.floor((gy * (i + 1)) / 4 - cam); if (b > 0 && a < H) { ctx.fillStyle = c; ctx.fillRect(0, Math.max(0, a), W, Math.min(H, b) - Math.max(0, a)); } });
         stars.forEach((s) => { const tw = Math.sin(t * 2 + s.ph), sx = Math.floor(s.rx * W), sy = Math.floor(s.ry * gy - cam * 0.7); if (tw > -0.4 && sy >= 0 && sy < sg - 10) { ctx.fillStyle = tw > 0.4 ? CONFIG.cream : CONFIG.ochre; ctx.fillRect(sx, sy, 1, 1); if (s.big && tw > 0.2) { ctx.fillRect(sx - 1, sy, 3, 1); ctx.fillRect(sx, sy - 1, 1, 3); } } });
@@ -187,7 +231,7 @@
       const us = Math.max(180, total - (gy + 16));
       props.forEach((p) => { const y = Math.floor(gy + 16 + p.df * us - cam); if (y > -20 && y < H + 20) { const im = PROPS[p.k]; px(im, p.rx * W, y + im.height * p.sc, p.fl, p.sc); if ((p.k === 'chest' || p.k === 'gem' || p.k === 'gemr' || p.k === 'coins') && Math.sin(t * 3 + p.rx * 40) > 0.85) { ctx.fillStyle = CONFIG.cream; const sx = Math.round(p.rx * W) + 3, sy = y - 2; ctx.fillRect(sx, sy, 1, 1); ctx.fillRect(sx - 1, sy, 3, 1); ctx.fillRect(sx, sy - 1, 1, 3); } } });
     }
-    return { render, resize, walk: (n, fr) => WALK[n][0][fr].toDataURL(), cat: (n, k, f) => FR[n][k][f ? 1 : 0].toDataURL() };
+    return { render, resize, walk: (n, fr) => url('w' + n + fr, WALK[n][0][fr]), sit: (n, fr) => url('s' + n + fr, SIT[n][0][fr]), vh: () => vh(), cat: (n, k, f) => FR[n][k][f ? 1 : 0].toDataURL() };
   }
   g.PixelWorld = { create };
 })(window);
