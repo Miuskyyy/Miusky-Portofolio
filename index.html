@@ -56,6 +56,8 @@
     }
 
     /* Warm Earthy Base Canvas (No Purple/Blue Gradients) */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    img, svg, video { max-width: 100%; }
     body {
       background-color: #161412;
       color: #F4EFE6;
@@ -210,7 +212,7 @@
   <!-- =================================================================
        16-BIT PIXEL ART SCENIC BACKGROUND CANVAS (MULTI-LAYER PARALLAX)
        ================================================================= -->
-  <canvas id="pixel-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 pixelated"></canvas>
+  <canvas id="pixel-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 pixelated" style="position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated"></canvas>
 
   <!-- =================================================================
        HEADER / NAVBAR: FAHMI (MIUSKY) + ID/EN + LO-FI BEAT TOGGLE
@@ -340,7 +342,7 @@
                 aria-label="Kucing oren pixel bernama Piko"
                 class="relative self-center mt-auto cursor-pointer select-none z-10 group"
               >
-                <svg viewBox="0 0 32 24" class="w-48 h-36 pixelated">
+                <svg viewBox="0 0 32 24" class="w-40 h-30 sm:w-48 sm:h-36 pixelated" style="aspect-ratio:32/24">
 <rect x="1" y="15" width="7" height="5" fill="#2A2623"/><rect x="2" y="16" width="5" height="2" fill="#D95D39"/><rect x="3" y="18" width="1" height="1" fill="#F6F1E7"/><rect x="5" y="18" width="1" height="1" fill="#F6F1E7"/>
 <rect x="26" y="7" width="1" height="3" fill="#E09F3E"/><rect x="25" y="8" width="3" height="1" fill="#E09F3E"/><rect x="25" y="16" width="4" height="4" fill="#F6F1E7"/><rect x="26" y="14" width="2" height="2" fill="#E09F3E"/>
 <g class="anim-tail"><rect x="21" y="15" width="3" height="2" fill="#E67E22"/><rect x="23" y="12" width="2" height="3" fill="#9C421A"/><rect x="22" y="10" width="2" height="2" fill="#E67E22"/></g>
@@ -797,27 +799,7 @@
         class="pointer-events-auto cursor-pointer w-14 h-14 flex items-end justify-center"
       >
         <div id="walking-cat-sprite" class="anim-cat-idle">
-          <svg viewBox="0 0 15 10" class="w-10 h-7 pixelated drop-shadow-[0_2px_0_rgba(0,0,0,0.9)]">
-  <g class="anim-tail">
-    <rect x="0" y="3" width="2" height="4" fill="#171310"/>
-    <rect x="1" y="1" width="2" height="3" fill="#171310"/>
-    <rect x="3" y="0" width="2" height="2" fill="#171310"/>
-    <rect x="1" y="3" width="1" height="3" fill="#E67E22"/>
-    <rect x="2" y="1" width="1" height="2" fill="#E67E22"/>
-  </g>
-  <rect x="2" y="3" width="8" height="4" fill="#171310"/>
-  <rect x="3" y="3" width="6" height="3" fill="#E67E22"/>
-  <rect x="4" y="3" width="1" height="2" fill="#9C421A"/>
-  <rect x="7" y="3" width="1" height="2" fill="#9C421A"/>
-  <rect x="8" y="1" width="5" height="5" fill="#171310"/>
-  <rect x="9" y="2" width="3" height="3" fill="#E67E22"/>
-  <rect x="8" y="0" width="1" height="2" fill="#171310"/>
-  <rect x="12" y="0" width="1" height="2" fill="#171310"/>
-  <rect x="11" y="3" width="1" height="1" fill="#171310"/>
-  <rect x="12" y="4" width="1" height="1" fill="#D95D39"/>
-  <rect x="4" y="6" width="1" height="3" fill="#171310"/>
-  <rect x="8" y="6" width="1" height="3" fill="#171310"/>
-</svg>
+          <img id="walking-cat-img" alt="" class="pixelated w-14 h-auto drop-shadow-[0_2px_0_rgba(0,0,0,0.9)]" draggable="false">
         </div>
       </div>
     </div>
@@ -828,11 +810,11 @@
         class="h-1 w-full opacity-75"
         style="background-image: repeating-linear-gradient(90deg, #E09F3E 0px, #E09F3E 4px, transparent 4px, transparent 24px);"
       ></div>
-      <div class="max-w-5xl mx-auto px-6 flex justify-between items-center text-[8px] font-pixel text-cream/70 pt-0.5">
-        <span>🧶 01. TBPEDIA</span>
-        <span>📁 02. MIDOCS</span>
-        <span>💬 03. MIKOMIK-LENS</span>
-        <span>🎨 STUDIO</span>
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 flex justify-between items-center gap-2 text-[8px] font-pixel text-cream/70 pt-0.5 whitespace-nowrap overflow-hidden">
+        <span>🧶<span class="hidden sm:inline"> 01. TBPEDIA</span></span>
+        <span>📁<span class="hidden sm:inline"> 02. MIDOCS</span></span>
+        <span>💬<span class="hidden sm:inline"> 03. MIKOMIK-LENS</span></span>
+        <span>🎨<span class="hidden sm:inline"> STUDIO</span></span>
       </div>
     </div>
   </div>
@@ -852,6 +834,7 @@
   <!-- =================================================================
        INTERACTIVE SCRIPT: LO-FI CHILLHOP BEAT, CAT MEOW SFX & ID/EN
        ================================================================= -->
+  <script src="./assets/pixel-world.js"></script>
   <script>
     // ---------------------------------------------------------------
     // 1. BILINGUAL (ID / EN) CONTENT DICTIONARY & STATE
@@ -1310,637 +1293,10 @@
       }
     });
 
-    // ---------------------------------------------------------------
-    // 5. 16-BIT PIXEL ART VERTICAL GEOLOGICAL WORLD (SKY -> EARTH -> BONES -> DEEP CAVERN)
-    //    Scrolls vertically through strata so future sections can extend even deeper!
-    // ---------------------------------------------------------------
+    // 5. BACKGROUND: see assets/pixel-world.js (reusable scenery module)
     const bgCanvas = document.getElementById('pixel-bg-canvas');
-    const bgCtx = bgCanvas.getContext('2d');
-    const PIXEL_SCALE = 3; // Crisp chunky 16-bit pixel blocks
-    let bgW = 320;
-    let bgH = 180;
-
-    // Sky Stars & Drifting Clouds (Top Surface Layer)
-    const bgStars = Array.from({ length: 36 }, (_, i) => ({
-      rx: ((i * 73) % 100) / 100,
-      ry: ((i * 31) % 38) / 100,
-      size: i % 5 === 0 ? 2 : 1,
-      phase: i * 0.7,
-    }));
-
-    const bgClouds = [
-      { rx: 0.10, ry: 0.11, w: 36, speed: 0.015 },
-      { rx: 0.52, ry: 0.08, w: 48, speed: 0.011 },
-      { rx: 0.82, ry: 0.16, w: 32, speed: 0.019 },
-    ];
-
-    // Seeded random placement keeps the underground world varied but stable between frames.
-    function createSeededRandom(seed) {
-      let value = seed >>> 0;
-      return function () {
-        value = (value * 1664525 + 1013904223) >>> 0;
-        return value / 4294967296;
-      };
-    }
-
-    const undergroundRandom = createSeededRandom(0x4D495553);
-    const undergroundProps = [];
-    for (let i = 0; i < 52; i++) {
-      let rx = 0.05;
-      let depthFactor = 0.08;
-      let attempts = 0;
-      let spaced = false;
-      while (!spaced && attempts < 30) {
-        rx = 0.035 + undergroundRandom() * 0.93;
-        depthFactor = 0.025 + undergroundRandom() * 0.95;
-        spaced = !undergroundProps.some((prop) =>
-          Math.abs(prop.rx - rx) < 0.055 && Math.abs(prop.depthFactor - depthFactor) < 0.045
-        );
-        attempts++;
-      }
-
-      let pool;
-      if (depthFactor < 0.16) {
-        pool = ['pebble', 'moss', 'root', 'mushroom', 'stone'];
-      } else if (depthFactor < 0.38) {
-        pool = ['root', 'moss', 'mushroom', 'shell', 'stone', 'fossil', 'ribcage'];
-      } else if (depthFactor < 0.66) {
-        pool = ['shell', 'fossil', 'dinoSkull', 'ribcage', 'vertebrae', 'stone', 'ore'];
-      } else if (depthFactor < 0.86) {
-        pool = ['crystal', 'ore', 'stone', 'moss', 'ruin'];
-      } else {
-        pool = ['crystal', 'ore', 'ruin', 'moss', 'stone'];
-      }
-
-      undergroundProps.push({
-        rx,
-        depthFactor,
-        type: pool[Math.floor(undergroundRandom() * pool.length)],
-        flip: undergroundRandom() > 0.5 ? 1 : -1,
-        scale: 0.75 + undergroundRandom() * 0.65,
-      });
-    }
-
-    function resizePixelBg() {
-      bgW = Math.max(240, Math.floor(window.innerWidth / PIXEL_SCALE));
-      bgH = Math.max(160, Math.floor(window.innerHeight / PIXEL_SCALE));
-      bgCanvas.width = bgW;
-      bgCanvas.height = bgH;
-      bgCtx.imageSmoothingEnabled = false;
-    }
-    window.addEventListener('resize', resizePixelBg);
-    resizePixelBg();
-
-    function drawPixelCloud(ctx, x, y, w) {
-      ctx.fillStyle = '#573D2E';
-      ctx.fillRect(x + 4, y + 2, w - 8, 5);
-      ctx.fillRect(x, y + 4, w, 4);
-      ctx.fillStyle = '#755340';
-      ctx.fillRect(x + 6, y, w - 14, 3);
-      ctx.fillRect(x + 2, y + 3, w - 6, 3);
-    }
-
-    function drawPixelPineTree(ctx, x, baseY, h) {
-      // Draw the layered evergreen canopy first.
-      for (let tier = 0; tier < 3; tier++) {
-        const tierTop = baseY - h + tier * Math.floor(h * 0.22);
-        const tierHeight = Math.floor(h * 0.40);
-        const maxHalfWidth = 7 + tier * 3;
-        for (let row = 0; row < tierHeight; row++) {
-          const halfWidth = Math.floor((row / tierHeight) * maxHalfWidth) + 1;
-          const y = tierTop + row;
-          ctx.fillStyle = '#20351F';
-          ctx.fillRect(x - halfWidth - 1, y, halfWidth * 2 + 3, 1);
-          ctx.fillStyle = '#2E472D';
-          ctx.fillRect(x - halfWidth, y, halfWidth * 2 + 1, 1);
-          ctx.fillStyle = '#476B45';
-          ctx.fillRect(x - halfWidth, y, Math.max(1, halfWidth - 1), 1);
-          if (row % 5 === 1) {
-            ctx.fillStyle = '#5B8050';
-            ctx.fillRect(x - Math.floor(halfWidth * 0.55), y, 2, 1);
-          }
-        }
-      }
-
-      // Thick brown bark extends below the foliage all the way to the grass line.
-      const trunkTop = baseY - Math.max(16, Math.floor(h * 0.23));
-      ctx.fillStyle = '#24170F';
-      ctx.fillRect(x - 3, trunkTop, 7, baseY - trunkTop);
-      ctx.fillStyle = '#765238';
-      ctx.fillRect(x - 2, trunkTop + 1, 5, baseY - trunkTop - 1);
-      ctx.fillStyle = '#A17A4E';
-      ctx.fillRect(x - 1, trunkTop + 2, 2, Math.max(1, baseY - trunkTop - 4));
-      ctx.fillStyle = '#4F3525';
-      ctx.fillRect(x + 2, trunkTop + 3, 1, Math.max(1, baseY - trunkTop - 5));
-
-      // Visible root flares anchor the trunk into the ground.
-      ctx.fillStyle = '#3E291B';
-      ctx.fillRect(x - 5, baseY - 3, 4, 3);
-      ctx.fillRect(x + 2, baseY - 3, 4, 3);
-      ctx.fillStyle = '#765238';
-      ctx.fillRect(x - 3, baseY - 2, 3, 2);
-      ctx.fillRect(x + 2, baseY - 2, 3, 2);
-    }
-
-    // Small underground details are scattered in separate pockets, never in repeated rows.
-    function drawUndergroundSprite(ctx, x, y, type, flip = 1, scale = 1) {
-      ctx.save();
-      ctx.translate(Math.round(x), Math.round(y));
-      ctx.scale(flip * scale, scale);
-
-      if (type === 'moss') {
-        ctx.fillStyle = '#38563A';
-        ctx.fillRect(0, 3, 8, 2);
-        ctx.fillRect(2, 1, 3, 2);
-        ctx.fillStyle = '#6E965D';
-        ctx.fillRect(1, 2, 2, 1);
-        ctx.fillRect(5, 1, 2, 1);
-      } else if (type === 'root') {
-        ctx.fillStyle = '#765238';
-        ctx.fillRect(0, 0, 2, 5);
-        ctx.fillRect(1, 4, 5, 2);
-        ctx.fillRect(5, 3, 2, 3);
-        ctx.fillStyle = '#A17A4E';
-        ctx.fillRect(1, 1, 1, 2);
-      } else if (type === 'mushroom') {
-        ctx.fillStyle = '#D9CBB2';
-        ctx.fillRect(3, 3, 2, 4);
-        ctx.fillStyle = '#B9553A';
-        ctx.fillRect(1, 1, 6, 2);
-        ctx.fillRect(2, 0, 4, 1);
-        ctx.fillStyle = '#F6F1E7';
-        ctx.fillRect(2, 1, 1, 1);
-        ctx.fillRect(5, 1, 1, 1);
-      } else if (type === 'shell') {
-        ctx.fillStyle = '#B89E78';
-        ctx.fillRect(1, 0, 6, 1);
-        ctx.fillRect(0, 1, 8, 5);
-        ctx.fillRect(2, 6, 5, 1);
-        ctx.fillStyle = '#59432E';
-        ctx.fillRect(2, 2, 4, 1);
-        ctx.fillRect(5, 3, 1, 2);
-        ctx.fillRect(3, 4, 2, 1);
-      } else if (type === 'fossil') {
-        // Fossil femur with joints and a narrow shaft.
-        ctx.fillStyle='#827766';ctx.fillRect(0,2,4,4);ctx.fillRect(2,1,3,6);ctx.fillRect(4,3,7,2);ctx.fillRect(9,1,3,6);ctx.fillRect(11,2,4,4);
-        ctx.fillStyle='#D5CBB9';ctx.fillRect(1,2,2,3);ctx.fillRect(3,2,2,4);ctx.fillRect(5,3,5,1);ctx.fillRect(10,2,2,4);ctx.fillRect(12,2,2,3);
-        ctx.fillStyle='#F4EFE6';ctx.fillRect(2,2,1,2);ctx.fillRect(5,3,4,1);
-      } else if (type === 'dinoSkull') {
-        // Dinosaur skull profile, with long snout, eye socket and teeth.
-        ctx.fillStyle='#827766';ctx.fillRect(1,2,8,5);ctx.fillRect(3,1,5,7);ctx.fillRect(8,3,5,3);ctx.fillRect(12,4,3,2);
-        ctx.fillStyle='#D5CBB9';ctx.fillRect(2,2,6,4);ctx.fillRect(8,3,5,2);ctx.fillRect(12,4,2,1);
-        ctx.fillStyle='#211A16';ctx.fillRect(7,3,2,2);
-        ctx.fillStyle='#F4EFE6';ctx.fillRect(9,6,1,2);ctx.fillRect(11,6,1,2);
-      } else if (type === 'ribcage') {
-        // Rib cage with a central spine and paired ribs.
-        ctx.fillStyle='#827766';ctx.fillRect(6,0,3,11);ctx.fillRect(4,1,2,2);ctx.fillRect(9,1,2,2);ctx.fillRect(2,3,4,2);ctx.fillRect(9,3,4,2);
-        ctx.fillRect(3,6,3,2);ctx.fillRect(9,6,3,2);ctx.fillRect(4,9,2,2);ctx.fillRect(9,9,2,2);
-        ctx.fillStyle='#D5CBB9';ctx.fillRect(7,1,1,9);ctx.fillRect(4,2,2,1);ctx.fillRect(9,2,2,1);ctx.fillRect(2,4,4,1);ctx.fillRect(9,4,4,1);
-        ctx.fillRect(3,7,3,1);ctx.fillRect(9,7,3,1);ctx.fillStyle='#F4EFE6';ctx.fillRect(7,2,1,3);
-      } else if (type === 'vertebrae') {
-        // Connected vertebrae with small neural spines.
-        ctx.fillStyle='#827766';ctx.fillRect(0,3,3,4);ctx.fillRect(3,2,3,5);ctx.fillRect(6,3,3,4);ctx.fillRect(9,2,3,5);
-        ctx.fillRect(1,1,2,2);ctx.fillRect(4,0,2,3);ctx.fillRect(7,1,2,2);ctx.fillRect(10,0,2,3);
-        ctx.fillStyle='#D5CBB9';ctx.fillRect(1,4,1,2);ctx.fillRect(4,4,1,2);ctx.fillRect(7,4,1,2);ctx.fillRect(10,4,1,2);
-      } else if (type === 'crystal') {
-        ctx.fillStyle = '#8E6553';
-        ctx.fillRect(1, 5, 8, 2);
-        ctx.fillStyle = '#D95D39';
-        ctx.fillRect(3, 1, 3, 5);
-        ctx.fillRect(1, 4, 2, 2);
-        ctx.fillRect(6, 3, 2, 3);
-        ctx.fillStyle = '#E8B66C';
-        ctx.fillRect(4, 2, 1, 3);
-      } else if (type === 'ore') {
-        ctx.fillStyle = '#41382F';
-        ctx.fillRect(0, 2, 9, 5);
-        ctx.fillStyle = '#D6A24A';
-        ctx.fillRect(2, 1, 2, 2);
-        ctx.fillRect(6, 3, 2, 2);
-        ctx.fillStyle = '#F0C875';
-        ctx.fillRect(3, 1, 1, 1);
-      } else if (type === 'ruin') {
-        ctx.fillStyle = '#6B6255';
-        ctx.fillRect(0, 3, 9, 5);
-        ctx.fillRect(2, 1, 4, 2);
-        ctx.fillStyle = '#39312A';
-        ctx.fillRect(2, 4, 2, 2);
-        ctx.fillRect(6, 3, 1, 3);
-        ctx.fillStyle = '#A69A82';
-        ctx.fillRect(1, 3, 2, 1);
-      } else {
-        ctx.fillStyle = '#49382A';
-        ctx.fillRect(0, 3, 6, 3);
-        ctx.fillStyle = '#897052';
-        ctx.fillRect(1, 2, 3, 1);
-      }
-
-      ctx.restore();
-    }
-
-    const forestRandom = createSeededRandom(0x50494B4F);
-    const forestTrees = Array.from({ length: 9 }, () => ({
-      rx: 0.035 + forestRandom() * 0.93,
-      height: 62 + Math.floor(forestRandom() * 19),
-    })).sort((a, b) => a.rx - b.rx);
-
-    const forestGroundDetails = Array.from({ length: 46 }, () => ({
-      rx: 0.015 + forestRandom() * 0.97,
-      lift: Math.floor(forestRandom() * 5),
-      type: forestRandom() > 0.74 ? 'flower' : forestRandom() > 0.38 ? 'grass' : 'pebble',
-      shade: forestRandom() > 0.5,
-    }));
-
-    const forestCats = [
-      { fur: '#171513', patch: '#F6F1E7', accent: '#D95D39', period: 68, startAt: 4, duration: 22, direction: 1 },
-      { fur: '#F6F1E7', patch: '#DDD4C3', accent: '#D95D39', period: 79, startAt: 20, duration: 21, direction: -1 },
-      { fur: '#D9862D', patch: '#F6F1E7', accent: '#A94E23', period: 73, startAt: 38, duration: 23, direction: 1 },
-      { fur: '#777C78', patch: '#EAE5D9', accent: '#D95D39', period: 88, startAt: 55, duration: 22, direction: -1 },
-      { fur: '#F6F1E7', patch: '#D9862D', accent: '#171513', period: 94, startAt: 74, duration: 24, direction: 1, calico: true },
-    ];
-
-    function drawForestCat(ctx, x, groundLine, cat, timeSec, direction, action = 'walk') {
-      const spriteWidth = 32;
-      const ix = Math.round(x);
-      const walk = action === 'walk';
-      const grooming = action === 'groom';
-      const stretching = action === 'stretch';
-      const bob = walk && Math.sin(timeSec * 8) > 0 ? -1 : 0;
-      const top = Math.round(groundLine - 23 + bob + (stretching ? 1 : 0));
-      const step = walk && Math.sin(timeSec * 8) > 0 ? 1 : 0;
-      const outline = '#171310';
-      const fur = cat.fur;
-      const shade = cat.accent;
-      const cream = cat.patch;
-      const earInner = cat.fur === '#171513' ? '#5A5148' : shade;
-      const blink = Math.sin(timeSec * 2.6 + cat.startAt) > 0.96;
-      const headY = top + (stretching ? 5 : 4);
-
-      ctx.save();
-      if (direction < 0) {
-        ctx.translate(ix + spriteWidth, 0);
-        ctx.scale(-1, 1);
-      } else {
-        ctx.translate(ix, 0);
-      }
-
-      ctx.fillStyle = 'rgba(13, 11, 10, 0.42)';
-      ctx.fillRect(5, groundLine - 1, 22, 1);
-
-      // Curved tail, drawn behind the body and animated independently.
-      ctx.save();
-      ctx.translate(23, top + 16);
-      ctx.rotate(Math.sin(timeSec * 4.2 + cat.startAt) * (stretching ? 0.22 : 0.14));
-      ctx.fillStyle = outline;
-      ctx.fillRect(0, -1, 4, 4);
-      ctx.fillRect(2, -5, 4, 5);
-      ctx.fillRect(5, -9, 3, 5);
-      ctx.fillRect(8, -12, 3, 4);
-      ctx.fillStyle = fur;
-      ctx.fillRect(1, 0, 2, 2);
-      ctx.fillRect(3, -4, 2, 4);
-      ctx.fillRect(6, -8, 2, 4);
-      ctx.fillRect(8, -11, 2, 3);
-      if (cat.calico) {
-        ctx.fillStyle = '#171513';
-        ctx.fillRect(4, -5, 2, 2);
-      } else if (cat.fur === '#D9862D' || cat.fur === '#E67E22') {
-        ctx.fillStyle = shade;
-        ctx.fillRect(6, -8, 1, 2);
-      }
-      ctx.restore();
-
-      // Rounded torso and chest, proportioned like Piko.
-      ctx.fillStyle = outline;
-      ctx.fillRect(8, top + 12, 16, 9);
-      ctx.fillRect(10, top + 11, 12, 2);
-      ctx.fillStyle = fur;
-      ctx.fillRect(9, top + 13, 14, 6);
-      ctx.fillRect(11, top + 12, 10, 2);
-
-      // Distinct coat patterns for each cat.
-      if (cat.calico) {
-        ctx.fillStyle = '#D9862D';
-        ctx.fillRect(10, top + 13, 3, 2);
-        ctx.fillStyle = '#171513';
-        ctx.fillRect(18, top + 13, 3, 3);
-      } else if (cat.fur === '#D9862D' || cat.fur === '#E67E22') {
-        ctx.fillStyle = shade;
-        ctx.fillRect(10, top + 13, 1, 3);
-        ctx.fillRect(13, top + 12, 1, 3);
-        ctx.fillRect(19, top + 12, 1, 3);
-        ctx.fillRect(22, top + 13, 1, 3);
-      } else if (cat.fur === '#171513') {
-        ctx.fillStyle = cream;
-        ctx.fillRect(13, top + 15, 6, 4);
-      } else {
-        ctx.fillStyle = shade;
-        ctx.fillRect(11, top + 13, 2, 2);
-        ctx.fillRect(20, top + 13, 2, 2);
-      }
-
-      // Compact bib and belly patch.
-      ctx.fillStyle = cream;
-      ctx.fillRect(13, top + 15, 6, 4);
-      ctx.fillRect(15, top + 14, 2, 2);
-      ctx.fillStyle = shade;
-      ctx.fillRect(14, top + 18, 4, 1);
-
-      // Rounded face, with two pointed ears and no protruding muzzle.
-      ctx.fillStyle = outline;
-      ctx.fillRect(8, headY, 16, 10);
-      ctx.fillRect(9, headY - 3, 5, 6);
-      ctx.fillRect(18, headY - 3, 5, 6);
-      ctx.fillStyle = fur;
-      ctx.fillRect(9, headY + 1, 14, 8);
-      ctx.fillRect(10, headY - 2, 3, 4);
-      ctx.fillRect(19, headY - 2, 3, 4);
-      ctx.fillStyle = earInner;
-      ctx.fillRect(11, headY - 1, 1, 2);
-      ctx.fillRect(20, headY - 1, 1, 2);
-
-      // Forehead markings and different black/white/orange coats.
-      if (cat.calico) {
-        ctx.fillStyle = '#D9862D';
-        ctx.fillRect(10, headY + 2, 3, 2);
-        ctx.fillStyle = '#171513';
-        ctx.fillRect(19, headY + 2, 3, 2);
-      } else if (cat.fur === '#D9862D' || cat.fur === '#E67E22') {
-        ctx.fillStyle = shade;
-        ctx.fillRect(13, headY + 1, 2, 2);
-        ctx.fillRect(17, headY + 1, 2, 2);
-      }
-
-      // Forward-facing eyes with natural blinking.
-      ctx.fillStyle = outline;
-      if (blink || grooming) {
-        ctx.fillRect(11, headY + 4, 3, 1);
-        ctx.fillRect(18, headY + 4, 3, 1);
-      } else {
-        ctx.fillRect(11, headY + 3, 2, 3);
-        ctx.fillRect(18, headY + 3, 2, 3);
-        ctx.fillStyle = '#F6F1E7';
-        ctx.fillRect(11, headY + 3, 1, 1);
-        ctx.fillRect(18, headY + 3, 1, 1);
-      }
-
-      // Small cream cheeks, nose, mouth and whiskers.
-      ctx.fillStyle = cream;
-      ctx.fillRect(10, headY + 6, 4, 2);
-      ctx.fillRect(18, headY + 6, 4, 2);
-      ctx.fillStyle = '#D95D39';
-      ctx.fillRect(15, headY + 6, 2, 1);
-      ctx.fillStyle = outline;
-      ctx.fillRect(14, headY + 7, 1, 1);
-      ctx.fillRect(17, headY + 7, 1, 1);
-      ctx.fillRect(15, headY + 8, 2, 1);
-      ctx.fillStyle = cream;
-      ctx.fillRect(5, headY + 6, 4, 1);
-      ctx.fillRect(6, headY + 8, 3, 1);
-      ctx.fillRect(23, headY + 6, 4, 1);
-      ctx.fillRect(23, headY + 8, 3, 1);
-
-      // Distinct actions: grooming paw, stretched forelegs, or alternating walking paws.
-      ctx.fillStyle = outline;
-      if (stretching) {
-        ctx.fillRect(3, top + 18, 9, 3);
-        ctx.fillRect(20, top + 18, 9, 3);
-        ctx.fillStyle = fur;
-        ctx.fillRect(4, top + 18, 7, 1);
-        ctx.fillRect(21, top + 18, 7, 1);
-        ctx.fillStyle = cream;
-        ctx.fillRect(3, top + 20, 4, 1);
-        ctx.fillRect(25, top + 20, 4, 1);
-      } else if (grooming) {
-        ctx.fillRect(9, top + 18, 4, 3);
-        ctx.fillRect(19, headY + 5, 3, 5);
-        ctx.fillStyle = fur;
-        ctx.fillRect(10, top + 18, 2, 2);
-        ctx.fillRect(20, headY + 5, 2, 3);
-        ctx.fillStyle = cream;
-        ctx.fillRect(9, top + 20, 3, 1);
-        ctx.fillRect(20, headY + 5, 2, 1);
-        ctx.fillStyle = '#F39C12';
-        ctx.fillRect(16, headY + 9, 1, 1);
-      } else {
-        const leftLift = walk ? step : 0;
-        const rightLift = walk ? 1 - step : 0;
-        ctx.fillRect(9 + leftLift, top + 18 - leftLift, 5, 3);
-        ctx.fillRect(18 + rightLift, top + 18 - rightLift, 5, 3);
-        ctx.fillStyle = fur;
-        ctx.fillRect(10 + leftLift, top + 18 - leftLift, 3, 2);
-        ctx.fillRect(19 + rightLift, top + 18 - rightLift, 3, 2);
-        ctx.fillStyle = cream;
-        ctx.fillRect(9 + leftLift, top + 20 - leftLift, 4, 1);
-        ctx.fillRect(18 + rightLift, top + 20 - rightLift, 4, 1);
-      }
-
-      // Rear paws keep each sprite visibly grounded.
-      ctx.fillStyle = outline;
-      ctx.fillRect(8, top + 19, 5, 3);
-      ctx.fillRect(19, top + 19, 5, 3);
-      ctx.fillStyle = fur;
-      ctx.fillRect(9, top + 19, 3, 1);
-      ctx.fillRect(20, top + 19, 3, 1);
-      ctx.fillStyle = cream;
-      ctx.fillRect(8, top + 21, 4, 1);
-      ctx.fillRect(20, top + 21, 4, 1);
-
-      ctx.restore();
-    }
-
-    function drawForestFloor(ctx, groundLine, timeSec) {
-      forestGroundDetails.forEach((detail, index) => {
-        const x = Math.floor(detail.rx * bgW);
-        const y = groundLine - 2 - detail.lift;
-        if (detail.type === 'flower') {
-          ctx.fillStyle = '#477145';
-          ctx.fillRect(x, y + 2, 1, 3);
-          ctx.fillStyle = detail.shade ? '#E09F3E' : '#D8C9A9';
-          ctx.fillRect(x - 1, y, 3, 2);
-          ctx.fillStyle = '#F6F1E7';
-          ctx.fillRect(x, y, 1, 1);
-        } else if (detail.type === 'grass') {
-          ctx.fillStyle = detail.shade ? '#41683E' : '#75A36C';
-          ctx.fillRect(x, y + 1, 1, 3);
-          ctx.fillRect(x + 2, y, 1, 4);
-          ctx.fillRect(x + 3, y + 2, 1, 2);
-        } else {
-          ctx.fillStyle = detail.shade ? '#3A2B21' : '#66503A';
-          ctx.fillRect(x, groundLine - 1, 2 + (index % 2), 1);
-        }
-      });
-
-      forestCats.forEach((cat) => {
-        let elapsed = (timeSec - cat.startAt) % cat.period;
-        if (elapsed < 0) elapsed += cat.period;
-        if (elapsed > cat.duration) return;
-
-        const phase = elapsed / cat.duration;
-        let progress;
-        let action = 'walk';
-
-        if (phase < 0.38) {
-          progress = (phase / 0.38) * 0.5;
-          action = 'walk';
-        } else if (phase < 0.50) {
-          progress = 0.5;
-          action = 'sit';
-        } else if (phase < 0.62) {
-          progress = 0.5;
-          action = 'groom';
-        } else if (phase < 0.77) {
-          progress = 0.5;
-          action = 'stretch';
-        } else {
-          progress = 0.5 + ((phase - 0.77) / 0.23) * 0.5;
-          action = 'walk';
-        }
-
-        const travel = bgW + 64;
-        const x = cat.direction > 0
-          ? -32 + progress * travel
-          : bgW + 32 - progress * travel;
-        drawForestCat(ctx, x, groundLine - 1, cat, timeSec, cat.direction, action);
-      });
-    }
-
-    function renderPixelScenery(timeSec, scrollVal, scrollRatio) {
-      // Total virtual depth scales automatically with document height so future additions extend seamlessly
-      const docHeight = Math.max(document.documentElement.scrollHeight, window.innerHeight * 2);
-      const totalWorldH = Math.max(bgH * 2.6, Math.floor(docHeight / (PIXEL_SCALE * 1.45)));
-      const cameraY = scrollRatio * Math.max(0, totalWorldH - bgH);
-
-      // Surface ground horizon sits right around the bottom of the Hero section
-      const groundY = Math.floor(bgH * 0.72);
-      const screenGroundY = Math.floor(groundY - cameraY);
-
-      // 1. SKY LAYER (Above Ground)
-      if (screenGroundY > 0) {
-        const skyBands = [
-          { stop: 0.00, color: '#1B1613' },
-          { stop: 0.30, color: '#29201B' },
-          { stop: 0.60, color: '#3B2A21' },
-          { stop: 0.85, color: '#523728' },
-        ];
-        for (let i = 0; i < skyBands.length; i++) {
-          const y0 = Math.floor(groundY * skyBands[i].stop - cameraY);
-          const y1 =
-            i + 1 < skyBands.length
-              ? Math.floor(groundY * skyBands[i + 1].stop - cameraY)
-              : screenGroundY;
-          if (y1 > 0 && y0 < bgH) {
-            bgCtx.fillStyle = skyBands[i].color;
-            bgCtx.fillRect(0, Math.max(0, y0), bgW, Math.min(bgH, y1) - Math.max(0, y0));
-          }
-        }
-
-        // Pixel Crescent Moon
-        const moonX = Math.floor(bgW * 0.82);
-        const moonY = Math.floor(groundY * 0.22 - cameraY * 0.65);
-        if (moonY > -20 && moonY < bgH) {
-          bgCtx.fillStyle = 'rgba(224, 159, 62, 0.16)';
-          bgCtx.fillRect(moonX - 4, moonY - 4, 18, 18);
-          bgCtx.fillStyle = '#F6F1E7';
-          bgCtx.fillRect(moonX, moonY, 10, 10);
-          bgCtx.fillStyle = '#E09F3E';
-          bgCtx.fillRect(moonX, moonY + 7, 10, 3);
-          bgCtx.fillStyle = '#29201B';
-          bgCtx.fillRect(moonX + 5, moonY - 1, 6, 7);
-        }
-
-        // Twinkling Stars
-        bgStars.forEach((st) => {
-          const twinkle = Math.sin(timeSec * 2.2 + st.phase);
-          if (twinkle > -0.3) {
-            const sx = Math.floor(st.rx * bgW);
-            const sy = Math.floor(st.ry * groundY - cameraY * 0.7);
-            if (sy >= 0 && sy < screenGroundY - 8) {
-              bgCtx.fillStyle = twinkle > 0.5 ? '#F6F1E7' : '#E09F3E';
-              bgCtx.fillRect(sx, sy, st.size, st.size);
-            }
-          }
-        });
-
-        // Drifting Clouds
-        bgClouds.forEach((cl) => {
-          const cx = Math.floor(((cl.rx + timeSec * cl.speed) % 1.2) * bgW - 20);
-          const cy = Math.floor(cl.ry * groundY - cameraY * 0.85);
-          if (cy > -12 && cy < screenGroundY - 6) {
-            drawPixelCloud(bgCtx, cx, cy, cl.w);
-          }
-        });
-
-        // Distant Hills & Surface Pine Trees
-        bgCtx.fillStyle = '#28201B';
-        for (let x = 0; x < bgW; x += 2) {
-          const ridge = Math.sin(x * 0.03) * 10 + Math.cos(x * 0.07) * 5 + 12;
-          const mTop = Math.floor(screenGroundY - ridge);
-          if (mTop < screenGroundY) {
-            bgCtx.fillRect(x, mTop, 2, screenGroundY - mTop);
-          }
-        }
-
-        forestTrees.forEach((tree) => {
-          const tx = Math.floor(tree.rx * bgW);
-          drawPixelPineTree(bgCtx, tx, screenGroundY, tree.height);
-        });
-        drawForestFloor(bgCtx, screenGroundY, timeSec);
-      }
-
-      // 2. SUBTERRANEAN GEOLOGICAL STRATA (Below Ground: Grass -> Topsoil -> Fossil Clay -> Deep Stone)
-      const worldSpan = Math.max(1, totalWorldH - groundY);
-      const strata = [
-        { start: groundY, end: groundY + 10, color: '#5B8C5A' }, // Thin living grass edge
-        { start: groundY + 10, end: groundY + worldSpan * 0.18, color: '#3B281C' }, // Root-rich topsoil
-        { start: groundY + worldSpan * 0.18, end: groundY + worldSpan * 0.43, color: '#302219' }, // Damp earth and shells
-        { start: groundY + worldSpan * 0.43, end: groundY + worldSpan * 0.72, color: '#29201A' }, // Mineral and fossil pockets
-        { start: groundY + worldSpan * 0.72, end: groundY + worldSpan * 0.91, color: '#211A17' }, // Crystal cave
-        { start: groundY + worldSpan * 0.91, end: totalWorldH + 300, color: '#191412' }, // Deep ancient stone
-      ];
-
-      strata.forEach((layer, idx) => {
-        const y0 = Math.floor(layer.start - cameraY);
-        const y1 = Math.floor(layer.end - cameraY);
-        if (y1 > 0 && y0 < bgH) {
-          const drawTop = Math.max(0, y0);
-          const drawBot = Math.min(bgH, y1);
-          bgCtx.fillStyle = layer.color;
-          bgCtx.fillRect(0, drawTop, bgW, drawBot - drawTop);
-
-          // Pixelated jagged border transition between geological layers
-          if (y0 >= -4 && y0 <= bgH + 4) {
-            bgCtx.fillStyle = idx === 0 ? '#74AB73' : layer.color;
-            for (let x = 0; x < bgW; x += 4) {
-              const tooth = ((x * 7 + idx * 13) % 3) - 1;
-              bgCtx.fillRect(x, y0 + tooth, 4, 2);
-            }
-          }
-        }
-      });
-
-      // Tree Roots dangling just beneath the grass surface
-      const rootLineY = Math.floor(groundY + 7 - cameraY);
-      if (rootLineY > -18 && rootLineY < bgH) {
-        forestTrees.filter((tree, idx) => idx % 2 === 0).forEach((tree, idx) => {
-          const rx = Math.floor(tree.rx * bgW);
-          bgCtx.fillStyle = '#523826';
-          bgCtx.fillRect(rx, rootLineY, 1, 4 + (idx % 3) * 2);
-          bgCtx.fillRect(rx - 2, rootLineY + 3, 2, 1);
-        });
-      }
-
-      // 3. SCATTERED NATURAL DETAILS, SHELLS, MINERALS AND RUINS
-      const undergroundSpan = Math.max(180, totalWorldH - (groundY + 16));
-      undergroundProps.forEach((prop) => {
-        const worldY = groundY + 16 + prop.depthFactor * undergroundSpan;
-        const screenY = Math.floor(worldY - cameraY);
-        if (screenY > -16 && screenY < bgH + 16) {
-          const screenX = Math.floor(prop.rx * bgW);
-          drawUndergroundSprite(bgCtx, screenX, screenY, prop.type, prop.flip, prop.scale);
-        }
-      });
-    }
+    const pixelWorld = PixelWorld.create({ canvas: bgCanvas, scale: 3 });
+    function renderPixelScenery(timeSec, scrollVal, scrollRatio) { pixelWorld.render(timeSec, scrollRatio); }
 
     const catWalkerTrack = document.getElementById('cat-walker-track');
     const walkingCatSprite = document.getElementById('walking-cat-sprite');
@@ -1989,6 +1345,7 @@
       { passive: true }
     );
 
+    const walkCatImg = document.getElementById('walking-cat-img');
     function animateOverworld(nowMs) {
       const timeSec = (nowMs || performance.now()) * 0.001;
       smoothScroll += (targetScroll - smoothScroll) * 0.14;
@@ -2005,7 +1362,9 @@
       const posX = minX + ratio * (maxX - minX);
 
       catWalkerTrack.style.transform = `translate3d(${posX}px, 0, 0)`;
-      walkingCatSprite.style.transform = `scaleX(${catFacing})`;
+      walkingCatSprite.style.transform = `scaleX(${-catFacing})`;
+      const wf = walkingActive ? (Math.floor(timeSec * 6) % 2 ? 'walkA' : 'walkB') : 'sit';
+      if (walkCatImg.dataset.f !== wf) { walkCatImg.dataset.f = wf; walkCatImg.src = pixelWorld.cat(2, wf, false); }
 
       requestAnimationFrame(animateOverworld);
     }

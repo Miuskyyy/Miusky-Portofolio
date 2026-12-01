@@ -35,3 +35,10 @@ Contoh video lokal:
 ```
 
 Letakkan file media di repo agar tetap tersedia bersama website. Untuk video berukuran besar, lebih hemat memakai layanan video hosting lalu menanamkan embed-nya.
+
+## Background pixel (bisa dipakai ulang)
+
+Background malam (langit, bulan, bintang, awan, pohon, kucing, tanah, fosil, harta karun) ada di `assets/pixel-world.js`.
+Pakai di web lain: `<script src="./assets/pixel-world.js"></script>`, lalu
+`const w = PixelWorld.create({canvas, scale:3}); w.render(timeSec, scrollRatio);`
+Warna diatur di objek `CONFIG` dan `CATS` di dalam file itu.
