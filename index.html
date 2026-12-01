@@ -56,7 +56,8 @@
     }
 
     /* Warm Earthy Base Canvas (No Purple/Blue Gradients) */
-    html, body { max-width: 100%; overflow-x: hidden; }
+    html { overflow-x: clip; }
+    body { max-width: 100%; }
     .grid > *, .flex > * { min-width: 0; }
     p, h1, h2, h3, h4, span, a, li { overflow-wrap: break-word; }
     @media (max-width: 480px) { .shadow-pixel { box-shadow: 3px 3px 0 #0D0B0A; } }
@@ -235,8 +236,8 @@
 <rect x="4" y="5" width="10" height="8" fill="#E67E22"/><rect x="8" y="5" width="2" height="2" fill="#9C421A"/><rect x="6" y="5" width="1" height="1" fill="#9C421A"/><rect x="11" y="5" width="1" height="1" fill="#9C421A"/>
 <rect x="6" y="10" width="6" height="3" fill="#F6F1E7"/><rect x="6" y="8" width="2" height="2" fill="#161412"/><rect x="10" y="8" width="2" height="2" fill="#161412"/><rect x="8" y="10" width="2" height="1" fill="#D95D39"/><rect x="7" y="11" width="4" height="1" fill="#161412"/></svg>
         </div>
-        <span class="hidden min-[560px]:inline font-pixel font-bold text-xs sm:text-sm text-cream tracking-tight">
-          Fahmi (miusky)
+        <span class="font-pixel font-bold text-[10px] sm:text-sm text-cream tracking-tight leading-tight">
+          <span class="block sm:inline">Fahmi</span> <span class="block sm:inline text-ochre sm:text-cream">(miusky)</span>
         </span>
       </a>
 
@@ -804,7 +805,7 @@
         class="pointer-events-auto cursor-pointer w-14 h-14 flex items-end justify-center"
       >
         <div id="walking-cat-sprite" class="anim-cat-idle">
-          <img id="walking-cat-img" alt="" class="pixelated w-14 h-auto drop-shadow-[0_2px_0_rgba(0,0,0,0.9)]" draggable="false">
+          <img id="walking-cat-img" alt="" class="pixelated w-16 h-auto drop-shadow-[0_2px_0_rgba(0,0,0,0.9)]" draggable="false">
         </div>
       </div>
     </div>
@@ -1388,7 +1389,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0, rootMargin: '0px 0px -14% 0px' }
     );
     document.querySelectorAll('.reveal-card').forEach((el) => revealObserver.observe(el));
 

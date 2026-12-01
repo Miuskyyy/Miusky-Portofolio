@@ -127,23 +127,23 @@
       { f: '#F6F1E7', s: '#D9862D', c: '#FFFFFF', d: '#E4DACA', k: '#D95D39', e: '#161412', h: '#F6F1E7', i: '#E8B9A8' },
     ];
     function pikoWalk(P, fr, flip) {
-      const c = el(28, 17), x = c.getContext('2d'), r = (px_, py, w, h, col) => { x.fillStyle = col; x.fillRect(flip ? 28 - px_ - w : px_, py, w, h); };
+      const W = 34, c = el(W, 23), x = c.getContext('2d'), r = (px_, py, w, h, col) => { x.fillStyle = col; x.fillRect(flip ? W - px_ - w : px_, py, w, h); };
       const sw = [-1, 0, 1, 0][fr % 4], sw2 = [1, 0, -1, 0][fr % 4], lift = (v) => (v === 0 ? 1 : 0), tail = [0, 1, 0, -1][fr % 4];
-      const leg = (lx, dx, col) => { const l = lift(dx); r(lx + dx, 13, 2, 4 - l, col); r(lx + dx, 16 - l, 2, 1, P.c); };
-      leg(18, sw2, P.d); leg(10, sw, P.d);                 // far legs
-      // tail
-      r(23, 9, 2, 3, P.f); r(24 + tail, 6, 2, 3, P.s); r(25 + tail, 3, 2, 4, P.f); r(25 + tail, 3, 2, 1, P.s);
-      // body
-      r(9, 7, 14, 7, P.f); r(11, 7, 1, 3, P.s); r(14, 7, 1, 3, P.s); r(17, 7, 1, 3, P.s); r(20, 7, 1, 3, P.s); r(12, 12, 9, 2, P.c); r(10, 10, 2, 1, P.s); r(20, 11, 2, 1, P.s);
-      leg(20, sw, P.f); leg(11, sw2, P.f);                 // near legs
-      // collar + tag
-      r(8, 8, 2, 5, P.k); r(8, 13, 2, 2, '#E09F3E');
-      // head (frontal, like Piko)
-      r(1, 4, 9, 7, P.f); r(2, 1, 2, 3, P.s); r(7, 1, 2, 3, P.s); r(3, 2, 1, 2, P.i); r(7, 2, 1, 2, P.i); r(4, 4, 2, 2, P.s); r(2, 4, 1, 2, P.s); r(8, 4, 1, 2, P.s);
-      r(3, 8, 5, 3, P.c); r(2, 6, 2, 2, P.e); r(7, 6, 2, 2, P.e); r(2, 6, 1, 1, P.h); r(7, 6, 1, 1, P.h);
-      if (P.e !== '#161412') { r(3, 6, 1, 2, '#161412'); r(8, 6, 1, 2, '#161412'); }
-      r(4, 8, 3, 1, '#D95D39'); r(4, 10, 1, 1, '#161412'); r(6, 10, 1, 1, '#161412');
-      r(0, 7, 1, 1, '#F6F1E7'); r(10, 7, 1, 1, '#F6F1E7'); r(0, 9, 1, 1, '#F6F1E7'); r(10, 9, 1, 1, '#F6F1E7');
+      const leg = (lx, dx, col) => { const l = lift(dx); r(lx + dx, 18, 2, 5 - l, col); r(lx + dx, 22 - l, 2, 1, P.c); };
+      leg(23, sw2, P.d); leg(12, sw, P.d);                     // far legs
+      r(27, 12, 2, 4, P.f); r(28 + tail, 8, 2, 4, P.s); r(29 + tail, 4, 2, 5, P.f); r(29 + tail, 4, 2, 1, P.s); // tail
+      r(8, 10, 21, 9, P.f); r(12, 10, 1, 4, P.s); r(16, 10, 1, 4, P.s); r(20, 10, 1, 4, P.s); r(24, 10, 1, 4, P.s); // body + stripes
+      r(10, 17, 17, 2, P.c); r(26, 14, 2, 1, P.s);
+      leg(25, sw, P.f); leg(14, sw2, P.f);                     // near legs
+      // head = exact Piko face (x-7)
+      r(3, 2, 2, 3, P.s); r(11, 2, 2, 3, P.s); r(4, 3, 1, 2, P.i); r(11, 3, 1, 2, P.i);
+      r(2, 5, 12, 7, P.f); r(7, 5, 2, 2, P.s); r(4, 5, 1, 2, P.s); r(11, 5, 1, 2, P.s); r(2, 8, 2, 1, P.s); r(12, 8, 2, 1, P.s);
+      r(4, 9, 8, 3, P.c);
+      r(4, 7, 2, 2, P.e); r(10, 7, 2, 2, P.e); r(4, 7, 1, 1, P.h); r(10, 7, 1, 1, P.h);
+      if (P.e !== '#161412') { r(5, 7, 1, 2, '#161412'); r(11, 7, 1, 2, '#161412'); }
+      r(7, 9, 2, 1, '#D95D39'); r(6, 10, 1, 1, '#161412'); r(9, 10, 1, 1, '#161412'); r(7, 11, 2, 1, '#161412');
+      r(0, 8, 2, 1, '#F6F1E7'); r(0, 10, 2, 1, '#F6F1E7'); r(14, 8, 2, 1, '#F6F1E7'); r(14, 10, 2, 1, '#F6F1E7');
+      r(3, 12, 10, 1, P.k); r(7, 12, 2, 2, '#E09F3E');         // collar + tag
       return c;
     }
     const WALK = PK.map((P) => [0, 1].map((fl) => [0, 1, 2, 3].map((fr) => pikoWalk(P, fr, fl))));
@@ -161,7 +161,7 @@
       else { x = stopX + ((dir > 0 ? W + 44 : -44) - stopX) * ((ph - T[4]) / (1 - T[4])); k = wk; }
       
       if (k === 'peek') { px(f.sit[flip], x, gl - 4, 0, CS); px(BOX, x, gl + 1, 0, CS); return; }
-      if (k.startsWith('walk')) px(WALK[i][flip][Math.floor(t * 8) % 4], x, gl, 0, CS); else px(f[k][flip], x, gl + oy, 0, CS);
+      if (k.startsWith('walk')) px(WALK[i][flip][Math.floor(t * 8) % 4], x, gl, 0, 1); else px(f[k][flip], x, gl + oy, 0, CS);
       if (k === 'lie') { for (let z = 0; z < 3; z++) { const q = (t * 0.6 + z / 3) % 1; ctx.globalAlpha = 1 - q; px(PROPS.z, x + (dir > 0 ? 12 : -12) + q * 8, gl - 24 - q * 16, 0, 1); } ctx.globalAlpha = 1; }
     }
     function render(t, ratio) {
