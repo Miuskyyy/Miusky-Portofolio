@@ -118,35 +118,15 @@
     function resize() { S = innerWidth < 640 ? 2 : (opt.scale || 3); W = Math.max(1, Math.ceil(innerWidth / S)); H = Math.max(1, Math.ceil(innerHeight / S)); cv.width = W; cv.height = H; ctx.imageSmoothingEnabled = false; }
     addEventListener('resize', resize); resize();
     const px = (c, x, y, flip, sc) => { sc = sc || 1; ctx.save(); ctx.translate(Math.round(x), Math.round(y)); if (flip) ctx.scale(-1, 1); ctx.drawImage(c, -(c.width * sc >> 1), -c.height * sc, c.width * sc, c.height * sc); ctx.restore(); };
-    // Piko-style walking cat (4-frame cycle, faces left). Colors: fur, stripe, cream, far-leg, collar, eye base, highlight
-    const PK = [
-      { f: '#3a332d', s: '#241e1a', c: '#8f8576', d: '#2b2521', k: '#D95D39', e: '#E09F3E', h: '#161412', i: '#8f8576' },
-      { f: '#F6F1E7', s: '#D6CCB9', c: '#FFFFFF', d: '#DDD4C3', k: '#5B8C5A', e: '#161412', h: '#F6F1E7', i: '#E8B9A8' },
-      { f: '#E67E22', s: '#9C421A', c: '#F6F1E7', d: '#C9651B', k: '#5B8C5A', e: '#161412', h: '#F6F1E7', i: '#F6F1E7' },
-      { f: '#8d928e', s: '#565b58', c: '#D9D4C8', d: '#777C78', k: '#E09F3E', e: '#161412', h: '#F6F1E7', i: '#D9D4C8' },
-      { f: '#F6F1E7', s: '#D9862D', c: '#FFFFFF', d: '#E4DACA', k: '#D95D39', e: '#161412', h: '#F6F1E7', i: '#E8B9A8' },
-    ];
-    function pikoWalk(P, fr, flip) {
-      const c = el(28, 17), x = c.getContext('2d'), r = (px_, py, w, h, col) => { x.fillStyle = col; x.fillRect(flip ? 28 - px_ - w : px_, py, w, h); };
-      const sw = [-1, 0, 1, 0][fr % 4], sw2 = [1, 0, -1, 0][fr % 4], lift = (v) => (v === 0 ? 1 : 0), tail = [0, 1, 0, -1][fr % 4];
-      const leg = (lx, dx, col) => { const l = lift(dx); r(lx + dx, 13, 2, 4 - l, col); r(lx + dx, 16 - l, 2, 1, P.c); };
-      leg(18, sw2, P.d); leg(10, sw, P.d);                 // far legs
-      // tail
-      r(23, 9, 2, 3, P.f); r(24 + tail, 6, 2, 3, P.s); r(25 + tail, 3, 2, 4, P.f); r(25 + tail, 3, 2, 1, P.s);
-      // body
-      r(9, 7, 14, 7, P.f); r(11, 7, 1, 3, P.s); r(14, 7, 1, 3, P.s); r(17, 7, 1, 3, P.s); r(20, 7, 1, 3, P.s); r(12, 12, 9, 2, P.c); r(10, 10, 2, 1, P.s); r(20, 11, 2, 1, P.s);
-      leg(20, sw, P.f); leg(11, sw2, P.f);                 // near legs
-      // collar + tag
-      r(8, 8, 2, 5, P.k); r(8, 13, 2, 2, '#E09F3E');
-      // head (frontal, like Piko)
-      r(1, 4, 9, 7, P.f); r(2, 1, 2, 3, P.s); r(7, 1, 2, 3, P.s); r(3, 2, 1, 2, P.i); r(7, 2, 1, 2, P.i); r(4, 4, 2, 2, P.s); r(2, 4, 1, 2, P.s); r(8, 4, 1, 2, P.s);
-      r(3, 8, 5, 3, P.c); r(2, 6, 2, 2, P.e); r(7, 6, 2, 2, P.e); r(2, 6, 1, 1, P.h); r(7, 6, 1, 1, P.h);
-      if (P.e !== '#161412') { r(3, 6, 1, 2, '#161412'); r(8, 6, 1, 2, '#161412'); }
-      r(4, 8, 3, 1, '#D95D39'); r(4, 10, 1, 1, '#161412'); r(6, 10, 1, 1, '#161412');
-      r(0, 7, 1, 1, '#F6F1E7'); r(10, 7, 1, 1, '#F6F1E7'); r(0, 9, 1, 1, '#F6F1E7'); r(10, 9, 1, 1, '#F6F1E7');
-      return c;
+    // Walk = one side-view pose; only the legs shuffle (no hopping)
+    function legs(c, ph) {
+      const w = c.width, h = c.height, o = el(w + 2, h), x = o.getContext('2d'), half = w >> 1, d = ph ? 1 : -1;
+      x.drawImage(c, 0, 0, w, h - 3, 1, 0, w, h - 3);
+      x.drawImage(c, 0, h - 3, half, 3, 1 + d, h - 3, half, 3);
+      x.drawImage(c, half, h - 3, w - half, 3, 1 + half - d, h - 3, w - half, 3);
+      return o;
     }
-    const WALK = PK.map((P) => [0, 1].map((fl) => [0, 1, 2, 3].map((fr) => pikoWalk(P, fr, fl))));
+    const WALK = FR.map((f) => [0, 1].map((fl) => [legs(f.walkB[fl], 0), legs(f.walkB[fl], 1)]));
     function drawCat(i, t, gl) {
       const P = 70 + i * 9, st = 3 + i * 12.5; let e = (t - st) % P; if (e < 0) e += P;
       const dur = 38, ph = e / dur; if (ph > 1) return;
@@ -161,7 +141,7 @@
       else { x = stopX + ((dir > 0 ? W + 44 : -44) - stopX) * ((ph - T[4]) / (1 - T[4])); k = wk; }
       
       if (k === 'peek') { px(f.sit[flip], x, gl - 4, 0, CS); px(BOX, x, gl + 1, 0, CS); return; }
-      if (k.startsWith('walk')) px(WALK[i][flip][Math.floor(t * 8) % 4], x, gl, 0, CS); else px(f[k][flip], x, gl + oy, 0, CS);
+      if (k.startsWith('walk')) px(WALK[i][flip][Math.floor(t * 6) % 2], x, gl, 0, CS); else px(f[k][flip], x, gl + oy, 0, CS);
       if (k === 'lie') { for (let z = 0; z < 3; z++) { const q = (t * 0.6 + z / 3) % 1; ctx.globalAlpha = 1 - q; px(PROPS.z, x + (dir > 0 ? 12 : -12) + q * 8, gl - 24 - q * 16, 0, 1); } ctx.globalAlpha = 1; }
     }
     function render(t, ratio) {
@@ -187,7 +167,7 @@
       const us = Math.max(180, total - (gy + 16));
       props.forEach((p) => { const y = Math.floor(gy + 16 + p.df * us - cam); if (y > -20 && y < H + 20) { const im = PROPS[p.k]; px(im, p.rx * W, y + im.height * p.sc, p.fl, p.sc); if ((p.k === 'chest' || p.k === 'gem' || p.k === 'gemr' || p.k === 'coins') && Math.sin(t * 3 + p.rx * 40) > 0.85) { ctx.fillStyle = CONFIG.cream; const sx = Math.round(p.rx * W) + 3, sy = y - 2; ctx.fillRect(sx, sy, 1, 1); ctx.fillRect(sx - 1, sy, 3, 1); ctx.fillRect(sx, sy - 1, 1, 3); } } });
     }
-    return { render, resize, walk: (n, fr) => WALK[n][0][fr].toDataURL(), cat: (n, k, f) => FR[n][k][f ? 1 : 0].toDataURL() };
+    return { render, resize, walk: (n, ph) => WALK[n][0][ph].toDataURL(), cat: (n, k, f) => FR[n][k][f ? 1 : 0].toDataURL() };
   }
   g.PixelWorld = { create };
 })(window);
